@@ -1,15 +1,3 @@
----
-title: Hindi Media Trends Agent
-emoji: 🎬
-colorFrom: indigo
-colorTo: pink
-sdk: gradio
-sdk_version: 6.33.1
-python_version: "3.12"
-app_file: app.py
-pinned: false
----
-
 # Media Trends Agent (Hindi films & series)
 
 A **deterministic, source-backed** assistant for story writers and media agencies working on
@@ -76,7 +64,7 @@ python scripts/smoke_test.py             # checks the key and model names
 python scripts/download_reports.py       # fetches approved PDFs into data/raw/
 PYTHONPATH=src python -m media_agent.cli build v1
 PYTHONPATH=src python -m media_agent.cli ask "Which genres do Tier 2 Hindi OTT viewers prefer?"
-python app.py                            # web UI at http://localhost:7860
+streamlit run streamlit_app.py           # web UI at http://localhost:8501
 ```
 
 ## Project layout
@@ -87,5 +75,12 @@ data/catalogue.csv     the report list (human approved)
 data/snapshots/v1/     frozen library built from the catalogue
 src/media_agent/       the agent (see comments at the top of each file)
 tests/                 tests on fictional fixture reports
-app.py                 Gradio web app
+streamlit_app.py       web page (Streamlit), deployed on Streamlit Community Cloud
 ```
+
+## Deploy (Streamlit Community Cloud, free)
+
+1. Sign in at share.streamlit.io with GitHub.
+2. Create app: repo `priyanshi-2005/Media-trends-agent`, branch `main`, file `streamlit_app.py`.
+3. In Advanced settings > Secrets, add `NVIDIA_API_KEY = "nvapi-..."`.
+Every push to `main` redeploys automatically.
