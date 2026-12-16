@@ -7,7 +7,7 @@ only from a fixed library of public media-consumption reports published between 
 Every fact links to the report and page it came from. Creative ideas are clearly labelled as
 hypotheses to test, never as facts.
 
-> **Status:** early build. The agent, tests and web page work. The report library (69 candidates)
+> **Status:** early build. The agent, tests and web page work. The report library (60 candidates)
 > is waiting for review, so the live app has no data yet.
 
 ---
