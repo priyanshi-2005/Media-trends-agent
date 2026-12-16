@@ -1,0 +1,5 @@
+report_id,title,publisher,year,url,formats,language,status,notes
+fx-ott-2025,Fictional OTT Audience Study 2025,Test Publisher,2025,https://example.org/ott-2025.pdf,series_ott|film_ott,en,approved,FICTIONAL test fixture
+fx-boxoffice-2024,Fictional Box Office Review 2024,Test Publisher,2024,https://example.org/bo-2024.pdf,film_theatrical,en,approved,FICTIONAL test fixture
+fx-old-2019,Fictional Old Report 2019,Test Publisher,2019,https://example.org/old-2019.pdf,tv,en,approved,FICTIONAL test fixture
+fx-excluded,Excluded report,Test Publisher,2025,https://example.org/x.pdf,tv,en,excluded,FICTIONAL test fixture

@@ -1,0 +1,30 @@
+# Every setting that can change an answer lives here and is versioned in git.
+# Changing any of them changes the "run fingerprint", so old cached answers are not reused.
+
+workflow_version: "0.1.0"
+prompt_version: "answer-v1"
+snapshot: "v1"            # which frozen corpus snapshot to answer from
+
+nvidia:
+  base_url: "https://integrate.api.nvidia.com/v1"
+  rerank_url: "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-1b/reranking"
+  embed_model: "nvidia/llama-3.2-nemoretriever-300m-embed-v2"   # multilingual, includes Hindi
+  embed_dimensions: 1024
+  rerank_model: "nvidia/nemotron-3.5-rerank-1b"
+  chat_model: "nvidia/nemotron-3.5-super-vl-120b-a12b"          # confirm with scripts/smoke_test.py
+  temperature: 0
+  top_p: 1
+  seed: 42
+  max_tokens: 2000
+  timeout_s: 60
+  max_retries: 2
+
+retrieval:
+  bm25_k: 30          # keyword hits to consider
+  dense_k: 30         # meaning-based hits to consider
+  rrf_k: 60           # reciprocal-rank-fusion constant
+  fused_k: 20         # candidates sent to the reranker
+  final_k: 8          # evidence passages given to the writer model
+  min_evidence: 2     # fewer than this -> "insufficient evidence"
+  use_rerank: true
+  use_dense: true

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+# Raw report PDFs stay out of git (size + publisher terms). The catalogue lists their URLs.
+data/raw/*
+!data/raw/.gitkeep
+# Runtime caches
+.cache/

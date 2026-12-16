@@ -1,0 +1,31 @@
+# Every push to main that passes tests is mirrored to the Hugging Face Space.
+# Needs two settings in the GitHub repo:
+#   secret   HF_TOKEN   - a Hugging Face "write" token
+#   variable HF_SPACE   - e.g. priyanshi-ag2012/media-trends-agent
+# The NVIDIA_API_KEY is set separately in the Space's own Settings > Secrets.
+name: deploy to hugging face
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, lfs: true}
+      - name: Push to Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
