@@ -104,5 +104,5 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], di
         rep = snap.reports[ch.report_id]
         evidence.append(Evidence(evidence_id=f"E{n}", chunk_id=cid, report_id=rep.report_id, title=rep.title,
                                  publisher=rep.publisher, year=rep.year, page=ch.page, url=rep.url,
-                                 text=ch.text, score=score))
+                                 text=ch.text, score=score, kind=rep.kind))
     return evidence, trace

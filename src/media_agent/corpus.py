@@ -28,6 +28,7 @@ def load_catalogue(path: Path = CATALOGUE, only_approved: bool = True) -> list[R
             year=int(r["year"]), url=r["url"].strip(),
             formats=[x.strip() for x in r.get("formats", "").split("|") if x.strip()],
             language=r.get("language", "en").strip() or "en",
+            kind=(r.get("kind") or "full_pdf").strip(),
             status=r.get("status", "candidate").strip(), notes=r.get("notes", "").strip(),
         )
         if not only_approved or rep.status == "approved":

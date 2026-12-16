@@ -1,0 +1,33 @@
+# Run by hand after approving reports in data/catalogue.csv.
+# Downloads the reports, builds the frozen snapshot (with NVIDIA embeddings),
+# runs the tests, and commits the snapshot so the Space can use it.
+name: build snapshot
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: "Snapshot name, e.g. v1"
+        required: true
+        default: "v1"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/download_reports.py
+      - run: PYTHONPATH=src python -m media_agent.cli build "${{ inputs.snapshot }}"
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      - run: pytest -q
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots/${{ inputs.snapshot }}
+          git commit -m "Build snapshot ${{ inputs.snapshot }}" || echo "No changes"
+          git push

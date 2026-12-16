@@ -47,6 +47,7 @@ class Report(BaseModel):
     url: str
     formats: list[str] = []
     language: str = "en"
+    kind: str = "full_pdf"      # full_pdf | public_highlights (summary page of a paid report)
     status: str = "candidate"   # candidate | approved | excluded
     notes: str = ""
 
@@ -62,6 +63,7 @@ class Evidence(BaseModel):
     url: str
     text: str
     score: float
+    kind: str = "full_pdf"
 
 
 class Claim(BaseModel):

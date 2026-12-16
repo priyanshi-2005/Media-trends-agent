@@ -176,7 +176,9 @@ def render_markdown(ans: FinalAnswer) -> str:
         out += ["", "### Gaps in the evidence"] + [f"- {g}" for g in ans.gaps]
     if ans.evidence:
         out += ["", "### Sources"]
-        out += [f"- **[{e.evidence_id}]** {e.title}, {e.publisher} ({e.year}), page {e.page}. [link]({e.url}#page={e.page})"
+        out += [f"- **[{e.evidence_id}]** {e.title}, {e.publisher} ({e.year}), page {e.page}"
+                + (" (public highlights)" if e.kind == "public_highlights" else "")
+                + (f". [link]({e.url}#page={e.page})" if e.url.endswith(".pdf") else f". [link]({e.url})")
                 for e in ans.evidence]
     if ans.withheld:
         out += ["", f"<details><summary>{len(ans.withheld)} claim(s) withheld by the citation checker</summary>", ""]
