@@ -1,26 +1,57 @@
-# Media Trends Agent (Hindi films & series)
+# Media Trends Agent 🎬
 
-A **deterministic, source-backed** assistant for story writers and media agencies working on
-Hindi films and series in India. It answers questions only from a fixed set of public
-media-consumption reports (2022 to 2026), and every fact links to a report page.
+**A source-backed research assistant for Hindi film and series creators in India.**
 
-> Status: early build. The report catalogue is being assembled; tests run on fictional fixtures.
+Story writers and media agencies ask a question in English, Hindi or Hinglish, and the agent answers
+only from a fixed library of public media-consumption reports published between 2022 and 2026.
+Every fact links to the report and page it came from. Creative ideas are clearly labelled as
+hypotheses to test, never as facts.
+
+> **Status:** early build. The agent, tests and web page work. The report library (69 candidates)
+> is waiting for review, so the live app has no data yet.
+
+---
+
+## What it does
+
+Ask: *"What kind of Hindi films do audiences under 30 go to theatres for?"*
+
+The agent returns:
+
+- **What the reports say:** short factual findings, each with a citation like `[E1]`
+- **Creative hypotheses:** story or content ideas inspired by those facts, each with a cheap way to test it
+- **Gaps in the evidence:** what the reports don't cover, so you know where the answer stops
+- **Sources:** report title, publisher, year and page number, with a link
+- **Status:** `answered`, `partial`, `insufficient evidence` or `needs clarification`
+
+It refuses to guess. If the library doesn't cover a question, it says so instead of making something up.
+
+## Three promises
+
+| Promise | How the code keeps it |
+|---|---|
+| **Source-backed** | Every factual claim must cite a retrieved page. Code checks that every number in the claim appears on that page. Claims that fail are withheld and shown as withheld. |
+| **Repeatable** | Same question + same library + same settings → same evidence, same citations in the same order. Verified answers are saved and returned word for word on a repeat. |
+| **Honest about weak evidence** | Each source is tagged `full_pdf`, `public_highlights` or `secondary`, and the answer shows which kind it used. |
+
+---
 
 ## How it works, in plain words
 
 There are two halves.
 
-**1. Offline: turn reports into a searchable, frozen library ("snapshot")**
+### 1. Offline: turn reports into a frozen, searchable library ("snapshot")
 
 | Step | Tool | What it does |
 |---|---|---|
-| Catalogue | `data/catalogue.csv` | The human-approved list of reports. Only `status=approved` rows are used. |
-| Read PDFs | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. |
+| Catalogue | `data/catalogue.csv` | The human-approved list of reports. Only rows with `status=approved` are used. |
+| Download | `scripts/download_reports.py` | Fetches PDFs, and saves web pages as clean text. |
+| Read | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. |
 | Keyword index | **SQLite FTS5 (BM25)** | A classic search engine built into Python. Same query, same results, always. |
-| Meaning index | **NVIDIA `llama-3.2-nemoretriever-300m-embed-v2`** | Turns each page into a list of numbers ("embedding") so we can find pages that *mean* the same thing, even across Hindi and English. |
-| Manifest | `manifest.json` | Fingerprints (hashes) of the data, so we can prove which library produced an answer. |
+| Meaning index | **NVIDIA `llama-3.2-nemoretriever-300m-embed-v2`** | Turns each page into a list of numbers ("embedding"), so the agent can find pages that *mean* the same thing, even across Hindi and English. |
+| Manifest | `manifest.json` | Fingerprints (hashes) of the data, to prove which library produced an answer. |
 
-**2. Online: answer a question, with code in control (LangGraph)**
+### 2. Online: answer a question, with code in control (LangGraph)
 
 ```mermaid
 flowchart LR
@@ -35,52 +66,106 @@ flowchart LR
   V --> F
 ```
 
-| Node | Tool | What it does |
+| Step (node) | Tool | What it does |
 |---|---|---|
-| `check_brief` | Python | Cleans the question and computes a fingerprint of everything that could change the answer. |
-| `cache_lookup` | SQLite | If this exact brief was answered before on the same library and settings, return the saved answer word for word. |
-| `retrieve` | BM25 + embeddings + **NVIDIA `nemotron-3.5-rerank-1b`** | Finds candidate pages two ways, merges the lists by rank, then a reranker model re-scores them. Ties always break by page ID. |
-| `generate` | **NVIDIA Nemotron chat model** via the OpenAI-compatible API | Writes claims as JSON. Temperature 0 and `guided_json` force a fixed shape. |
-| `validate` | Plain Python | Drops any fact that cites nothing, cites a page we didn't retrieve, or contains a number not on the cited page. |
-| `finish` | Python | Picks a status: answered, partial, or insufficient evidence. Saves verified answers. |
+| `check_brief` | Python | Cleans up the question and makes a fingerprint of everything that could change the answer. |
+| `cache_lookup` | SQLite | If this exact question was answered before on the same library and settings, returns the saved answer. |
+| `retrieve` | BM25 + embeddings + **NVIDIA `nemotron-3.5-rerank-1b`** | Finds pages two ways and merges the lists by rank. A reranker model then re-scores them. Ties always break by page ID. |
+| `generate` | **NVIDIA Nemotron chat model** (OpenAI-compatible API) | Writes claims as JSON. Temperature 0 and `guided_json` force a fixed shape. |
+| `validate` | Plain Python | Drops any fact that cites nothing, cites a page that wasn't retrieved, or has a number not on the cited page. |
+| `finish` | Python | Picks the status and saves verified answers. |
 
-**Why LangGraph?** Each step is a node and each arrow is an ordinary Python `if`, so the model
-never decides the route. That is what makes the workflow repeatable.
+**Why LangGraph?** Each step is a box (node), and each arrow is an ordinary Python `if`. The model
+never decides what happens next, which is what makes the workflow repeatable.
 
-**Why not "temperature 0 = deterministic"?** Hosted models can still vary slightly run to run.
-So we make everything *around* the model deterministic, check its output in code, and cache
-verified answers so a repeat question gets the identical answer.
+**Why isn't "temperature 0" enough?** Hosted models can still vary slightly from run to run. So we
+make everything *around* the model deterministic, check its output in code, and save verified answers.
+
+---
+
+## The report library
+
+`data/catalogue.csv` has one row per report edition:
+
+| Column | Meaning |
+|---|---|
+| `report_id` | Short stable ID, used in citations and file names |
+| `year` | Publication year (the library covers 2022 to 2026) |
+| `formats` | `film_theatrical`, `film_ott`, `series_ott`, `tv` (used to filter searches) |
+| `kind` | `full_pdf` (complete report), `public_highlights` (free summary of a paid report), `secondary` (platform or press source) |
+| `status` | `candidate` → `approved` or `excluded`. Only `approved` rows enter a snapshot. |
+
+**Scope:** Hindi-language (Bollywood) films and series, India, published 2022 to 2026.
+Raw PDFs are not stored in git. The catalogue keeps the original links, and the publishers keep their rights.
+
+---
 
 ## Run it locally
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest                                   # runs on fictional fixtures, no key needed
+pytest                                   # runs on fictional test reports, no key needed
 
 cp .env.example .env                     # put your NVIDIA key here (never commit it)
 export $(cat .env | xargs)
 python scripts/smoke_test.py             # checks the key and model names
-python scripts/download_reports.py       # fetches approved PDFs into data/raw/
+python scripts/download_reports.py       # fetches approved reports into data/raw/
 PYTHONPATH=src python -m media_agent.cli build v1
-PYTHONPATH=src python -m media_agent.cli ask "Which genres do Tier 2 Hindi OTT viewers prefer?"
-streamlit run streamlit_app.py           # web UI at http://localhost:8501
+PYTHONPATH=src python -m media_agent.cli ask "Which genres do Hindi OTT viewers prefer?"
+streamlit run streamlit_app.py           # web page at http://localhost:8501
 ```
+
+## GitHub Actions (automation)
+
+| Workflow | When it runs | What it does |
+|---|---|---|
+| `tests` | Every push and PR | Runs the test suite |
+| `nvidia smoke test` | By hand | Checks that the `NVIDIA_API_KEY` secret works and the model names exist |
+| `build snapshot` | By hand | Downloads approved reports, builds the library with NVIDIA embeddings, commits it |
+
+## Deploy (Streamlit Community Cloud, free)
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. Create an app: repo `priyanshi-2005/Media-trends-agent`, branch `main`, file `streamlit_app.py`.
+3. In **Advanced settings → Secrets**, add `NVIDIA_API_KEY = "nvapi-..."`.
+
+Every push to `main` redeploys automatically.
 
 ## Project layout
 
 ```
-config/settings.yaml   every model name and number that can change an answer
-data/catalogue.csv     the report list (human approved)
-data/snapshots/v1/     frozen library built from the catalogue
-src/media_agent/       the agent (see comments at the top of each file)
-tests/                 tests on fictional fixture reports
-streamlit_app.py       web page (Streamlit), deployed on Streamlit Community Cloud
+config/settings.yaml    every model name and number that can change an answer
+data/catalogue.csv      the report list (human approved)
+data/snapshots/v1/      frozen library built from the catalogue
+src/media_agent/
+  corpus.py             catalogue → page-level chunks
+  index.py              chunks → snapshot (keyword + meaning indexes)
+  retrieve.py           hybrid search with a fixed order
+  nvidia.py             NVIDIA Build calls, with an on-disk cache
+  prompts.py            the one prompt the model sees
+  validate.py           citation and number checks
+  graph.py              the LangGraph workflow and answer formatting
+scripts/                smoke test, report downloader
+tests/                  tests on fictional fixture reports
+streamlit_app.py        the web page
 ```
 
-## Deploy (Streamlit Community Cloud, free)
+## Glossary
 
-1. Sign in at share.streamlit.io with GitHub.
-2. Create app: repo `priyanshi-2005/Media-trends-agent`, branch `main`, file `streamlit_app.py`.
-3. In Advanced settings > Secrets, add `NVIDIA_API_KEY = "nvapi-..."`.
-Every push to `main` redeploys automatically.
+- **Agent:** a program that uses an AI model as one step inside a larger, code-controlled process.
+- **RAG (retrieval-augmented generation):** find relevant text first, then have the model answer only from it.
+- **Embedding:** a list of numbers that represents a text's meaning. Similar meanings give similar numbers.
+- **BM25:** a classic keyword-ranking formula used by search engines.
+- **Reranker:** a model that re-scores a short list of search results for relevance.
+- **Snapshot:** a frozen, versioned copy of the library, so answers can be reproduced.
+- **Guided JSON:** a setting that forces the model's reply to match a JSON schema.
+
+## Roadmap
+
+- [x] LangGraph workflow, hybrid search, citation validator, tests
+- [x] Streamlit web page
+- [ ] Review and approve the report catalogue (target 80 to 100 reports)
+- [ ] Build snapshot v1 and deploy
+- [ ] 30 to 50 test questions with expected pages, plus repeat-run checks
+- [ ] Hindi and Hinglish question testing
