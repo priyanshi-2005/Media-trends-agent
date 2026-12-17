@@ -1,0 +1,21 @@
+{
+ "snapshot": "v1",
+ "reports": 60,
+ "chunks": 1648,
+ "missing_sources": [
+  "ficci-ey-2022",
+  "ficci-ey-2024",
+  "kantar-iamai-2024",
+  "mpa-beyond-screens-2024",
+  "mpa-ii-feb-2024",
+  "mpa-india-ov-1h-2024"
+ ],
+ "embeddings": {
+  "model": "nvidia/nemotron-3.5-embed-1b",
+  "dimensions": 2048
+ },
+ "hashes": {
+  "reports.json": "0a7f22c618e99ba9fdddb3e02a4897df696138d60ce7ca730628ca69866ddb56",
+  "chunks.jsonl": "db193e85e1d29f31069a7afc5754c193f1647c0cbd7d2075b1bd00936a97c752"
+ }
+}

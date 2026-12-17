@@ -1,0 +1,890 @@
+[
+ {
+  "report_id": "ey-film-exhibition-2025",
+  "title": "The story of film exhibition in India 2025",
+  "publisher": "EY",
+  "year": 2025,
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/pdf/ey-the-story-of-film-exhibition-in-india-2025.pdf",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Cinema-going behaviour and theatres."
+ },
+ {
+  "report_id": "ficci-ey-2022",
+  "title": "Tuning into consumer: Indian M&E rebounds with a customer-centric approach",
+  "publisher": "FICCI and EY",
+  "year": 2022,
+  "url": "https://assets.ey.com/content/dam/ey-sites/ey-com/en_in/topics/media-and-entertainment/2022/ey-ficci-m-and-e-report-tuning-into-consumer_v3.pdf",
+  "formats": [
+   "film_theatrical",
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Covers CY2021. Title from URL; verify cover."
+ },
+ {
+  "report_id": "ficci-ey-2023",
+  "title": "Windows of opportunity: India's M&E sector maximizing across segments",
+  "publisher": "FICCI and EY",
+  "year": 2023,
+  "url": "https://www.ey.com/en_in/insights/media-entertainment/windows-of-opportunity-indias-m-e-sector-maximizing-across-segments",
+  "formats": [
+   "film_theatrical",
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Covers CY2022. Landing page; direct PDF link still to find."
+ },
+ {
+  "report_id": "ficci-ey-2024",
+  "title": "#Reinvent: India's media & entertainment sector is innovating for the future",
+  "publisher": "FICCI and EY",
+  "year": 2024,
+  "url": "https://assets.ey.com/content/dam/ey-sites/ey-com/en_in/topics/media-and-entertainment/2024/ey-in-india-s-media-entertainment-sector-is-innovating-for-the-future-03-2024-v1.pdf",
+  "formats": [
+   "film_theatrical",
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "March 2024; covers CY2023. Verified."
+ },
+ {
+  "report_id": "ficci-ey-2025",
+  "title": "Shape the future: Indian media and entertainment is scripting a new story",
+  "publisher": "FICCI and EY",
+  "year": 2025,
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-shape-the-future-indian-media-and-entertainment-is-scripting-a-new-story.pdf",
+  "formats": [
+   "film_theatrical",
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "March 2025; 25th edition; covers CY2024. Verified."
+ },
+ {
+  "report_id": "ficci-ey-2026",
+  "title": "Stories, scale and impact: Unlocking India's media and entertainment economy",
+  "publisher": "FICCI and EY",
+  "year": 2026,
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/documents/ey-stories-scale-and-impact-unlocking-indias-media-and-entertainment-economy.pdf",
+  "formats": [
+   "film_theatrical",
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Likely the March 2026 edition (covers CY2025); verify."
+ },
+ {
+  "report_id": "ipsos-ott-content-selection-2025",
+  "title": "Navigating the Labyrinth of OTT Content Selection",
+  "publisher": "Ipsos India",
+  "year": 2025,
+  "url": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2025-06/Navigating%20the%20Labyrinth%20of%20OTT%20Content%20Selection_1.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "June 2025. How viewers choose what to watch: key for writers."
+ },
+ {
+  "report_id": "kantar-iamai-2024",
+  "title": "Internet in India 2024",
+  "publisher": "Kantar and IAMAI",
+  "year": 2024,
+  "url": "https://www.iamai.in/sites/default/files/research/Kantar_%20IAMAI%20report_2024_.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Internet and OTT adoption, urban vs rural. Not Hindi-specific."
+ },
+ {
+  "report_id": "kpmg-film-city-2025",
+  "title": "Beyond the frame: Creating a cinematic hub through a dynamic film city",
+  "publisher": "KPMG India",
+  "year": 2025,
+  "url": "https://assets.kpmg.com/content/dam/kpmgsites/in/pdf/2025/01/beyond-the-frame-creating-a-cinematic-hub-through-a-dynamic-film-city.pdf",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Jan 2025. Industry-side; check audience content."
+ },
+ {
+  "report_id": "mpa-beyond-screens-2024",
+  "title": "Beyond Screens: Streaming VOD's Impact on India's Creative Economy",
+  "publisher": "Media Partners Asia",
+  "year": 2024,
+  "url": "https://media-partners-asia.com/MPA2024/Beyond_Screens_Streaming_VOD's_Impact_on_India's_Creative_Economy_.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Industry-commissioned study; record sponsor."
+ },
+ {
+  "report_id": "mpa-ii-feb-2024",
+  "title": "India online video report (Feb 2024)",
+  "publisher": "Media Partners Asia",
+  "year": 2024,
+  "url": "https://media-partners-asia.com/MPA_II&I/290224/Report.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Title to verify from PDF cover."
+ },
+ {
+  "report_id": "mpa-india-ov-1h-2024",
+  "title": "India Online Video 1H 2024 (media release)",
+  "publisher": "Media Partners Asia",
+  "year": 2024,
+  "url": "https://media-partners-asia.com/AMPD2024/1H/Media_Release_India_Online_Video_1H_2024.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Public release of a paid report."
+ },
+ {
+  "report_id": "ormax-accompaniment-2024",
+  "title": "The Bollywood Accompaniment Report 2024",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://ormaxmedia.com/data/insights/library/TheBollywoodTheatricalAccompanimentReport2024-OrmaxMedia.pdf",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Who Hindi film-goers watch with."
+ },
+ {
+  "report_id": "ormax-avod-rise",
+  "title": "A rise in AVOD audience fuels India's OTT growth",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/a-rise-in-avod-audience-fuels-indias-ott-growth.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-avod-segments",
+  "title": "Segmenting Indian AVOD audience",
+  "publisher": "Ormax Media",
+  "year": 2022,
+  "url": "https://www.ormaxmedia.com/insights/stories/segmenting-indian-avod-audience.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-bo-10k-2022",
+  "title": "10K Crore: Return of the box office",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/10k-crore-return-of-the-box-office.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "CY2022 annual box office; year approximate."
+ },
+ {
+  "report_id": "ormax-bo-12k-2023",
+  "title": "12K Crore: A new record at the India box office",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/12k-crore-a-new-record-at-the-india-box-office.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "CY2023 annual box office; year approximate."
+ },
+ {
+  "report_id": "ormax-bo-2024",
+  "title": "The Ormax Box Office Report: 2024",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/data/library/TheOrmaxBoxOfficeReport-2024.pdf",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Covers CY2024; Hindi share, dubbed South films 31%."
+ },
+ {
+  "report_id": "ormax-bo-2025",
+  "title": "The Ormax Box Office Report: 2025",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/data/library/TheOrmaxBoxOfficeReport-2025.pdf",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Published 15 Jan 2026; Hindi best-ever Rs 5,504 Cr. Verified."
+ },
+ {
+  "report_id": "ormax-bo-divide",
+  "title": "The great Indian box office divide",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-great-indian-box-office-divide.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-bo-long-tail",
+  "title": "India box office: Resurgence of the long tail",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/india-box-office-resurgence-of-the-long-tail.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-bo-size-matters",
+  "title": "At the box office, size matters... more than ever before!",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/at-the-box-office-size-matters-more-than-ever-before.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-cine-sense-2023",
+  "title": "Cine Sense: Five types of Hindi film-goers in India",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/cine-sense-five-types-of-hindi-film-goers-in-india.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Hindi audience segments: key for writers."
+ },
+ {
+  "report_id": "ormax-cinema-habit",
+  "title": "Is cinema-going a 'habit' in India?",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/is-cinema-going-a-habit-in-india.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-cinema-luxury",
+  "title": "Cinema: Mass entertainment or luxury item?",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/cinema-mass-entertainment-or-luxury-item.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-ctv-growth",
+  "title": "India's CTV growth story in numbers",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/indias-ctv-growth-story-in-numbers.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-ctv-micro-spectrum",
+  "title": "From CTV to Micro Dramas: India's fascinating OTT spectrum",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/from-ctv-to-micro-dramas-indias-fascinating-ott-spectrum.html",
+  "formats": [
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-ctv-prime-time",
+  "title": "The Connected TV Era: India's New Prime Time",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-connected-tv-era-indias-new-prime-time.html",
+  "formats": [
+   "film_ott",
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-dhurandhar-venn",
+  "title": "Venn It Happens: Dhurandhar's audience in theatres and on streaming",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/venn-it-happens-dhurandhars-audience-in-theatres-and-on-streaming.html",
+  "formats": [
+   "film_theatrical",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Hindi film case study."
+ },
+ {
+  "report_id": "ormax-dubbed-delivered",
+  "title": "Dubbed & delivered",
+  "publisher": "Ormax Media",
+  "year": 2022,
+  "url": "https://www.ormaxmedia.com/insights/stories/dubbed-and-delivered.html",
+  "formats": [
+   "film_theatrical",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Dubbed content consumption; year approximate."
+ },
+ {
+  "report_id": "ormax-english-content",
+  "title": "English content in India: No longer niche",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/english-content-in-india-no-longer-niche.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Context on language competition; year approximate."
+ },
+ {
+  "report_id": "ormax-franchise-power-list",
+  "title": "The power list: Top 100 franchises in Hindi cinema",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-power-list-top-100-franchises-in-hindi-cinema.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-franchise-reality",
+  "title": "Content over familiarity: The franchise reality-check",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/content-over-familiarity-the-franchise-reality-check.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-isolation-inclusion",
+  "title": "Emerging OTT trend: From isolation to inclusion",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/emerging-ott-trend-from-isolation-to-inclusion.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Draws on Ormax SVOD Audience Report 2024."
+ },
+ {
+  "report_id": "ormax-just-short-500m",
+  "title": "Just short of 500 Million",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/just-short-of-500-million.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "OTT universe sizing; year approximate."
+ },
+ {
+  "report_id": "ormax-kdramas",
+  "title": "K-Dramas in India: The growth story in numbers",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/k-dramas-in-india-the-growth-story-in-numbers.html",
+  "formats": [
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Context on competing content."
+ },
+ {
+  "report_id": "ormax-micro-dramas",
+  "title": "Micro Dramas: The India Story",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/micro-dramas-the-india-story.html",
+  "formats": [
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Short-form series format."
+ },
+ {
+  "report_id": "ormax-originals-2023",
+  "title": "Streaming originals in India: The 2023 story",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/streaming-originals-in-india-the-2023-story.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-originals-2024",
+  "title": "Streaming originals in India: The 2024 story",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/streaming-originals-in-india-the-2024-story.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-ott-2023",
+  "title": "The Ormax OTT Audience Report: 2023",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/data/library/TheOrmaxOTTAudienceReport-Sizing-2023-Details.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Fieldwork Jul-Sep 2023; OTT universe 481.1M. Verified."
+ },
+ {
+  "report_id": "ormax-ott-2025",
+  "title": "The Ormax OTT Audience Report: 2025",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-ormax-ott-audience-report-2025.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "601M OTT users, 148M paid subscriptions."
+ },
+ {
+  "report_id": "ormax-ott-2026",
+  "title": "The Ormax OTT Audience Report: 2026",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-ormax-ott-audience-report-2026.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-ott-growth-2022",
+  "title": "India's OTT universe: The growth story",
+  "publisher": "Ormax Media",
+  "year": 2022,
+  "url": "https://www.ormaxmedia.com/insights/stories/indias-ott-universe-the-growth-story.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-ott-linear-venn",
+  "title": "Venn It Happens: OTT & Linear TV audience intersection",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/venn-it-happens-ott-and-linear-tv-audience-intersection.html",
+  "formats": [
+   "series_ott",
+   "tv"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-owomaniya-2023",
+  "title": "O Womaniya! 2023: Quantifying gender diversity in Indian entertainment",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/o-womaniya-2023-quantifying-gender-diversity-in-indian-entertainment.html",
+  "formats": [
+   "film_theatrical",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Gender representation in crews/content."
+ },
+ {
+  "report_id": "ormax-owomaniya-2025",
+  "title": "OWomaniya! 2025: Quantifying gender diversity in Indian entertainment",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/owomaniya-2025-quantifying-gender-diversity-in-indian-entertainment.html",
+  "formats": [
+   "film_theatrical",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-right-draft-2023",
+  "title": "The Right Draft: 2023",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-right-draft-2023.html",
+  "formats": [
+   "film_theatrical",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Script/story research: check fit."
+ },
+ {
+  "report_id": "ormax-right-draft-2026",
+  "title": "The Right Draft 2026",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-right-draft-2026.html",
+  "formats": [
+   "film_theatrical",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Script/story research: check fit."
+ },
+ {
+  "report_id": "ormax-sizing-cinema-2022",
+  "title": "Sizing the cinema: How big is India's theatre-going population?",
+  "publisher": "Ormax Media",
+  "year": 2023,
+  "url": "https://www.ormaxmedia.com/insights/stories/sizing-the-cinema-how-big-is-indias-theatre-going-population.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-sizing-cinema-2023",
+  "title": "Sizing the cinema: India's theatre-going population in numbers",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/sizing-the-cinema-indias-theatre-going-population-in-numbers.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "157.4M theatre-goers in 2023."
+ },
+ {
+  "report_id": "ormax-south-threat",
+  "title": "Threat from the South: Bollywood's story problem",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/threat-from-the-south-bollywoods-story-problem.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "From Bollywood Image Report 2024: story perception."
+ },
+ {
+  "report_id": "ormax-streamtime-h1-2024",
+  "title": "Stream Time: The best of 2024 so far",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/stream-time-the-best-of-2024-so-far.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Jan-Jun 2024."
+ },
+ {
+  "report_id": "ormax-supply-2024",
+  "title": "Supply trends: Indian streaming originals in 2024",
+  "publisher": "Ormax Media",
+  "year": 2024,
+  "url": "https://www.ormaxmedia.com/insights/stories/supply-trends-indian-streaming-originals-in-2024.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Genres and languages of originals released."
+ },
+ {
+  "report_id": "ormax-supply-2025",
+  "title": "Supply trends: Indian streaming originals in 2025",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/supply-trends-indian-streaming-originals-in-2025.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Genres and languages of originals released."
+ },
+ {
+  "report_id": "ormax-svod-segments",
+  "title": "Segmenting Indian SVOD audience",
+  "publisher": "Ormax Media",
+  "year": 2022,
+  "url": "https://www.ormaxmedia.com/insights/stories/segmenting-indian-svod-audience.html",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-svod-theatrical-venn",
+  "title": "Venn It Happens: SVOD & Theatrical audience intersection",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/venn-it-happens-svod-and-theatrical-audience-intersection.html",
+  "formats": [
+   "film_theatrical",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "ormax-tobar-2026",
+  "title": "The Ormax Bollywood Audience Report (TOBAR) 2026",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-ormax-bollywood-audience-report-tobar-2026.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Published 18 May 2026; 57% of Hindi BO from under-30s. Verified."
+ },
+ {
+  "report_id": "ormax-tobar-2026-types",
+  "title": "TOBAR 2026: Five types of Hindi theatregoers in India",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/tobar-2026-five-types-of-hindi-theatregoers-in-india.html",
+  "formats": [
+   "film_theatrical"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": "Compare with Cine Sense 2023."
+ },
+ {
+  "report_id": "ormax-top50-h1-2025",
+  "title": "Top 50 streaming originals in India: Jan-Jun 2025",
+  "publisher": "Ormax Media",
+  "year": 2025,
+  "url": "https://www.ormaxmedia.com/insights/stories/top-50-streaming-originals-in-india-jan-jun-2025.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ },
+ {
+  "report_id": "ormax-watchlist-h1-2026",
+  "title": "The India OTT Watchlist: Jan-Jun 2026",
+  "publisher": "Ormax Media",
+  "year": 2026,
+  "url": "https://www.ormaxmedia.com/insights/stories/the-india-ott-watchlist-jan-jun-2026.html",
+  "formats": [
+   "series_ott",
+   "film_ott"
+  ],
+  "language": "en",
+  "kind": "public_highlights",
+  "status": "approved",
+  "notes": ""
+ }
+]
