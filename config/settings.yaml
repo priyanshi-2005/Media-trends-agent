@@ -25,7 +25,8 @@ nvidia:
   seed: 42
   max_tokens: 2000
   timeout_s: 60
-  max_retries: 2
+  max_retries: 4
+  min_seconds_between_calls: 1.6   # stays under the ~40 requests/minute free limit
 
 retrieval:
   bm25_k: 30          # keyword hits to consider

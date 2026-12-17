@@ -72,7 +72,9 @@ class NvidiaClient:
             out.append(hit)
             if hit is None:
                 missing.append(i)
-        for start in range(0, len(missing), 32):     # small batches respect rate limits
+        for n, start in enumerate(range(0, len(missing), 32)):   # small batches
+            if n:
+                time.sleep(self.cfg.get("min_seconds_between_calls", 1.6))   # free tier: ~40 requests/min
             idx = missing[start:start + 32]
             extra = {"dimensions": dims} if dims else {}
             resp = self.client.embeddings.create(
