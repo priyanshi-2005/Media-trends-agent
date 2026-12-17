@@ -8,10 +8,15 @@ snapshot: "v1"            # which frozen corpus snapshot to answer from
 nvidia:
   base_url: "https://integrate.api.nvidia.com/v1"
   rerank_url: "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-1b/reranking"
-  embed_model: "nvidia/llama-3.2-nemoretriever-300m-embed-v2"   # multilingual, includes Hindi
-  embed_dimensions: 1024
+  # Chosen from the smoke test on 17 Dec 2026: works with our key and matched a Hindi
+  # phrase to its English translation best (cosine 0.859 vs 0.802 for embed-8b).
+  embed_model: "nvidia/nemotron-3.5-embed-1b"
+  embed_dimensions: null      # null = model default (2048)
   rerank_model: "nvidia/nemotron-3.5-rerank-1b"
-  chat_model: "nvidia/nemotron-3.5-super-vl-120b-a12b"          # confirm with scripts/smoke_test.py
+  chat_model: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  # How we force JSON output. "json_schema" = OpenAI-style response_format (the hosted API
+  # rejected nvext.guided_json). Other options: "guided_json", "json_object".
+  structured_output: "json_schema"
   temperature: 0
   top_p: 1
   seed: 42

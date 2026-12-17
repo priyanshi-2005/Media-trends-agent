@@ -48,7 +48,7 @@ There are two halves.
 | Download | `scripts/download_reports.py` | Fetches PDFs, and saves web pages as clean text. |
 | Read | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. |
 | Keyword index | **SQLite FTS5 (BM25)** | A classic search engine built into Python. Same query, same results, always. |
-| Meaning index | **NVIDIA `llama-3.2-nemoretriever-300m-embed-v2`** | Turns each page into a list of numbers ("embedding"), so the agent can find pages that *mean* the same thing, even across Hindi and English. |
+| Meaning index | **NVIDIA `nemotron-3.5-embed-1b`** | Turns each page into a list of numbers ("embedding"), so the agent can find pages that *mean* the same thing, even across Hindi and English. |
 | Manifest | `manifest.json` | Fingerprints (hashes) of the data, to prove which library produced an answer. |
 
 ### 2. Online: answer a question, with code in control (LangGraph)

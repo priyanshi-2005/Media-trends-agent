@@ -74,9 +74,10 @@ class NvidiaClient:
                 missing.append(i)
         for start in range(0, len(missing), 32):     # small batches respect rate limits
             idx = missing[start:start + 32]
+            extra = {"dimensions": dims} if dims else {}
             resp = self.client.embeddings.create(
                 model=model, input=[texts[i] for i in idx], encoding_format="float",
-                dimensions=dims, extra_body={"input_type": input_type, "truncate": "END"},
+                extra_body={"input_type": input_type, "truncate": "END"}, **extra,
             )
             for i, item in zip(idx, sorted(resp.data, key=lambda d: d.index)):
                 out[i] = item.embedding
@@ -104,20 +105,50 @@ class NvidiaClient:
         return scores
 
     # ---------- structured generation ----------
-    def chat_json(self, system: str, user: str, schema: dict) -> dict:
-        """Temperature 0 + fixed seed + guided_json: the model can only emit JSON matching schema."""
+    def _structured_kwargs(self, schema: dict, mode: str) -> dict:
+        if mode == "json_schema":
+            return {"response_format": {"type": "json_schema",
+                                        "json_schema": {"name": "answer", "schema": schema, "strict": True}}}
+        if mode == "guided_json":
+            return {"extra_body": {"guided_json": schema}}
+        return {"response_format": {"type": "json_object"}}
+
+    def chat_json(self, system: str, user: str, schema: dict, model: str | None = None,
+                  mode: str | None = None) -> dict:
+        """Temperature 0 + fixed seed + a JSON schema the reply must follow."""
+        model = model or self.cfg["chat_model"]
+        mode = mode or self.cfg.get("structured_output", "json_schema")
+        if mode == "json_object":   # schema goes in the prompt instead
+            system = f"{system}\n\nJSON schema to follow:\n{json.dumps(schema)}"
         last_err = None
         for attempt in range(self.cfg["max_retries"] + 1):
+            resp = self.client.chat.completions.create(
+                model=model,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                temperature=self.cfg["temperature"], top_p=self.cfg["top_p"],
+                seed=self.cfg["seed"], max_tokens=self.cfg["max_tokens"],
+                **self._structured_kwargs(schema, mode),
+            )
             try:
-                resp = self.client.chat.completions.create(
-                    model=self.cfg["chat_model"],
-                    messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                    temperature=self.cfg["temperature"], top_p=self.cfg["top_p"],
-                    seed=self.cfg["seed"], max_tokens=self.cfg["max_tokens"],
-                    extra_body={"nvext": {"guided_json": schema}},
-                )
-                return json.loads(resp.choices[0].message.content)
-            except (json.JSONDecodeError, TypeError) as e:   # bad JSON: try again, bounded
+                return parse_json(resp.choices[0].message.content or "")
+            except ValueError as e:   # bad JSON: try again, bounded
                 last_err = e
                 time.sleep(1 + attempt)
         raise RuntimeError(f"Model did not return valid JSON: {last_err}")
+
+
+def parse_json(text: str) -> dict:
+    """Accepts plain JSON, or JSON wrapped in ```json fences or after a <think> block."""
+    text = text.strip()
+    if "</think>" in text:
+        text = text.split("</think>", 1)[1].strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        text = text[4:] if text.lower().startswith("json") else text
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError(f"no JSON object in reply: {text[:120]!r}")
+    try:
+        return json.loads(text[start:end + 1])
+    except json.JSONDecodeError as e:
+        raise ValueError(str(e)) from e

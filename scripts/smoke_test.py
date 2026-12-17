@@ -5,6 +5,7 @@ own, so one failure doesn't hide the others.
 """
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -45,9 +46,27 @@ for m in candidates:
 
 check(f"rerank {cfg['rerank_model']}",
       lambda: c.rerank("OTT audience size in India", ["India has many OTT users.", "Cricket scores."]))
-check(f"chat_json {cfg['chat_model']}",
-      lambda: c.chat_json("Reply in JSON.", "Say hello in Hindi.",
-                          {"type": "object", "properties": {"hello": {"type": "string"}}, "required": ["hello"]}))
+SCHEMA = {"type": "object", "properties": {"hello_hindi": {"type": "string"}, "count": {"type": "integer"}},
+          "required": ["hello_hindi", "count"]}
+PROMPT = "Say hello in Hindi (Devanagari) and count the words in: 'Hindi web series audience'."
 
-print("\nSummary:", {k: ("OK" if v else "FAIL") for k, v in results.items()})
-sys.exit(0 if results.get(f"chat_json {cfg['chat_model']}") else 1)
+
+def try_chat(model, mode):
+    t = time.time()
+    a = c.chat_json("Reply only in JSON.", PROMPT, SCHEMA, model=model, mode=mode)
+    b = c.chat_json("Reply only in JSON.", PROMPT, SCHEMA, model=model, mode=mode)
+    return f"{time.time() - t:.1f}s for 2 calls, same_both_times={a == b}, reply={a}"
+
+
+chat_models = [cfg["chat_model"]] + [m for m in (
+    "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash", "moonshotai/kimi-k3.1-pro") if m in ids and m != cfg["chat_model"]]
+for m in chat_models:
+    for mode in ("json_schema", "guided_json", "json_object"):
+        check(f"chat {m} [{mode}]", lambda m=m, mode=mode: try_chat(m, mode))
+
+print("\nSummary:")
+for k, v in results.items():
+    print(f"  {'OK  ' if v else 'FAIL'} {k}")
+main_ok = results.get(f"chat {cfg['chat_model']} [{cfg.get('structured_output', 'json_schema')}]")
+sys.exit(0 if main_ok and results.get(f"embed {cfg['embed_model']}") else 1)
