@@ -82,3 +82,19 @@ def test_all_claims_unverified_means_insufficient(snap, tmp_path):
     ans = agent.ask(Q)
     assert ans.status == "insufficient_evidence"
     assert llm.chat_calls == 2          # one bounded retry with feedback, then stop
+
+
+def test_web_page_footer_is_removed():
+    from media_agent.corpus import clean_web_text
+    raw = ("Source: https://example.org/x\nTitle\nLoading…\n57% of Hindi box office comes from under-30s.\n"
+           "Share this Insight\nRelated Insights\nOctober box office grossed 1,550 Cr\nREAD ›")
+    out = clean_web_text(raw)
+    assert "57%" in out and "1,550" not in out and "Source:" not in out and "Loading" not in out
+
+
+def test_split_respects_line_boundaries():
+    from media_agent.corpus import MAX_CHARS, _split
+    text = "\n".join(f"Line {i} " + "word " * 30 for i in range(80))
+    parts = _split(text)
+    assert all(len(p) <= MAX_CHARS for p in parts)
+    assert all(p.startswith("Line ") for p in parts)       # never cut mid-line

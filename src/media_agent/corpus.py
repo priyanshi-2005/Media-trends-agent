@@ -43,22 +43,39 @@ def _clean(text: str) -> str:
     return text.strip()
 
 
+# Web pages end with menus and "related articles" about OTHER reports. Anything after
+# these markers is cut, so a page can never be cited for another report's numbers.
+WEB_FOOTER_MARKERS = ("Related Insights", "Subscribe to stay updated", "You can read the coverage",
+                      "Share this Insight\nRelated")
+WEB_NOISE_LINES = {"Loading…", "Share this Insight", "READ ›", "×"}
+
+
+def clean_web_text(text: str) -> str:
+    lines = [ln for ln in text.splitlines() if not ln.startswith("Source: http")]
+    text = "\n".join(ln for ln in lines if ln.strip() not in WEB_NOISE_LINES)
+    cut = min((i for i in (text.find(m) for m in WEB_FOOTER_MARKERS) if i > 0), default=len(text))
+    return text[:cut].strip()
+
+
 def _split(text: str) -> list[str]:
+    """Split into chunks of at most MAX_CHARS, only at line or sentence boundaries."""
     if len(text) <= MAX_CHARS:
         return [text]
+    units: list[str] = []
+    for line in text.split("\n"):
+        if len(line) <= MAX_CHARS:
+            units.append(line)
+        else:   # a very long line: break at sentence ends
+            units.extend(re.split(r"(?<=[.!?])\s+", line))
     parts, buf = [], ""
-    for para in re.split(r"\n\s*\n", text):
-        if buf and len(buf) + len(para) > MAX_CHARS:
+    for u in units:
+        if buf and len(buf) + len(u) + 1 > MAX_CHARS:
             parts.append(buf.strip())
             buf = ""
-        buf += para + "\n\n"
+        buf += u + "\n"
     if buf.strip():
         parts.append(buf.strip())
-    # a single huge paragraph: hard-split
-    out = []
-    for p in parts:
-        out.extend(p[i:i + MAX_CHARS] for i in range(0, len(p), MAX_CHARS))
-    return out
+    return [p[i:i + MAX_CHARS] for p in parts for i in range(0, len(p), MAX_CHARS)]
 
 
 def find_source_file(report_id: str, raw_dir: Path = RAW_DIR) -> Path | None:
@@ -76,7 +93,8 @@ def chunk_report(report: Report, path: Path) -> list[Chunk]:
         with pymupdf.open(path) as doc:
             pages = [page.get_text("text", sort=True) for page in doc]
     else:
-        pages = path.read_text(encoding="utf-8").split("\f")
+        raw = path.read_text(encoding="utf-8")
+        pages = [clean_web_text(p) for p in raw.split("\f")] if raw.startswith("Source: http") else raw.split("\f")
     chunks = []
     for pno, raw in enumerate(pages, start=1):
         text = _clean(raw)

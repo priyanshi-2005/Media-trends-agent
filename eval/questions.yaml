@@ -1,0 +1,66 @@
+# Starter evaluation set. "expect" says what a good answer must do:
+#   answer      - should answer with citations
+#   insufficient - should say the library does not cover it
+# "should_cite" lists report_ids where the right evidence lives (any one is enough).
+- id: q01
+  question: What share of Hindi box office comes from audiences under 30?
+  expect: answer
+  should_cite: [ormax-tobar-2026]
+- id: q02
+  question: Where do Hindi film audiences discover new films, and which marketing sources matter most?
+  expect: answer
+  should_cite: [ormax-tobar-2026]
+- id: q03
+  question: What stops people from going to theatres more often to watch Hindi films?
+  expect: answer
+  should_cite: [ormax-tobar-2026, ormax-cinema-luxury, ey-film-exhibition-2025]
+- id: q04
+  question: How big is India's OTT audience and how fast has it grown?
+  expect: answer
+  should_cite: [ormax-ott-2025, ormax-ott-2026, ormax-ott-2023]
+- id: q05
+  question: What are the different types of Hindi film-goers?
+  expect: answer
+  should_cite: [ormax-cine-sense-2023, ormax-tobar-2026-types]
+- id: q06
+  question: How much did dubbed South Indian films contribute to Hindi box office in 2024 compared with 2025?
+  expect: answer
+  should_cite: [ormax-bo-2025, ormax-bo-2024]
+- id: q07
+  question: Which genres dominate Indian streaming originals?
+  expect: answer
+  should_cite: [ormax-supply-2024, ormax-supply-2025, ormax-originals-2024]
+- id: q08
+  question: What are micro dramas and how large is their audience in India?
+  expect: answer
+  should_cite: [ormax-micro-dramas, ormax-ctv-micro-spectrum]
+- id: q09
+  question: How do Indian viewers decide what to watch on OTT platforms?
+  expect: answer
+  should_cite: [ipsos-ott-content-selection-2025]
+- id: q10
+  question: Who do people usually watch Hindi films with in theatres?
+  expect: answer
+  should_cite: [ormax-accompaniment-2024]
+- id: q11
+  question: How is connected TV changing how families watch shows and films?
+  expect: answer
+  should_cite: [ormax-ctv-prime-time, ormax-ctv-growth]
+- id: q12
+  question: हिंदी फिल्मों के बॉक्स ऑफिस में 30 साल से कम उम्र के दर्शकों का कितना हिस्सा है?
+  expect: answer
+  should_cite: [ormax-tobar-2026]
+  user_type: story_writer
+- id: q13
+  question: Hindi filmon ke liye log theatre kyun kam jaate hain?
+  expect: answer
+  should_cite: [ormax-tobar-2026, ormax-cinema-luxury]
+- id: q14
+  question: Which team won the IPL cricket final in 2026?
+  expect: insufficient
+  should_cite: []
+- id: q15
+  question: How large was India's media and entertainment sector in 2025?
+  expect: answer
+  should_cite: [ficci-ey-2026]
+  user_type: agency

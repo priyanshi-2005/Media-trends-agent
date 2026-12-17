@@ -123,6 +123,7 @@ streamlit run streamlit_app.py           # web page at http://localhost:8501
 | `tests` | Every push and PR | Runs the test suite |
 | `nvidia smoke test` | By hand | Checks that the `NVIDIA_API_KEY` secret works and the model names exist |
 | `build snapshot` | By hand | Downloads approved reports, builds the library with NVIDIA embeddings, commits it |
+| `evaluate` | By hand | Asks every question in `eval/questions.yaml` twice and writes `eval/results.md`: right status, right source cited, same answer both times |
 
 ## Deploy (Streamlit Community Cloud, free)
 
