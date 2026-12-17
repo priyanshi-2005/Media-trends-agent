@@ -13,10 +13,13 @@ nvidia:
   embed_model: "nvidia/nemotron-3.5-embed-1b"
   embed_dimensions: null      # null = model default (2048)
   rerank_model: "nvidia/nemotron-3.5-rerank-1b"
+  # Chosen from the smoke test on 17 Dec 2026: all three JSON methods gave identical
+  # answers on repeat; guided_json was ~3.5x faster than json_schema for this model.
   chat_model: "nvidia/nemotron-3.5-super-vl-120b-a12b"
-  # How we force JSON output. "json_schema" = OpenAI-style response_format (the hosted API
-  # rejected nvext.guided_json). Other options: "guided_json", "json_object".
-  structured_output: "json_schema"
+  fallback_chat_model: "nvidia/nemotron-3-ultra-550b-a55b"
+  # How we force JSON output: "guided_json" (top-level extra_body; the nvext form is
+  # rejected), "json_schema" (OpenAI response_format) or "json_object".
+  structured_output: "guided_json"
   temperature: 0
   top_p: 1
   seed: 42
