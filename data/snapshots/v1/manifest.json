@@ -1,11 +1,12 @@
 {
  "snapshot": "v1",
- "reports": 60,
- "chunks": 1648,
+ "reports": 61,
+ "chunks": 1341,
  "missing_sources": [
   "ficci-ey-2022",
   "ficci-ey-2024",
-  "kantar-iamai-2024",
+  "iamai-internet-2022",
+  "iamai-internet-2023",
   "mpa-beyond-screens-2024",
   "mpa-ii-feb-2024",
   "mpa-india-ov-1h-2024"
@@ -15,7 +16,7 @@
   "dimensions": 2048
  },
  "hashes": {
-  "reports.json": "0a7f22c618e99ba9fdddb3e02a4897df696138d60ce7ca730628ca69866ddb56",
-  "chunks.jsonl": "db193e85e1d29f31069a7afc5754c193f1647c0cbd7d2075b1bd00936a97c752"
+  "reports.json": "e255d08e2c348ee678181829ff79db31c91b224b47fa0e9ec25a7e31b78dee01",
+  "chunks.jsonl": "8ef1cf7747c9202cfbf86fd8a7d69788d2d9d1d0d51fad0ef6dd8ae01473f871"
  }
 }

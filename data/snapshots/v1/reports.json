@@ -18,7 +18,7 @@
   "title": "Tuning into consumer: Indian M&E rebounds with a customer-centric approach",
   "publisher": "FICCI and EY",
   "year": 2022,
-  "url": "https://assets.ey.com/content/dam/ey-sites/ey-com/en_in/topics/media-and-entertainment/2022/ey-ficci-m-and-e-report-tuning-into-consumer_v3.pdf",
+  "url": "https://frames.ficci.in/2022.pdf",
   "formats": [
    "film_theatrical",
    "film_ott",
@@ -28,7 +28,7 @@
   "language": "en",
   "kind": "full_pdf",
   "status": "approved",
-  "notes": "Covers CY2021. Title from URL; verify cover."
+  "notes": "Covers CY2021. FICCI-hosted copy (EY link moved). Verify cover."
  },
  {
   "report_id": "ficci-ey-2023",
@@ -99,6 +99,36 @@
   "notes": "Likely the March 2026 edition (covers CY2025); verify."
  },
  {
+  "report_id": "iamai-internet-2022",
+  "title": "Internet in India 2022",
+  "publisher": "IAMAI and Kantar",
+  "year": 2023,
+  "url": "https://iamai.in/sites/default/files/research/Internet%20in%20India%202022_Print%20version.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Year approximate; verify."
+ },
+ {
+  "report_id": "iamai-internet-2023",
+  "title": "Internet in India 2023",
+  "publisher": "IAMAI and Kantar",
+  "year": 2024,
+  "url": "https://www.iamai.in/sites/default/files/research/INTERNET%20IN%20INDIA%202023.pdf",
+  "formats": [
+   "film_ott",
+   "series_ott"
+  ],
+  "language": "en",
+  "kind": "full_pdf",
+  "status": "approved",
+  "notes": "Replaces the 2024 link (404). Year approximate; verify."
+ },
+ {
   "report_id": "ipsos-ott-content-selection-2025",
   "title": "Navigating the Labyrinth of OTT Content Selection",
   "publisher": "Ipsos India",
@@ -112,21 +142,6 @@
   "kind": "full_pdf",
   "status": "approved",
   "notes": "June 2025. How viewers choose what to watch: key for writers."
- },
- {
-  "report_id": "kantar-iamai-2024",
-  "title": "Internet in India 2024",
-  "publisher": "Kantar and IAMAI",
-  "year": 2024,
-  "url": "https://www.iamai.in/sites/default/files/research/Kantar_%20IAMAI%20report_2024_.pdf",
-  "formats": [
-   "film_ott",
-   "series_ott"
-  ],
-  "language": "en",
-  "kind": "full_pdf",
-  "status": "approved",
-  "notes": "Internet and OTT adoption, urban vs rural. Not Hindi-specific."
  },
  {
   "report_id": "kpmg-film-city-2025",
