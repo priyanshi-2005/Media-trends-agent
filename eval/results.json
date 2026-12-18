@@ -1,51 +1,138 @@
 {
  "summary": {
   "questions": 15,
-  "errors": 14,
-  "status_ok": 1,
-  "retrieval_hit": "1/1",
+  "errors": 0,
+  "status_ok": 14,
+  "retrieval_hit": "13/14",
   "repeatable": 0
  },
  "rows": [
   {
    "id": "q01",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-cinema-luxury",
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 13.4
   },
   {
    "id": "q02",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: '{\"summary\": \"Hindi film audiences discover new films primarily through digital channels, with YouTube, Instagram, and on'"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 19.1
   },
   {
    "id": "q03",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-cinema-habit",
+    "ormax-cinema-luxury",
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 18.2
   },
   {
    "id": "q04",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-avod-rise",
+    "ormax-just-short-500m",
+    "ormax-ott-2025",
+    "ormax-ott-2026",
+    "ormax-ott-growth-2022"
+   ],
+   "withheld": 2,
+   "seconds": 49.2
   },
   {
    "id": "q05",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-accompaniment-2024",
+    "ormax-cine-sense-2023",
+    "ormax-cinema-luxury",
+    "ormax-tobar-2026-types"
+   ],
+   "withheld": 0,
+   "seconds": 35.6
   },
   {
    "id": "q06",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-bo-2024",
+    "ormax-bo-2025"
+   ],
+   "withheld": 0,
+   "seconds": 17.3
   },
   {
    "id": "q07",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-supply-2024",
+    "ormax-supply-2025"
+   ],
+   "withheld": 0,
+   "seconds": 22.8
   },
   {
    "id": "q08",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ficci-ey-2025",
+    "ficci-ey-2026",
+    "ormax-ctv-micro-spectrum",
+    "ormax-micro-dramas"
+   ],
+   "withheld": 0,
+   "seconds": 18.9
   },
   {
    "id": "q09",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ipsos-ott-content-selection-2025"
+   ],
+   "withheld": 0,
+   "seconds": 24.1
   },
   {
    "id": "q10",
-   "status": "partial",
+   "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
@@ -53,27 +140,72 @@
     "ormax-accompaniment-2024"
    ],
    "withheld": 0,
-   "seconds": 118.4
+   "seconds": 17.1
   },
   {
    "id": "q11",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": false,
+   "repeatable": false,
+   "cited": [
+    "ficci-ey-2025",
+    "ficci-ey-2026",
+    "ormax-isolation-inclusion"
+   ],
+   "withheld": 0,
+   "seconds": 15.8
   },
   {
    "id": "q12",
-   "error": "RuntimeError: Model did not return valid JSON: Expecting ',' delimiter: line 1 column 416 (char 415)"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-cinema-luxury",
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 22.0
   },
   {
    "id": "q13",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ormax-cinema-habit",
+    "ormax-cinema-luxury",
+    "ormax-dhurandhar-venn"
+   ],
+   "withheld": 0,
+   "seconds": 21.8
   },
   {
    "id": "q14",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "partial",
+   "status_ok": false,
+   "retrieval_hit": null,
+   "repeatable": false,
+   "cited": [
+    "ficci-ey-2026"
+   ],
+   "withheld": 0,
+   "seconds": 15.7
   },
   {
    "id": "q15",
-   "error": "RuntimeError: Model did not return valid JSON: no JSON object in reply: ''"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "cited": [
+    "ficci-ey-2026"
+   ],
+   "withheld": 0,
+   "seconds": 22.3
   }
  ]
 }
