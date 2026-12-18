@@ -2,9 +2,10 @@
  "summary": {
   "questions": 15,
   "errors": 0,
-  "status_ok": 14,
-  "retrieval_hit": "13/14",
-  "repeatable": 0
+  "status_ok": 15,
+  "retrieval_hit": "14/14",
+  "repeatable": 4,
+  "same_wording": 1
  },
  "rows": [
   {
@@ -12,46 +13,50 @@
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
-   "repeatable": false,
+   "repeatable": true,
+   "same_wording": false,
    "cited": [
     "ormax-cinema-luxury",
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 13.4
+   "seconds": 45.9
   },
   {
    "id": "q02",
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
-   "repeatable": false,
+   "repeatable": true,
+   "same_wording": false,
    "cited": [
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 19.1
+   "seconds": 14.8
   },
   {
    "id": "q03",
-   "status": "answered",
+   "status": "partial",
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ormax-cinema-habit",
     "ormax-cinema-luxury",
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 18.2
+   "seconds": 25.7
   },
   {
    "id": "q04",
-   "status": "partial",
+   "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ormax-avod-rise",
     "ormax-just-short-500m",
@@ -59,8 +64,8 @@
     "ormax-ott-2026",
     "ormax-ott-growth-2022"
    ],
-   "withheld": 2,
-   "seconds": 49.2
+   "withheld": 0,
+   "seconds": 17.9
   },
   {
    "id": "q05",
@@ -68,27 +73,28 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
-    "ormax-accompaniment-2024",
     "ormax-cine-sense-2023",
-    "ormax-cinema-luxury",
     "ormax-tobar-2026-types"
    ],
    "withheld": 0,
-   "seconds": 35.6
+   "seconds": 16.4
   },
   {
    "id": "q06",
-   "status": "answered",
+   "status": "partial",
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
+    "ficci-ey-2026",
     "ormax-bo-2024",
     "ormax-bo-2025"
    ],
    "withheld": 0,
-   "seconds": 17.3
+   "seconds": 14.4
   },
   {
    "id": "q07",
@@ -96,12 +102,13 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ormax-supply-2024",
     "ormax-supply-2025"
    ],
    "withheld": 0,
-   "seconds": 22.8
+   "seconds": 20.9
   },
   {
    "id": "q08",
@@ -109,6 +116,7 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ficci-ey-2025",
     "ficci-ey-2026",
@@ -116,45 +124,48 @@
     "ormax-micro-dramas"
    ],
    "withheld": 0,
-   "seconds": 18.9
+   "seconds": 23.9
   },
   {
    "id": "q09",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "cited": [
-    "ipsos-ott-content-selection-2025"
-   ],
-   "withheld": 0,
-   "seconds": 24.1
-  },
-  {
-   "id": "q10",
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
+   "cited": [
+    "ipsos-ott-content-selection-2025"
+   ],
+   "withheld": 0,
+   "seconds": 25.5
+  },
+  {
+   "id": "q10",
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": true,
+   "same_wording": false,
    "cited": [
     "ormax-accompaniment-2024"
    ],
-   "withheld": 0,
-   "seconds": 17.1
+   "withheld": 1,
+   "seconds": 13.2
   },
   {
    "id": "q11",
-   "status": "partial",
+   "status": "answered",
    "status_ok": true,
-   "retrieval_hit": false,
+   "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ficci-ey-2025",
     "ficci-ey-2026",
     "ormax-isolation-inclusion"
    ],
    "withheld": 0,
-   "seconds": 15.8
+   "seconds": 18.7
   },
   {
    "id": "q12",
@@ -162,12 +173,13 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ormax-cinema-luxury",
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 22.0
+   "seconds": 18.0
   },
   {
    "id": "q13",
@@ -175,25 +187,24 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ormax-cinema-habit",
-    "ormax-cinema-luxury",
-    "ormax-dhurandhar-venn"
+    "ormax-cinema-luxury"
    ],
    "withheld": 0,
-   "seconds": 21.8
+   "seconds": 32.1
   },
   {
    "id": "q14",
-   "status": "partial",
-   "status_ok": false,
+   "status": "insufficient_evidence",
+   "status_ok": true,
    "retrieval_hit": null,
-   "repeatable": false,
-   "cited": [
-    "ficci-ey-2026"
-   ],
+   "repeatable": true,
+   "same_wording": true,
+   "cited": [],
    "withheld": 0,
-   "seconds": 15.7
+   "seconds": 3.1
   },
   {
    "id": "q15",
@@ -201,11 +212,12 @@
    "status_ok": true,
    "retrieval_hit": true,
    "repeatable": false,
+   "same_wording": false,
    "cited": [
     "ficci-ey-2026"
    ],
    "withheld": 0,
-   "seconds": 22.3
+   "seconds": 16.4
   }
  ]
 }
