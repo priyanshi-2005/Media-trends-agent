@@ -106,6 +106,7 @@ class Agent:
             status=status, brief=state["brief"], summary=summary, claims=state.get("claims", []),
             withheld=state.get("withheld", []), gaps=state["draft"].gaps if state.get("draft") else [],
             evidence=[e for e in state.get("evidence", []) if e.evidence_id in used],
+            retrieved=[e.chunk_id for e in state.get("evidence", [])],
             fingerprint=state["fingerprint"],
         )
         if status in ("answered", "partial"):     # only store verified answers

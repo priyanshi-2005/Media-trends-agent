@@ -60,7 +60,8 @@ for q in questions:
     hit = bool(cited & set(q["should_cite"])) if q["should_cite"] else None
     same = key(a1) == key(a2)
     row = {"id": q["id"], "status": a1.status, "status_ok": status_ok, "retrieval_hit": hit,
-           "repeatable": same, "same_wording": wording(a1) == wording(a2), "cited": sorted(cited), "withheld": len(a1.withheld),
+           "repeatable": same, "same_wording": wording(a1) == wording(a2),
+           "same_retrieval": a1.retrieved == a2.retrieved, "cited": sorted(cited), "withheld": len(a1.withheld),
            "seconds": round(time.time() - t, 1)}
     rows.append(row)
     md += [f"## {q['id']}: {q['question']}", "",
@@ -74,10 +75,11 @@ summary = {
     "retrieval_hit": f'{sum(1 for r in ok if r["retrieval_hit"])}/{sum(1 for r in ok if r["retrieval_hit"] is not None)}',
     "repeatable": sum(r["repeatable"] for r in ok),
     "same_wording": sum(r["same_wording"] for r in ok),
+    "same_retrieval": sum(r["same_retrieval"] for r in ok),
 }
-table = ["| id | status | status ok | right source | repeatable | withheld | s |", "|---|---|---|---|---|---|---|"]
+table = ["| id | status | status ok | right source | repeatable | same passages | withheld | s |", "|---|---|---|---|---|---|---|---|"]
 table += [f'| {r["id"]} | {r.get("status", "ERROR")} | {r.get("status_ok", "")} | {r.get("retrieval_hit", "")} | '
-          f'{r.get("repeatable", "")} | {r.get("withheld", "")} | {r.get("seconds", "")} |' for r in rows]
+          f'{r.get("repeatable", "")} | {r.get("same_retrieval", "")} | {r.get("withheld", "")} | {r.get("seconds", "")} |' for r in rows]
 head = ["# Evaluation summary", "", "```", json.dumps(summary, indent=1), "```", ""] + table + [""]
 open(os.path.join(ROOT, "eval", "results.md"), "w", encoding="utf-8").write("\n".join(head + md))
 json.dump({"summary": summary, "rows": rows}, open(os.path.join(ROOT, "eval", "results.json"), "w"), indent=1)

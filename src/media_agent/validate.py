@@ -47,4 +47,8 @@ def validate(claims: list[Claim], evidence: list[Evidence]) -> tuple[list[Claim]
             withheld.append({"claim": c.text, "reason": reason})
         else:
             kept.append(c)
-    return kept, withheld
+    # fixed order: facts by their first cited passage, then hypotheses the same way
+    def order(c: Claim):
+        first = c.evidence_ids[0][1:] if c.evidence_ids else ""
+        return (c.type != "fact", int(first) if first.isdigit() else 10**6)
+    return sorted(kept, key=order), withheld

@@ -1,8 +1,8 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.1.2"
-prompt_version: "answer-v2"
+workflow_version: "0.1.3"
+prompt_version: "answer-v3"
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
 nvidia:

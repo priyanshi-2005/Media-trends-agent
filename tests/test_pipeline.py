@@ -119,3 +119,13 @@ def test_answer_language_is_decided_in_code():
     assert answer_language("Which team won the IPL final?") == "English"
     assert answer_language("हिंदी फिल्मों के दर्शक कौन हैं?").startswith("Hindi")
     assert answer_language("Hindi filmon ke liye log theatre kyun kam jaate hain?").startswith("Hinglish")
+
+
+def test_claims_come_out_in_a_fixed_order(snap):
+    ev, _ = retrieve(snap, Q, FakeLLM())
+    claims = [
+        Claim(text="A crime thriller idea", type="creative_hypothesis", evidence_ids=["E1"], how_to_test="Poll 50 viewers."),
+        Claim(text="61 percent prefer crime thrillers.", type="fact", evidence_ids=["E1"]),
+    ]
+    kept, _ = validate(claims, ev)
+    assert [c.type for c in kept] == ["fact", "creative_hypothesis"]

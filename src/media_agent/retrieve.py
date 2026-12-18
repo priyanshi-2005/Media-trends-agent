@@ -65,7 +65,7 @@ def dense(snap: Snapshot, qvec: np.ndarray, k: int, allowed: set[str]) -> list[s
         return []
     q = qvec / max(float(np.linalg.norm(qvec)), 1e-12)
     sims = snap.embeddings @ q
-    order = sorted(range(len(sims)), key=lambda i: (-round(float(sims[i]), 5), snap.chunks[i].chunk_id))
+    order = sorted(range(len(sims)), key=lambda i: (-round(float(sims[i]), 3), snap.chunks[i].chunk_id))
     return [snap.chunks[i].chunk_id for i in order if snap.chunks[i].chunk_id in allowed][:k]
 
 
@@ -95,7 +95,8 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], di
     fused = rrf(lists, cfg["rrf_k"])[: cfg["fused_k"]]
     if cfg["use_rerank"] and llm is not None and fused:
         scores = llm.rerank(query, [snap.by_id[c].text for c, _ in fused])
-        fused = sorted(((c, round(s, 4)) for (c, _), s in zip(fused, scores)), key=lambda x: (-x[1], x[0]))
+        # 2 decimals: the hosted reranker can differ in the 3rd decimal between calls
+        fused = sorted(((c, round(s, 2)) for (c, _), s in zip(fused, scores)), key=lambda x: (-x[1], x[0]))
     trace["ranked"] = [c for c, _ in fused]
 
     evidence = []
