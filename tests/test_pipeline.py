@@ -98,3 +98,24 @@ def test_split_respects_line_boundaries():
     parts = _split(text)
     assert all(len(p) <= MAX_CHARS for p in parts)
     assert all(p.startswith("Line ") for p in parts)       # never cut mid-line
+
+
+def test_off_topic_evidence_means_insufficient(snap, tmp_path):
+    # The model says the passages don't answer the main question: show no claims, even cited ones.
+    off = {**good_answer(""), "coverage": "none"}
+    agent = Agent(llm=FakeLLM(off), snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
+    ans = agent.ask(Q)
+    assert ans.status == "insufficient_evidence" and ans.claims == []
+
+
+def test_partial_coverage_is_marked_partial(snap, tmp_path):
+    part = {**good_answer(""), "coverage": "partial"}
+    agent = Agent(llm=FakeLLM(part), snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
+    assert agent.ask(Q).status == "partial"
+
+
+def test_answer_language_is_decided_in_code():
+    from media_agent.prompts import answer_language
+    assert answer_language("Which team won the IPL final?") == "English"
+    assert answer_language("हिंदी फिल्मों के दर्शक कौन हैं?").startswith("Hindi")
+    assert answer_language("Hindi filmon ke liye log theatre kyun kam jaate hain?").startswith("Hinglish")

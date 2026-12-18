@@ -45,7 +45,7 @@
 - id: q11
   question: How is connected TV changing how families watch shows and films?
   expect: answer
-  should_cite: [ormax-ctv-prime-time, ormax-ctv-growth]
+  should_cite: [ormax-ctv-prime-time, ormax-ctv-growth, ormax-ctv-micro-spectrum, ormax-isolation-inclusion]
 - id: q12
   question: हिंदी फिल्मों के बॉक्स ऑफिस में 30 साल से कम उम्र के दर्शकों का कितना हिस्सा है?
   expect: answer

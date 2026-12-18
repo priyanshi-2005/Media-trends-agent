@@ -92,9 +92,12 @@ class Agent:
         min_ev = settings()["retrieval"]["min_evidence"]
         if len(state.get("evidence", [])) < min_ev:
             status, summary = "insufficient_evidence", "The approved reports do not cover this question well enough to answer it."
+        elif state["draft"].coverage == "none":
+            status, summary = "insufficient_evidence", "The approved reports do not answer this question."
+            state = {**state, "claims": []}
         elif not facts:
             status, summary = "insufficient_evidence", "No claim could be verified against the cited report pages."
-        elif state.get("withheld") or state["draft"].gaps:
+        elif state.get("withheld") or state["draft"].gaps or state["draft"].coverage == "partial":
             status, summary = "partial", state["draft"].summary
         else:
             status, summary = "answered", state["draft"].summary

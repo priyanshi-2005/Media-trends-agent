@@ -79,6 +79,7 @@ class ModelAnswer(BaseModel):
     summary: str
     claims: list[Claim]
     gaps: list[str] = Field(default_factory=list)
+    coverage: Literal["direct", "partial", "none"] = "direct"   # does the evidence answer the main question?
 
 
 Status = Literal["answered", "partial", "insufficient_evidence", "needs_clarification", "error"]

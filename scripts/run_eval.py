@@ -3,11 +3,12 @@
 Checks per question:
   * status matches what we expect (answer vs insufficient evidence)
   * retrieval hit: one of the expected reports is among the cited sources
-  * repeatability: two fresh runs (no answer cache) give the same claims and citations
+  * repeatability: two fresh runs (no answer cache) give the same status, cited pages and numbers
 Writes eval/results.md and eval/results.json.
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -30,7 +31,15 @@ def fresh_agent():   # empty answer cache so each run really calls the model
 
 
 def key(ans):
-    return [(c.type, c.text, tuple(c.evidence_ids)) for c in ans.claims], [e.chunk_id for e in ans.evidence]
+    """Same outcome = same status, same cited pages and the same numbers in the facts.
+    The hosted model can word a sentence differently between runs even at temperature 0,
+    so exact wording is reported separately (same_wording) and not counted here."""
+    nums = sorted({n for c in ans.claims if c.type == "fact" for n in re.findall(r"\d+(?:[.,]\d+)?", c.text)})
+    return ans.status, sorted({e.chunk_id for e in ans.evidence}), nums
+
+
+def wording(ans):
+    return [(c.type, c.text, tuple(c.evidence_ids)) for c in ans.claims]
 
 
 runs = [fresh_agent(), fresh_agent()]
@@ -51,7 +60,7 @@ for q in questions:
     hit = bool(cited & set(q["should_cite"])) if q["should_cite"] else None
     same = key(a1) == key(a2)
     row = {"id": q["id"], "status": a1.status, "status_ok": status_ok, "retrieval_hit": hit,
-           "repeatable": same, "cited": sorted(cited), "withheld": len(a1.withheld),
+           "repeatable": same, "same_wording": wording(a1) == wording(a2), "cited": sorted(cited), "withheld": len(a1.withheld),
            "seconds": round(time.time() - t, 1)}
     rows.append(row)
     md += [f"## {q['id']}: {q['question']}", "",
@@ -64,6 +73,7 @@ summary = {
     "status_ok": sum(r["status_ok"] for r in ok),
     "retrieval_hit": f'{sum(1 for r in ok if r["retrieval_hit"])}/{sum(1 for r in ok if r["retrieval_hit"] is not None)}',
     "repeatable": sum(r["repeatable"] for r in ok),
+    "same_wording": sum(r["same_wording"] for r in ok),
 }
 table = ["| id | status | status ok | right source | repeatable | withheld | s |", "|---|---|---|---|---|---|---|"]
 table += [f'| {r["id"]} | {r.get("status", "ERROR")} | {r.get("status_ok", "")} | {r.get("retrieval_hit", "")} | '
