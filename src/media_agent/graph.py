@@ -52,7 +52,7 @@ class Agent:
             "workflow_version": s["workflow_version"],
             "prompt_version": s["prompt_version"],
             "models": {k: s["nvidia"][k] for k in ("chat_model", "embed_model", "rerank_model")},
-            "generation": {k: s["nvidia"][k] for k in ("temperature", "top_p", "seed")},
+            "generation": {k: s["nvidia"][k] for k in ("temperature", "top_p", "seed", "max_tokens", "thinking")},
             "retrieval": s["retrieval"],
         }
 

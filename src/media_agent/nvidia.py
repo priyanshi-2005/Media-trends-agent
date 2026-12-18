@@ -115,6 +115,12 @@ class NvidiaClient:
             return {"extra_body": {"guided_json": schema}}
         return {"response_format": {"type": "json_object"}}
 
+    def _thinking_body(self) -> dict:
+        """Turn the model's hidden reasoning off, so all tokens go to the answer."""
+        if self.cfg.get("thinking", True):
+            return {}
+        return {"chat_template_kwargs": {"enable_thinking": False}}
+
     def chat_json(self, system: str, user: str, schema: dict, model: str | None = None,
                   mode: str | None = None) -> dict:
         """Temperature 0 + fixed seed + a JSON schema the reply must follow."""
@@ -124,17 +130,22 @@ class NvidiaClient:
             system = f"{system}\n\nJSON schema to follow:\n{json.dumps(schema)}"
         last_err = None
         for attempt in range(self.cfg["max_retries"] + 1):
+            kwargs = self._structured_kwargs(schema, mode)
+            extra = {**kwargs.pop("extra_body", {}), **self._thinking_body()}
+            if extra:
+                kwargs["extra_body"] = extra
             resp = self.client.chat.completions.create(
                 model=model,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 temperature=self.cfg["temperature"], top_p=self.cfg["top_p"],
                 seed=self.cfg["seed"], max_tokens=self.cfg["max_tokens"],
-                **self._structured_kwargs(schema, mode),
+                **kwargs,
             )
+            choice = resp.choices[0]
             try:
-                return parse_json(resp.choices[0].message.content or "")
+                return parse_json(choice.message.content or "")
             except ValueError as e:   # bad JSON: try again, bounded
-                last_err = e
+                last_err = f"{e} (finish_reason={choice.finish_reason})"
                 time.sleep(1 + attempt)
         raise RuntimeError(f"Model did not return valid JSON: {last_err}")
 

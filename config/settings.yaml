@@ -1,7 +1,7 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.1.0"
+workflow_version: "0.1.1"
 prompt_version: "answer-v1"
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
@@ -23,7 +23,8 @@ nvidia:
   temperature: 0
   top_p: 1
   seed: 42
-  max_tokens: 2000
+  max_tokens: 4096
+  thinking: false      # Nemotron models 'think' by default; that used up max_tokens and left the answer empty
   timeout_s: 60
   max_retries: 4
   min_seconds_between_calls: 1.6   # stays under the ~40 requests/minute free limit
