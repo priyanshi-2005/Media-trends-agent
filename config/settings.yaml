@@ -52,6 +52,8 @@ retrieval:
   fused_k: 20         # candidates sent to the reranker
   final_k: 8          # evidence passages given to the writer model
   min_evidence: 2     # fewer than this -> "insufficient evidence"
+  max_per_report: 2   # at most this many of the final passages from one report
+  dense_weight_not_english: 2.0   # meaning search counts double for Hindi and Hinglish questions
   use_rerank: false   # the online reranker is optional; meaning search alone ranks well enough
   use_dense: true
 

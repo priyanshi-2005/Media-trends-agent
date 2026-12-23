@@ -17,6 +17,7 @@ import numpy as np
 
 from .config import settings
 from .index import Snapshot
+from .prompts import answer_language
 from .schemas import Brief, Evidence
 
 _WORD = re.compile(r"[\wऀ-ॿ]+", re.UNICODE)
@@ -83,11 +84,11 @@ def dense(snap: Snapshot, qvec: np.ndarray, k: int, allowed: set[str]) -> list[s
     return [snap.chunks[i].chunk_id for i in order if snap.chunks[i].chunk_id in allowed][:k]
 
 
-def rrf(lists: list[list[str]], k: int) -> list[tuple[str, float]]:
+def rrf(lists: list[list[str]], k: int, weights: list[float] | None = None) -> list[tuple[str, float]]:
     scores: dict[str, float] = {}
-    for lst in lists:
+    for lst, w in zip(lists, weights or [1.0] * len(lists)):
         for rank, cid in enumerate(lst, start=1):
-            scores[cid] = scores.get(cid, 0.0) + 1.0 / (k + rank)
+            scores[cid] = scores.get(cid, 0.0) + w / (k + rank)
     return sorted(((c, round(s, 8)) for c, s in scores.items()), key=lambda x: (-x[1], x[0]))
 
 
@@ -127,7 +128,10 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None) -> tuple[lis
             except Exception as e:   # keep going with keyword search only
                 trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
 
-    fused = rrf(lists, cfg["rrf_k"])[: cfg["fused_k"]]
+    # Word search cannot match a Hindi or Hinglish question against English reports,
+    # so meaning search counts more for those questions.
+    weights = [1.0, 1.0 if answer_language(brief.question) == "English" else cfg["dense_weight_not_english"]]
+    fused = rrf(lists, cfg["rrf_k"], weights[:len(lists)])[: cfg["fused_k"]]
     scores = None
     if cfg["use_rerank"] and llm is not None and fused:
         try:
@@ -139,8 +143,14 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None) -> tuple[lis
         fused = sorted(((c, round(s, 2)) for (c, _), s in zip(fused, scores)), key=lambda x: (-x[1], x[0]))
     trace["ranked"] = [c for c, _ in fused]
 
+    kept, per_report = [], {}
+    for cid, score in fused:        # at most a few passages per report, so one long report cannot fill the list
+        rid = snap.by_id[cid].report_id
+        if per_report.get(rid, 0) < cfg["max_per_report"]:
+            per_report[rid] = per_report.get(rid, 0) + 1
+            kept.append((cid, score))
     evidence = []
-    for n, (cid, score) in enumerate(fused[: cfg["final_k"]], start=1):
+    for n, (cid, score) in enumerate(kept[: cfg["final_k"]], start=1):
         ch = snap.by_id[cid]
         rep = snap.reports[ch.report_id]
         evidence.append(Evidence(evidence_id=f"E{n}", chunk_id=cid, report_id=rep.report_id, title=rep.title,

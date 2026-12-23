@@ -32,6 +32,7 @@ def test_retrieval_is_stable_and_filtered(snap):
     assert ev1[0].chunk_id == "fx-ott-2025:p2:0"
     assert all(e.year >= 2022 for e in ev1)                  # 2019 report filtered out
     assert all(e.report_id == "fx-ott-2025" for e in ev1)    # format filter
+    assert len(ev1) <= 2                                      # at most 2 passages from one report
 
 
 def test_validator_blocks_invented_numbers_and_ids(snap):
