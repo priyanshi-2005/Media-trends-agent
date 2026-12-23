@@ -13,8 +13,13 @@ from pydantic import BaseModel
 from .schemas import Evidence
 
 MAX_CHARS = 350
+MIN_CHARS = 20       # shorter lines are headings, unless they belong to a table or chart
+ROW_CHARS = 70
 _SENTENCE_END = re.compile(r"(?<=[.!?।])\s+(?=[A-Z0-9\"'“‘₹\u0900-\u097F])")
-_BULLET = re.compile(r"\s*[•\x83\x84\u25aa\u25cf]+\s*")
+_BULLET = re.compile(r"\s*[•\x83\x84\u25aa\u25ba\u25cf]+\s*")
+
+# A table or chart row: a label, then its number, such as "Storyline 29" (or two such pairs)
+_ROW = re.compile(r"(?:\D*[^\W\d_]{2}\D*\d[\d.,]*\s*%?\s*)+")
 
 
 class Snippet(BaseModel):
@@ -38,6 +43,36 @@ def _units(text: str, pdf: bool) -> list[str]:
     return [u.strip() for u in out if u.strip()]
 
 
+def _join_rows(units: list[str]) -> list[str]:
+    """Put the rows of a table or chart into one snippet, under the title above them.
+
+    One by one, short rows such as "Storyline 29" would be dropped and the rest would lose
+    the title that says what the numbers mean. Loose chart numbers without a label are left alone."""
+    out: list[str] = []
+    i = 0
+    while i < len(units):
+        j = i
+        while j < len(units) and len(units[j]) <= ROW_CHARS and _ROW.fullmatch(units[j]):
+            j += 1
+        if j - i < 3:
+            out.append(units[i])
+            i += 1
+            continue
+        title = ""
+        if out and i and len(units[i - 1]) <= ROW_CHARS and units[i - 1][-1] not in ".!?।%0123456789":
+            title = out.pop() + ": "
+        rows = title + units[i]
+        for row in units[i + 1:j]:
+            if len(rows) + len(row) + 2 > MAX_CHARS:
+                out.append(rows)
+                rows = title + row
+            else:
+                rows += "; " + row
+        out.append(rows)
+        i = j
+    return out
+
+
 def _shorten(unit: str) -> list[str]:
     """Break an over-long unit (often a table) at spaces."""
     parts = []
@@ -53,10 +88,12 @@ def split_evidence(evidence: list[Evidence]) -> list[Snippet]:
     out, seen = [], set()
     for e in evidence:
         n = 0
-        for unit in _units(e.text, _is_pdf(e.url)):
+        pdf = _is_pdf(e.url)
+        units = _units(e.text, pdf)
+        for unit in _join_rows(units) if pdf else units:
             for part in _shorten(unit):
                 norm = part.lower()
-                if len(part) < 20 or norm in seen:   # headings and repeated lines
+                if len(part) < MIN_CHARS or norm in seen:   # headings and repeated lines
                     continue
                 seen.add(norm)
                 n += 1

@@ -99,7 +99,9 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], di
     trace["bm25"] = kw[:10]
     lists = [kw]
     trace["degraded"] = []
-    if cfg["use_dense"] and llm is not None and snap.embeddings is not None:
+    if cfg["use_dense"] and llm is not None and snap.embeddings is None:
+        trace["degraded"].append("meaning search skipped (the report library was built without it)")
+    elif cfg["use_dense"] and llm is not None:
         try:
             qvec = llm.embed([query], input_type="query")[0]
             dn = dense(snap, qvec, cfg["dense_k"], allowed)

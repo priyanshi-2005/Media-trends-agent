@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -53,9 +54,14 @@ def build_snapshot(name: str, llm=None, catalogue_path: Path | None = None,
     db.commit()
     db.close()
 
-    emb_info = None
+    (out / "embeddings.npy").unlink(missing_ok=True)      # vectors of an older build don't match these chunks
+    emb_info, vecs = None, None
     if llm is not None and chunks:
-        vecs = llm.embed([c.text for c in chunks], input_type="passage")
+        try:
+            vecs = llm.embed([c.text for c in chunks], input_type="passage")
+        except Exception as e:   # NVIDIA embedding service down: the keyword index still works
+            print(f"WARNING: built without meaning search, build again later ({type(e).__name__}: {e})", file=sys.stderr)
+    if vecs is not None:
         vecs = vecs / np.linalg.norm(vecs, axis=1, keepdims=True).clip(min=1e-12)
         np.save(out / "embeddings.npy", vecs.astype(np.float16))
         emb_info = {"model": settings()["nvidia"]["embed_model"],

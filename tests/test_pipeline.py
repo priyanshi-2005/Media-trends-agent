@@ -149,6 +149,19 @@ def test_snippets_are_short_numbered_and_not_repeated():
     assert all(len(s.text) <= MAX_CHARS for s in out)
 
 
+def test_chart_rows_stay_together_under_their_title():
+    from media_agent.schemas import Evidence
+    from media_agent.snippets import split_evidence
+    ev = Evidence(evidence_id="E1", chunk_id="r:p1:0", report_id="r", title="t", publisher="p", year=2025, page=1,
+                  score=1.0, url="https://x.org/a.pdf",
+                  text="Viewers often ask friends first.\n\nWhat decides the choice (%)\n\nReviews from friends 39\n\n"
+                       "Storyline 29\n\nActors 18\n\nSource: a survey of urban viewers in India.")
+    assert [s.text for s in split_evidence([ev])] == [
+        "Viewers often ask friends first.",
+        "What decides the choice (%): Reviews from friends 39; Storyline 29; Actors 18",
+        "Source: a survey of urban viewers in India."]
+
+
 def test_answer_language_is_decided_in_code():
     from media_agent.prompts import answer_language
     assert answer_language("Which team won the IPL final?") == "English"
@@ -187,3 +200,16 @@ def test_agent_keeps_working_when_search_services_are_down(snap, tmp_path):
     assert "Note:" in render_markdown(ans)
     agent.ask(Q)
     assert llm.write_calls == 2   # degraded answers are not saved, so the second ask runs again
+
+
+def test_library_can_be_built_while_embeddings_are_down(tmp_path):
+    class NoEmbed(FakeLLM):
+        def embed(self, texts, input_type):
+            raise RuntimeError("embedding service unavailable")
+    kw = dict(catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
+    build_snapshot("a", llm=FakeLLM(), **kw)
+    manifest = build_snapshot("a", llm=NoEmbed(), **kw)
+    snap = Snapshot(tmp_path / "a")
+    assert manifest["embeddings"] is None and snap.embeddings is None      # old vectors are gone too
+    ev, trace = retrieve(snap, Q, FakeLLM())
+    assert ev and "built without it" in trace["degraded"][0]
