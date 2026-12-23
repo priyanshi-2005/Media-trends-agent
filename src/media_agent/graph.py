@@ -12,11 +12,13 @@ phrases them in `write`. Code attaches the citations and `validate` checks the n
 from __future__ import annotations
 
 import json
+import sys
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
 from .config import CACHE_DIR, canonical_json, settings, sha256, snapshot_dir
+from .embedder import model_id, shared_embedder
 from .index import Snapshot
 from .nvidia import _DiskCache
 from .prompts import SELECT_SCHEMA, SELECT_SYSTEM, WRITE_SYSTEM, select_prompt, write_prompt, write_schema
@@ -42,9 +44,16 @@ class State(TypedDict, total=False):
 
 
 class Agent:
-    def __init__(self, llm=None, snapshot: Snapshot | None = None, answer_cache=None):
+    def __init__(self, llm=None, snapshot: Snapshot | None = None, answer_cache=None, embedder="shared"):
         self.llm = llm
         self.snap = snapshot or Snapshot(snapshot_dir())
+        if embedder == "shared":       # the open-source search model, loaded once per process
+            try:
+                embedder = shared_embedder()
+            except Exception as e:      # e.g. no internet on first start: keyword search still works
+                print(f"WARNING: meaning search is off ({type(e).__name__}: {e})", file=sys.stderr)
+                embedder = None
+        self.embedder = embedder
         self.answers = answer_cache or _DiskCache(CACHE_DIR / "answers.sqlite")
         self.graph = self._build()
 
@@ -56,7 +65,8 @@ class Agent:
             "snapshot": self.snap.id,
             "workflow_version": s["workflow_version"],
             "prompt_version": s["prompt_version"],
-            "models": {k: s["nvidia"][k] for k in ("chat_model", "embed_model", "rerank_model")},
+            "models": {"chat_model": s["nvidia"]["chat_model"], "embedding": model_id(),
+                       **({"rerank_model": s["nvidia"]["rerank_model"]} if s["retrieval"]["use_rerank"] else {})},
             "generation": {k: s["nvidia"][k] for k in ("temperature", "top_p", "seed", "max_tokens", "thinking")},
             "retrieval": s["retrieval"],
             "selection": s["selection"],
@@ -77,7 +87,7 @@ class Agent:
         return {}
 
     def do_retrieve(self, state: State) -> State:
-        ev, trace = retrieve(self.snap, state["brief"], self.llm)
+        ev, trace = retrieve(self.snap, state["brief"], self.llm, self.embedder)
         return {"evidence": ev, "trace": trace}
 
     def select(self, state: State) -> State:
@@ -196,6 +206,18 @@ class Agent:
 
     def ask(self, brief: Brief) -> FinalAnswer:
         return self.graph.invoke({"brief": brief})["answer"]
+
+    def stream(self, brief: Brief):
+        """Same as ask(), but yields the name of each step as it finishes, then ("done", answer).
+
+        The web page uses this to show which step is running."""
+        answer = None
+        for update in self.graph.stream({"brief": brief}, stream_mode="updates"):
+            for step, out in update.items():
+                if out and out.get("answer") is not None:
+                    answer = out["answer"]
+                yield step, None
+        yield "done", answer
 
 
 def render_markdown(ans: FinalAnswer) -> str:

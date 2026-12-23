@@ -1,18 +1,33 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.2.2"
+workflow_version: "0.3.0"
 prompt_version: "answer-v4"
 snapshot: "v1"            # which frozen corpus snapshot to answer from
+
+# Meaning search: an open-source multilingual model that runs inside the app (no API key).
+# Chosen on 23 Dec 2026 from 4 open models by how often it found the right report for
+# 36 test questions in Hindi, Hinglish and English (see the README).
+# The exact revision and file hashes are pinned, and checked after download.
+embedding:
+  repo: "intfloat/multilingual-e5-small"
+  revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  model_file: "onnx/model_qint8_avx512_vnni.onnx"
+  model_sha256: "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+  tokenizer_file: "tokenizer.json"
+  tokenizer_sha256: "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  pooling: "mean"
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  dimensions: 384
+  max_tokens: 512
+  batch_size: 16
+  threads: 2
 
 nvidia:
   base_url: "https://integrate.api.nvidia.com/v1"
   rerank_url: "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-1b/reranking"
-  # Chosen from the smoke test on 17 Dec 2026: works with our key and matched a Hindi
-  # phrase to its English translation best (cosine 0.859 vs 0.802 for embed-8b).
-  embed_model: "nvidia/nemotron-3.5-embed-1b"
-  embed_dimensions: null      # null = model default (2048)
-  rerank_model: "nvidia/nemotron-3.5-rerank-1b"
+  rerank_model: "nvidia/nemotron-3.5-rerank-1b"     # only used when retrieval.use_rerank is true
   # Chosen from the smoke test on 17 Dec 2026: all three JSON methods gave identical
   # answers on repeat; guided_json was ~3.5x faster than json_schema for this model.
   chat_model: "nvidia/nemotron-3.5-super-vl-120b-a12b"
@@ -37,7 +52,7 @@ retrieval:
   fused_k: 20         # candidates sent to the reranker
   final_k: 8          # evidence passages given to the writer model
   min_evidence: 2     # fewer than this -> "insufficient evidence"
-  use_rerank: true
+  use_rerank: false   # the online reranker is optional; meaning search alone ranks well enough
   use_dense: true
 
 selection:            # which report sentences become facts

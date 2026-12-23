@@ -1,6 +1,7 @@
 # Run by hand after approving reports in data/catalogue.csv.
-# Downloads the reports, builds the frozen snapshot (with NVIDIA embeddings),
-# runs the tests, and commits the snapshot so the Space can use it.
+# Downloads the reports, builds the frozen snapshot (with the open-source search
+# model, so no API key is needed), runs the tests, and commits the snapshot so the
+# web app can use it.
 name: build snapshot
 on:
   workflow_dispatch:
@@ -21,8 +22,6 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python scripts/download_reports.py
       - run: PYTHONPATH=src python -m media_agent.cli build "${{ inputs.snapshot }}"
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       - run: pytest -q
       - name: Commit snapshot
         run: |

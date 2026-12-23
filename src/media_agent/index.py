@@ -4,12 +4,14 @@ A snapshot folder holds everything needed to answer questions:
   reports.json     the approved catalogue rows
   chunks.jsonl     every searchable passage with report + page
   fts.sqlite       keyword index (SQLite FTS5, ranks with BM25)
-  embeddings.npy   one vector per chunk, same order as chunks.jsonl (optional)
-  manifest.json    hashes of all of the above + model names, so a run can
+  embeddings.npy   one vector per chunk, same order as chunks.jsonl, made by the
+                   open-source embedding model in config/settings.yaml
+  manifest.json    hashes of all of the above + the embedding model, so a run can
                    prove exactly which data produced an answer.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import sys
@@ -17,12 +19,16 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import canonical_json, settings, sha256, snapshot_dir
+from .config import canonical_json, sha256, snapshot_dir
 from .corpus import chunk_report, find_source_file, load_catalogue
 from .schemas import Chunk, Report
 
 
-def build_snapshot(name: str, llm=None, catalogue_path: Path | None = None,
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build_snapshot(name: str, embedder=None, catalogue_path: Path | None = None,
                    raw_dir: Path | None = None, out_root: Path | None = None) -> dict:
     from . import corpus
 
@@ -56,16 +62,16 @@ def build_snapshot(name: str, llm=None, catalogue_path: Path | None = None,
 
     (out / "embeddings.npy").unlink(missing_ok=True)      # vectors of an older build don't match these chunks
     emb_info, vecs = None, None
-    if llm is not None and chunks:
+    if embedder is not None and chunks:
         try:
-            vecs = llm.embed([c.text for c in chunks], input_type="passage")
-        except Exception as e:   # NVIDIA embedding service down: the keyword index still works
+            vecs = embedder.embed([c.text for c in chunks], input_type="passage")
+        except Exception as e:   # model could not be loaded: the keyword index still works
             print(f"WARNING: built without meaning search, build again later ({type(e).__name__}: {e})", file=sys.stderr)
     if vecs is not None:
         vecs = vecs / np.linalg.norm(vecs, axis=1, keepdims=True).clip(min=1e-12)
         np.save(out / "embeddings.npy", vecs.astype(np.float16))
-        emb_info = {"model": settings()["nvidia"]["embed_model"],
-                    "dimensions": int(vecs.shape[1])}
+        emb_info = {**embedder.id, "dimensions": int(vecs.shape[1]),
+                    "embeddings.npy": sha256_file(out / "embeddings.npy")}
 
     manifest = {
         "snapshot": name,
@@ -96,6 +102,7 @@ class Snapshot:
         self.row_of = {c.chunk_id: i for i, c in enumerate(self.chunks)}
         emb = path / "embeddings.npy"
         self.embeddings = np.load(emb).astype(np.float32) if emb.exists() else None
+        self.embedding_model = self.manifest.get("embeddings")    # which model made the vectors
         self.db = sqlite3.connect(path / "fts.sqlite", check_same_thread=False)
 
     @property

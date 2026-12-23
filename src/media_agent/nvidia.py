@@ -1,11 +1,11 @@
 """Thin wrapper around NVIDIA Build (the hosted NIM API).
 
-Three calls are used:
-  * embed()   - turns text into a vector of numbers so we can search "by meaning".
-  * rerank()  - scores how well each passage answers the question.
+Two calls are used:
   * chat_json() - asks the LLM for an answer that MUST match a JSON schema.
+  * rerank()  - optional, off by default: scores how well each passage answers the question.
 
-Embeddings and rerank scores are cached on disk, keyed by model + input.
+Meaning search does not use NVIDIA: it runs on an open-source model inside the app (embedder.py).
+Rerank scores are cached on disk, keyed by model + input.
 A second run with the same input never calls the API again, so it cannot drift.
 """
 from __future__ import annotations
@@ -17,7 +17,6 @@ import threading
 import time
 from typing import Protocol
 
-import numpy as np
 import requests
 
 from .config import CACHE_DIR, canonical_json, settings, sha256
@@ -25,7 +24,6 @@ from .config import CACHE_DIR, canonical_json, settings, sha256
 
 class LLM(Protocol):
     def chat_json(self, system: str, user: str, schema: dict) -> dict: ...
-    def embed(self, texts: list[str], input_type: str) -> np.ndarray: ...
     def rerank(self, query: str, passages: list[str]) -> list[float]: ...
 
 
@@ -61,31 +59,6 @@ class NvidiaClient:
                              timeout=self.cfg["timeout_s"], max_retries=self.cfg["max_retries"])
         self._last_chat = 0.0
         self.cache = _DiskCache(cache_path or CACHE_DIR / "nvidia_cache.sqlite")
-
-    # ---------- embeddings ----------
-    def embed(self, texts: list[str], input_type: str) -> np.ndarray:
-        """input_type is "query" for questions and "passage" for report text."""
-        model, dims = self.cfg["embed_model"], self.cfg["embed_dimensions"]
-        out: list[list[float] | None] = []
-        missing: list[int] = []
-        for i, t in enumerate(texts):
-            hit = self.cache.get(f"emb|{model}|{dims}|{input_type}|{sha256(t)}")
-            out.append(hit)
-            if hit is None:
-                missing.append(i)
-        for n, start in enumerate(range(0, len(missing), 32)):   # small batches
-            if n:
-                time.sleep(self.cfg.get("min_seconds_between_calls", 1.6))   # free tier: ~40 requests/min
-            idx = missing[start:start + 32]
-            extra = {"dimensions": dims} if dims else {}
-            resp = self.client.embeddings.create(
-                model=model, input=[texts[i] for i in idx], encoding_format="float",
-                extra_body={"input_type": input_type, "truncate": "END"}, **extra,
-            )
-            for i, item in zip(idx, sorted(resp.data, key=lambda d: d.index)):
-                out[i] = item.embedding
-                self.cache.put(f"emb|{model}|{dims}|{input_type}|{sha256(texts[i])}", item.embedding)
-        return np.asarray(out, dtype=np.float32)
 
     # ---------- reranking ----------
     def rerank(self, query: str, passages: list[str]) -> list[float]:

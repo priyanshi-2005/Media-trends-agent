@@ -9,7 +9,7 @@ from media_agent.retrieve import retrieve
 from media_agent.schemas import Brief, Claim
 from media_agent.validate import validate
 
-from conftest import FIX, FakeLLM
+from conftest import FIX, FakeEmbedder, FakeLLM
 
 Q = Brief(question="Which genres do Hindi OTT series viewers in Tier 2 cities prefer?", format="series_ott")
 
@@ -20,14 +20,14 @@ def test_only_approved_reports_enter_snapshot(snap):
 
 
 def test_snapshot_build_is_reproducible(tmp_path):
-    m1 = build_snapshot("a", llm=FakeLLM(), catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
-    m2 = build_snapshot("b", llm=FakeLLM(), catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
+    m1 = build_snapshot("a", embedder=FakeEmbedder(), catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
+    m2 = build_snapshot("b", embedder=FakeEmbedder(), catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
     assert m1["hashes"] == m2["hashes"]
 
 
 def test_retrieval_is_stable_and_filtered(snap):
-    ev1, _ = retrieve(snap, Q, FakeLLM())
-    ev2, _ = retrieve(snap, Q, FakeLLM())
+    ev1, _ = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
+    ev2, _ = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
     assert [e.chunk_id for e in ev1] == [e.chunk_id for e in ev2]
     assert ev1[0].chunk_id == "fx-ott-2025:p2:0"
     assert all(e.year >= 2022 for e in ev1)                  # 2019 report filtered out
@@ -35,7 +35,7 @@ def test_retrieval_is_stable_and_filtered(snap):
 
 
 def test_validator_blocks_invented_numbers_and_ids(snap):
-    ev, _ = retrieve(snap, Q, FakeLLM())
+    ev, _ = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
     claims = [
         Claim(text="61 percent prefer crime thrillers.", type="fact", evidence_ids=["E1"]),
         Claim(text="75 percent prefer comedy.", type="fact", evidence_ids=["E1"]),
@@ -184,7 +184,7 @@ def test_answer_language_is_decided_in_code():
 
 
 def test_claims_come_out_in_a_fixed_order(snap):
-    ev, _ = retrieve(snap, Q, FakeLLM())
+    ev, _ = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
     claims = [
         Claim(text="A crime thriller idea", type="creative_hypothesis", evidence_ids=["E1"], how_to_test="Poll 50 viewers."),
         Claim(text="61 percent prefer crime thrillers.", type="fact", evidence_ids=["E1"]),
@@ -193,39 +193,72 @@ def test_claims_come_out_in_a_fixed_order(snap):
     assert [c.type for c in kept] == ["fact", "creative_hypothesis"]
 
 
-class DownLLM(FakeLLM):
-    """Embedding and rerank services are down; chat still works."""
+class BrokenEmbedder(FakeEmbedder):
+    """The search model fails on questions; chat still works."""
 
     def embed(self, texts, input_type):
         if input_type == "query":
-            raise RuntimeError("embedding service unavailable")
+            raise RuntimeError("model file is damaged")
         return super().embed(texts, input_type)
 
-    def rerank(self, query, passages):
-        raise TimeoutError("reranker timed out")
 
-
-def test_agent_keeps_working_when_search_services_are_down(snap, tmp_path):
-    llm = DownLLM(pick=[("direct", [CRIME])], write=write_up)
-    agent = make_agent(snap, tmp_path, llm)
+def test_agent_keeps_working_without_meaning_search(snap, tmp_path):
+    llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
+    agent = Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "answers.sqlite"), embedder=BrokenEmbedder())
     ans = agent.ask(Q)
     assert ans.status == "answered"
-    assert any("meaning search skipped" in n for n in ans.notes) and any("reranking skipped" in n for n in ans.notes)
+    assert any("meaning search skipped" in n for n in ans.notes)
     note = next(line for line in render_markdown(ans).split("\n") if line.startswith("> Note:"))
-    assert "meaning search and reranking were not available" in note and "RuntimeError" not in note
-    assert "Note:" in render_markdown(ans)
+    assert "meaning search was not available" in note and "RuntimeError" not in note
     agent.ask(Q)
-    assert llm.write_calls == 2   # degraded answers are not saved, so the second ask runs again
+    assert llm.write_calls == 2   # answers without meaning search are not saved, so the second ask runs again
 
 
-def test_library_can_be_built_while_embeddings_are_down(tmp_path):
-    class NoEmbed(FakeLLM):
+def test_agent_works_when_the_search_model_cannot_be_loaded(snap, tmp_path):
+    agent = Agent(llm=FakeLLM(pick=[("direct", [CRIME])], write=write_up), snapshot=snap,
+                  answer_cache=_DiskCache(tmp_path / "answers.sqlite"), embedder=None)
+    ans = agent.ask(Q)
+    assert ans.status == "answered" and "could not be loaded" in ans.notes[0]
+
+
+def test_full_answers_have_no_note_and_use_no_online_search(snap, tmp_path):
+    class NoRerank(FakeLLM):
+        def rerank(self, query, passages):
+            raise AssertionError("the online reranker is off by default")
+    agent = make_agent(snap, tmp_path, NoRerank(pick=[("direct", [CRIME])], write=write_up))
+    ans = agent.ask(Q)
+    assert ans.status == "answered" and ans.notes == []
+    assert ans.fingerprint["models"]["embedding"]["model"] == "test/fake-embedder"
+    assert "rerank_model" not in ans.fingerprint["models"]
+    assert agent.ask(Q).from_cache
+
+
+def test_library_can_be_built_without_meaning_search(tmp_path):
+    class NoEmbed(FakeEmbedder):
         def embed(self, texts, input_type):
-            raise RuntimeError("embedding service unavailable")
+            raise RuntimeError("model could not be downloaded")
     kw = dict(catalogue_path=FIX / "catalogue.csv", raw_dir=FIX / "raw", out_root=tmp_path)
-    build_snapshot("a", llm=FakeLLM(), **kw)
-    manifest = build_snapshot("a", llm=NoEmbed(), **kw)
+    build_snapshot("a", embedder=FakeEmbedder(), **kw)
+    manifest = build_snapshot("a", embedder=NoEmbed(), **kw)
     snap = Snapshot(tmp_path / "a")
     assert manifest["embeddings"] is None and snap.embeddings is None      # old vectors are gone too
-    ev, trace = retrieve(snap, Q, FakeLLM())
+    ev, trace = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
     assert ev and "built without it" in trace["degraded"][0]
+
+
+def test_library_built_with_another_model_is_not_mixed(snap):
+    class Other(FakeEmbedder):
+        id = {**FakeEmbedder.id, "model": "test/other-model"}
+    ev, trace = retrieve(snap, Q, FakeLLM(), Other())
+    assert ev and "build the library again" in trace["degraded"][0] and "dense" not in trace
+    assert snap.embedding_model["model"] == "test/fake-embedder" and snap.embedding_model["embeddings.npy"]
+
+
+def test_model_file_must_match_its_pinned_hash(tmp_path, monkeypatch):
+    import huggingface_hub
+    from media_agent.embedder import LocalEmbedder
+    fake_file = tmp_path / "model.onnx"
+    fake_file.write_bytes(b"not the real model")
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda *a, **k: str(fake_file))
+    with pytest.raises(RuntimeError, match="does not match the pinned hash"):
+        LocalEmbedder()

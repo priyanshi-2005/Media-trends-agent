@@ -1,10 +1,12 @@
 """Finding evidence: hybrid search with a fixed, explainable order.
 
 1. Keyword search (BM25 via SQLite FTS5) finds pages that share words with the question.
-2. Meaning search (embeddings) finds pages that say the same thing in other words,
-   including Hindi questions against English reports.
+2. Meaning search finds pages that say the same thing in other words, including
+   Hindi and Hinglish questions against English reports. It uses an open-source
+   embedding model that runs inside the app (see embedder.py), so no online
+   service is needed.
 3. Reciprocal Rank Fusion merges the two lists using only rank positions.
-4. The reranker re-scores the top candidates.
+4. Optional: an online reranker re-scores the top candidates (off by default).
 Every sort ends with chunk_id as a tie-breaker, so equal scores never swap places.
 """
 from __future__ import annotations
@@ -89,7 +91,19 @@ def rrf(lists: list[list[str]], k: int) -> list[tuple[str, float]]:
     return sorted(((c, round(s, 8)) for c, s in scores.items()), key=lambda x: (-x[1], x[0]))
 
 
-def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], dict]:
+def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
+    """Why meaning search cannot run for this library, or None if it can."""
+    if snap.embeddings is None:
+        return "meaning search skipped (the report library was built without it)"
+    built_with = (snap.embedding_model or {}).get("model"), (snap.embedding_model or {}).get("revision")
+    if built_with != (embedder.id["model"], embedder.id["revision"]):
+        return (f"meaning search skipped (the report library was built with {built_with[0]}, "
+                f"but the app uses {embedder.id['model']}; build the library again)")
+    return None
+
+
+def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None) -> tuple[list[Evidence], dict]:
+    """llm is only needed for the optional online reranker; embedder runs meaning search."""
     cfg = settings()["retrieval"]
     allowed = _allowed(snap, brief)
     query = search_text(brief)
@@ -99,16 +113,19 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], di
     trace["bm25"] = kw[:10]
     lists = [kw]
     trace["degraded"] = []
-    if cfg["use_dense"] and llm is not None and snap.embeddings is None:
-        trace["degraded"].append("meaning search skipped (the report library was built without it)")
-    elif cfg["use_dense"] and llm is not None:
-        try:
-            qvec = llm.embed([query], input_type="query")[0]
-            dn = dense(snap, qvec, cfg["dense_k"], allowed)
-            trace["dense"] = dn[:10]
-            lists.append(dn)
-        except Exception as e:   # NVIDIA embedding service down: keep going with keyword search only
-            trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
+    if cfg["use_dense"]:
+        problem = "meaning search skipped (the search model could not be loaded)" if embedder is None \
+            else _meaning_search_problem(snap, embedder)
+        if problem:
+            trace["degraded"].append(problem)
+        else:
+            try:
+                qvec = embedder.embed([query], input_type="query")[0]
+                dn = dense(snap, qvec, cfg["dense_k"], allowed)
+                trace["dense"] = dn[:10]
+                lists.append(dn)
+            except Exception as e:   # keep going with keyword search only
+                trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
 
     fused = rrf(lists, cfg["rrf_k"])[: cfg["fused_k"]]
     scores = None

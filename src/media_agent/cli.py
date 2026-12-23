@@ -17,7 +17,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("name")
-    b.add_argument("--no-embed", action="store_true", help="keyword index only (no API key needed)")
+    b.add_argument("--no-embed", action="store_true", help="keyword index only, without meaning search")
     a = sub.add_parser("ask")
     a.add_argument("question")
     a.add_argument("--user", default="story_writer", choices=["story_writer", "agency"])
@@ -26,12 +26,13 @@ def main() -> None:
     a.add_argument("--json", action="store_true")
     args = p.parse_args()
 
-    from .nvidia import NvidiaClient
-    if args.cmd == "build":
+    if args.cmd == "build":      # needs no API key: the search model runs on this computer
+        from .embedder import LocalEmbedder
         from .index import build_snapshot
-        llm = None if args.no_embed else NvidiaClient()
-        print(json.dumps(build_snapshot(args.name, llm=llm), indent=1))
+        embedder = None if args.no_embed else LocalEmbedder()
+        print(json.dumps(build_snapshot(args.name, embedder=embedder), indent=1))
     else:
+        from .nvidia import NvidiaClient
         from .graph import Agent, render_markdown
         from .index import Snapshot
         agent = Agent(llm=NvidiaClient(), snapshot=Snapshot(snapshot_dir()))
