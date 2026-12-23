@@ -107,9 +107,10 @@ class Agent:
             withheld=state.get("withheld", []), gaps=state["draft"].gaps if state.get("draft") else [],
             evidence=[e for e in state.get("evidence", []) if e.evidence_id in used],
             retrieved=[e.chunk_id for e in state.get("evidence", [])],
+            notes=list(state.get("trace", {}).get("degraded", [])),
             fingerprint=state["fingerprint"],
         )
-        if status in ("answered", "partial"):     # only store verified answers
+        if status in ("answered", "partial") and not ans.notes:   # only store verified, full-quality answers
             self.answers.put(state["cache_key"], json.loads(ans.model_dump_json()))
         return {"answer": ans}
 
@@ -167,6 +168,8 @@ def render_markdown(ans: FinalAnswer) -> str:
     label = {"answered": "Answered", "partial": "Partly answered",
              "insufficient_evidence": "Not enough evidence", "error": "Error"}[ans.status]
     out = [f"**Status: {label}**" + (" (saved answer)" if ans.from_cache else ""), "", ans.summary, ""]
+    if ans.notes:
+        out += ["> Note: " + "; ".join(ans.notes) + ". This answer may differ from a normal run and was not saved.", ""]
     facts = [c for c in ans.claims if c.type == "fact"]
     ideas = [c for c in ans.claims if c.type == "creative_hypothesis"]
     if facts:

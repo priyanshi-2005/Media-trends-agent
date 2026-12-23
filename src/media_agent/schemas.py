@@ -93,7 +93,8 @@ class FinalAnswer(BaseModel):
     withheld: list[dict] = Field(default_factory=list)   # claims dropped by the validator + reason
     gaps: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
-    retrieved: list[str] = Field(default_factory=list)    # every passage shown to the model, in order
+    retrieved: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)        # e.g. a search step was skipped because a service was down    # every passage shown to the model, in order
     clarification: str = ""
     fingerprint: dict = Field(default_factory=dict)       # versions that produced this answer
     from_cache: bool = False

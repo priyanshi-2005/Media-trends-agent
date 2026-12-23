@@ -97,7 +97,7 @@ class NvidiaClient:
             headers={"Authorization": f"Bearer {self.api_key}", "Accept": "application/json"},
             json={"model": model, "query": {"text": query},
                   "passages": [{"text": p} for p in passages], "truncate": "END"},
-            timeout=self.cfg["timeout_s"],
+            timeout=self.cfg.get("rerank_timeout_s", self.cfg["timeout_s"]),
         )
         r.raise_for_status()
         scores = [0.0] * len(passages)

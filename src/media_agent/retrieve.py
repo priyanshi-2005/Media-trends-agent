@@ -23,6 +23,18 @@ _STOP = {"the", "a", "an", "of", "in", "on", "for", "to", "and", "or", "is", "ar
          "should", "i", "my", "we", "our", "about", "between", "vs", "kya", "hai", "ke", "ki", "ka"}
 
 
+
+def describe_error(e: Exception) -> str:
+    """Short, readable error text, including the server's reply when there is one."""
+    body = ""
+    resp = getattr(e, "response", None)
+    if resp is not None:
+        try:
+            body = (resp.text or "")[:200]
+        except Exception:
+            body = ""
+    return f"{type(e).__name__}: {e}" + (f" | {body}" if body and body not in str(e) else "")
+
 def _fts_query(text: str) -> str:
     words = sorted({w.lower() for w in _WORD.findall(text) if w.lower() not in _STOP and len(w) > 1})
     return " OR ".join(f'"{w}"' for w in words)
@@ -86,15 +98,24 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None) -> tuple[list[Evidence], di
     kw = bm25(snap, query, cfg["bm25_k"], allowed)
     trace["bm25"] = kw[:10]
     lists = [kw]
+    trace["degraded"] = []
     if cfg["use_dense"] and llm is not None and snap.embeddings is not None:
-        qvec = llm.embed([query], input_type="query")[0]
-        dn = dense(snap, qvec, cfg["dense_k"], allowed)
-        trace["dense"] = dn[:10]
-        lists.append(dn)
+        try:
+            qvec = llm.embed([query], input_type="query")[0]
+            dn = dense(snap, qvec, cfg["dense_k"], allowed)
+            trace["dense"] = dn[:10]
+            lists.append(dn)
+        except Exception as e:   # NVIDIA embedding service down: keep going with keyword search only
+            trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
 
     fused = rrf(lists, cfg["rrf_k"])[: cfg["fused_k"]]
+    scores = None
     if cfg["use_rerank"] and llm is not None and fused:
-        scores = llm.rerank(query, [snap.by_id[c].text for c, _ in fused])
+        try:
+            scores = llm.rerank(query, [snap.by_id[c].text for c, _ in fused])
+        except Exception as e:   # reranker down: keep the fused order
+            trace["degraded"].append(f"reranking skipped ({describe_error(e)})")
+    if scores is not None:
         # 2 decimals: the hosted reranker can differ in the 3rd decimal between calls
         fused = sorted(((c, round(s, 2)) for (c, _), s in zip(fused, scores)), key=lambda x: (-x[1], x[0]))
     trace["ranked"] = [c for c, _ in fused]

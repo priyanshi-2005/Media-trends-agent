@@ -61,7 +61,8 @@ for q in questions:
     same = key(a1) == key(a2)
     row = {"id": q["id"], "status": a1.status, "status_ok": status_ok, "retrieval_hit": hit,
            "repeatable": same, "same_wording": wording(a1) == wording(a2),
-           "same_retrieval": a1.retrieved == a2.retrieved, "cited": sorted(cited), "withheld": len(a1.withheld),
+           "same_retrieval": a1.retrieved == a2.retrieved,
+           "degraded": bool(a1.notes or a2.notes), "cited": sorted(cited), "withheld": len(a1.withheld),
            "seconds": round(time.time() - t, 1)}
     rows.append(row)
     md += [f"## {q['id']}: {q['question']}", "",
@@ -76,6 +77,7 @@ summary = {
     "repeatable": sum(r["repeatable"] for r in ok),
     "same_wording": sum(r["same_wording"] for r in ok),
     "same_retrieval": sum(r["same_retrieval"] for r in ok),
+    "degraded_runs": sum(r["degraded"] for r in ok),
 }
 table = ["| id | status | status ok | right source | repeatable | same passages | withheld | s |", "|---|---|---|---|---|---|---|---|"]
 table += [f'| {r["id"]} | {r.get("status", "ERROR")} | {r.get("status_ok", "")} | {r.get("retrieval_hit", "")} | '

@@ -129,3 +129,26 @@ def test_claims_come_out_in_a_fixed_order(snap):
     ]
     kept, _ = validate(claims, ev)
     assert [c.type for c in kept] == ["fact", "creative_hypothesis"]
+
+
+class DownLLM(FakeLLM):
+    """Embedding and rerank services are down; chat still works."""
+
+    def embed(self, texts, input_type):
+        if input_type == "query":
+            raise RuntimeError("embedding service unavailable")
+        return super().embed(texts, input_type)
+
+    def rerank(self, query, passages):
+        raise TimeoutError("reranker timed out")
+
+
+def test_agent_keeps_working_when_search_services_are_down(snap, tmp_path):
+    llm = DownLLM(good_answer)
+    agent = Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
+    ans = agent.ask(Q)
+    assert ans.status in ("answered", "partial")
+    assert any("meaning search skipped" in n for n in ans.notes) and any("reranking skipped" in n for n in ans.notes)
+    assert "Note:" in render_markdown(ans)
+    agent.ask(Q)
+    assert llm.chat_calls == 2   # degraded answers are not saved, so the second ask runs again

@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from media_agent.config import settings  # noqa: E402
 from media_agent.nvidia import NvidiaClient  # noqa: E402
+from media_agent.retrieve import describe_error  # noqa: E402
 
 cfg = settings()["nvidia"]
 c = NvidiaClient()
@@ -29,7 +30,7 @@ def check(name, fn):
         print(f"[OK]   {name}: {out}")
     except Exception as e:  # report and keep going
         results[name] = False
-        print(f"[FAIL] {name}: {type(e).__name__}: {str(e)[:300]}")
+        print(f"[FAIL] {name}: {describe_error(e)[:400]}")
 
 
 def try_embed(model):
