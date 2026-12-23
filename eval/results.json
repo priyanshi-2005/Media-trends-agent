@@ -1,223 +1,73 @@
 {
  "summary": {
   "questions": 15,
-  "errors": 0,
-  "status_ok": 15,
-  "retrieval_hit": "14/14",
-  "repeatable": 4,
-  "same_wording": 1
+  "errors": 15,
+  "status_ok": 0,
+  "retrieval_hit": "0/0",
+  "repeatable": 0,
+  "same_wording": 0,
+  "same_retrieval": 0
  },
  "rows": [
   {
    "id": "q01",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": true,
-   "same_wording": false,
-   "cited": [
-    "ormax-cinema-luxury",
-    "ormax-tobar-2026"
-   ],
-   "withheld": 0,
-   "seconds": 45.9
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q02",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": true,
-   "same_wording": false,
-   "cited": [
-    "ormax-tobar-2026"
-   ],
-   "withheld": 0,
-   "seconds": 14.8
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q03",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-cinema-habit",
-    "ormax-cinema-luxury",
-    "ormax-tobar-2026"
-   ],
-   "withheld": 0,
-   "seconds": 25.7
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q04",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-avod-rise",
-    "ormax-just-short-500m",
-    "ormax-ott-2025",
-    "ormax-ott-2026",
-    "ormax-ott-growth-2022"
-   ],
-   "withheld": 0,
-   "seconds": 17.9
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q05",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-cine-sense-2023",
-    "ormax-tobar-2026-types"
-   ],
-   "withheld": 0,
-   "seconds": 16.4
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q06",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ficci-ey-2026",
-    "ormax-bo-2024",
-    "ormax-bo-2025"
-   ],
-   "withheld": 0,
-   "seconds": 14.4
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q07",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-supply-2024",
-    "ormax-supply-2025"
-   ],
-   "withheld": 0,
-   "seconds": 20.9
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q08",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ficci-ey-2025",
-    "ficci-ey-2026",
-    "ormax-ctv-micro-spectrum",
-    "ormax-micro-dramas"
-   ],
-   "withheld": 0,
-   "seconds": 23.9
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q09",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ipsos-ott-content-selection-2025"
-   ],
-   "withheld": 0,
-   "seconds": 25.5
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q10",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": true,
-   "same_wording": false,
-   "cited": [
-    "ormax-accompaniment-2024"
-   ],
-   "withheld": 1,
-   "seconds": 13.2
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q11",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ficci-ey-2025",
-    "ficci-ey-2026",
-    "ormax-isolation-inclusion"
-   ],
-   "withheld": 0,
-   "seconds": 18.7
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q12",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-cinema-luxury",
-    "ormax-tobar-2026"
-   ],
-   "withheld": 0,
-   "seconds": 18.0
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q13",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ormax-cinema-habit",
-    "ormax-cinema-luxury"
-   ],
-   "withheld": 0,
-   "seconds": 32.1
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q14",
-   "status": "insufficient_evidence",
-   "status_ok": true,
-   "retrieval_hit": null,
-   "repeatable": true,
-   "same_wording": true,
-   "cited": [],
-   "withheld": 0,
-   "seconds": 3.1
+   "error": "BadRequestError: Error code: 400"
   },
   {
    "id": "q15",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "repeatable": false,
-   "same_wording": false,
-   "cited": [
-    "ficci-ey-2026"
-   ],
-   "withheld": 0,
-   "seconds": 16.4
+   "error": "BadRequestError: Error code: 400"
   }
  ]
 }
