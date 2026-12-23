@@ -18,20 +18,27 @@ Every answer has these parts:
 |---|---|
 | Status | Answered, partly answered, or not enough evidence |
 | What the reports say | Short facts, each with a source label such as `[E3]` |
-| Creative hypotheses | Story ideas based on those facts, each with a low-cost way to test it |
+| Ideas to test | Story ideas based on those facts, each with a low-cost way to test it |
 | Gaps in the evidence | What the reports do not cover |
 | Sources | Report title, publisher, year, page and link |
 
-## Try it
+## How to use the app
 
-Paste any of these into the live app. An answer takes about 35 to 90 seconds.
+1. **Ask.** Type a question in English, Hindi or Hinglish, or click one of the example buttons.
+2. **Narrow it down (optional).** Choose an audience, a format, your role and the report years.
+3. **Check the source.** Click a label such as `[E1]` next to a fact to open the report behind it.
+
+The page shows which step is running while it works. A finished answer can be downloaded as a text file. The **Report library** tab lists every report, and the **How it works** tab explains the steps.
+
+These questions show what the agent can do. A new answer usually takes less than a minute.
 
 | Question | Answer to expect | Source |
 |---|---|---|
 | What share of Hindi box office comes from audiences under 30? | 57% | Ormax TOBAR 2026 |
 | How much did dubbed South Indian films contribute to Hindi box office in 2024 compared with 2025? | It fell from 31% to 7% | Ormax Box Office Reports 2024 and 2025 |
 | How do Indian viewers decide what to watch on OTT platforms? | Recommendations 39%, promos 33%, storyline 29% | Ipsos India 2025 |
-| Hindi filmon ke liye log theatre kyun kam jaate hain? | A Hinglish answer: 70% feel that Hindi films lack originality | Three Ormax Media articles |
+| हिंदी फिल्मों के बॉक्स ऑफिस में 30 साल से कम उम्र के दर्शकों का कितना हिस्सा है? | An answer in Hindi: 57% | Ormax TOBAR 2026 |
+| Hindi filmon ke liye log theatre kyun kam jaate hain? | A Hinglish answer: film quality is the main worry, and 51% use pirated sources | EY Film Exhibition 2025 |
 | Which team won the IPL cricket final in 2026? | "Not enough evidence", because the reports do not cover it | None |
 
 ## How it works
@@ -53,7 +60,7 @@ flowchart LR
 2. **Download.** A script gets each PDF or web page from its publisher.
 3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This stops a number from being linked to the wrong topic.
 4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible.
-5. **Index.** The passages are stored in a SQLite index for word search. The build can also add NVIDIA embeddings, which meaning search needs.
+5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns each passage into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages.
 
 The library then stays fixed until it is built again. The agent never searches the open web, so every answer can be traced to a known set of reports.
 
@@ -79,7 +86,7 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 
 1. **Check the question.** The code tidies the wording. If the question has fewer than three words, the agent asks for more detail.
 2. **Look for a saved answer.** If the same question was already answered with the same library and settings, the saved answer is shown word for word.
-3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`. Word search finds passages that share words with the question. Meaning search and reranking, both from NVIDIA, are built in to find passages that say the same thing in other words and to put the best ones first.
+3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`. Word search finds passages that share words with the question. Meaning search finds passages that say the same thing in other words, so a Hindi question can match an English report. The two result lists are merged by rank. Meaning search counts double for Hindi and Hinglish questions, and at most two passages can come from one report.
 4. **Pick the evidence.** The code cuts the passages into small numbered pieces. The language model picks the pieces that answer the question. It does this up to three times, and the code keeps only the pieces picked at least twice. This makes the choice steadier than asking once.
 5. **Write the answer.** The model writes one sentence for each chosen piece, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model.
 6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
@@ -90,7 +97,7 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 - **Numbers are checked by code,** not by the language model.
 - **Facts and ideas are kept apart.** Story ideas are always labelled as ideas to test.
 - **It can say no.** When the evidence is missing, the agent says so.
-- **It keeps working if a search service fails.** It uses the search that is available and shows a note in the answer.
+- **The search does not depend on an online service.** The search model runs inside the app. If it cannot be loaded, the app uses word search and says so in the answer.
 
 ## Report library
 
@@ -108,20 +115,38 @@ The [report list](data/catalogue.csv) has the link to every report. It has 61 ap
 
 ## Test results
 
-The agent was tested with [15 questions](eval/questions.yaml): 14 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
+There are two tests. The first checks only the search. The second checks complete answers.
+
+### Search test
+
+This test has [36 questions](eval/search_questions.yaml) that use different words from the reports. It counts how often a right report is among the eight passages the agent keeps. The same questions were used to choose the search model and settings.
+
+| Language | Word search alone | Word search and meaning search together |
+|---|---:|---:|
+| Hindi script | 2 of 12 | 12 of 12 |
+| Hinglish | 4 of 12 | 6 of 12 |
+| English in other words | 6 of 12 | 6 of 12 |
+| **Total** | **12 of 36** | **24 of 36** |
+
+### Answer test
+
+This test has [15 questions](eval/questions.yaml): 14 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
 
 | What was checked | Result |
 |---|---:|
-| Answered when the reports cover the question, and said "Not enough evidence" when they do not | 13 of 15 |
-| Used the expected report | 11 of 14 |
+| Answered when the reports cover the question, and said "Not enough evidence" when they do not | 15 of 15 |
+| Used the expected report | 13 of 14 |
 | Gave the same facts both times | 13 of 15 |
 | Finished without an error | 15 of 15 |
 
-Both wrong results were "Not enough evidence" for questions that the reports do cover. One of them was written in Hindi script. In both cases, word search did not find the right report.
+Two answers show where the agent can still improve:
 
-These results are from 23 December 2026 and do not include the full 2023 and 2024 reports from FICCI and EY. The answers are in [`eval/results.md`](eval/results.md).
+- **Who people watch Hindi films with:** it used the right report but missed the main figure, that 49% go with friends or siblings.
+- **Why people go to theatres less (asked in Hinglish):** it answered from a different report than expected.
 
-The code also has 34 automated tests for reading PDFs, searching, picking evidence, checking facts and handling service failures.
+The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
+
+The code also has 43 automated tests for reading PDFs, searching, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -129,7 +154,8 @@ The code also has 34 automated tests for reading PDFs, searching, picking eviden
 |---|---|---|
 | LangGraph | Runs the steps in order | Every step and branch is clear and easy to test |
 | NVIDIA Nemotron 3.5 Super | Picks the evidence and writes the answer | Follows the fixed answer form reliably |
-| NVIDIA embedding and rerank models | Meaning search and ranking | Can match a Hindi question with an English report |
+| multilingual-e5-small | Meaning search | Open source, understands Hindi and English, and small enough to run inside the app |
+| ONNX Runtime | Runs the search model on a normal processor | Fast, and needs no graphics card |
 | SQLite FTS5 | Word search and saved answers | Same search, same result, and no extra server |
 | PyMuPDF | Reads PDF reports | Gives the position of the text and the page number |
 | Pydantic | Checks the shape of the data | Catches a badly formed answer before it is shown |
@@ -147,10 +173,13 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 pytest                               # runs the tests, no key needed
+python scripts/eval_search.py        # runs the search test, no key needed
 
 export NVIDIA_API_KEY="your-key"
 streamlit run streamlit_app.py       # opens the web page on your computer
 ```
+
+The first question downloads the search model once, about 135 MB. The exact version is fixed, and the code checks the file before using it.
 
 To ask a question from the terminal:
 
@@ -167,8 +196,8 @@ All settings that can change an answer, such as the model names and the number o
 | `tests` | On every push | Runs the automated tests |
 | `keep app awake` | Every 30 minutes | Opens the live app, and wakes it if it is asleep |
 | `build snapshot` | By hand | Downloads the reports and builds the library again |
-| `evaluate` | By hand | Runs the 15 test questions and saves the results |
-| `nvidia smoke test` | By hand | Checks that the NVIDIA key and models work |
+| `evaluate` | By hand | Runs the search test and the full answer test, and saves the results |
+| `nvidia smoke test` | By hand | Checks that the NVIDIA key and the writing model work |
 
 The live app runs on Streamlit Community Cloud and updates after every push to `main`. The NVIDIA key is stored as a private secret in Streamlit and GitHub. It is never in the code.
 
@@ -180,24 +209,25 @@ config/settings.yaml      Models and settings
 data/catalogue.csv        The approved report list
 data/snapshots/v1/        The report library
 eval/                     Test questions and results
-scripts/                  Report download, test run and key check
+scripts/                  Report download, tests of search and answers, key check
 tests/                    Automated tests
 src/media_agent/
   graph.py                Runs the steps and formats the answer
   retrieve.py             Finds the passages
+  embedder.py             Runs the open-source search model
   snippets.py             Cuts passages into pieces and counts the votes
   prompts.py              Instructions and answer forms for the model
   validate.py             Checks sources and numbers
   layout.py               Reads PDF pages in the right order
   corpus.py, index.py     Build the report library
-  nvidia.py               Connects to the NVIDIA models
+  nvidia.py               Connects to the NVIDIA writing model
   schemas.py              Data shapes
   config.py, cli.py       Settings and terminal commands
 ```
 
 ## Current limits
 
-- **Meaning search is off.** NVIDIA's search service is unavailable, so the app uses word search only. It can miss a report that uses different words, especially for questions in Hindi script. Answers are not saved while the service is off.
+- **Search is weaker for Hinglish and reworded English.** It found the right report for half of those test questions. If an answer misses the point, try the question in Hindi script or with simpler words.
 - **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
 - **Most Ormax Media sources are free highlights** of longer paid reports.
 - **Charts saved as pictures are not read.** Only text inside a report is.
