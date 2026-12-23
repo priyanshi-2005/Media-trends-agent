@@ -1,7 +1,7 @@
 {
  "snapshot": "v1",
  "reports": 61,
- "chunks": 2375,
+ "chunks": 2161,
  "missing_sources": [
   "ficci-ey-2022",
   "iamai-internet-2022",
@@ -16,10 +16,10 @@
   "file": "onnx/model_qint8_avx512_vnni.onnx",
   "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
   "dimensions": 384,
-  "embeddings.npy": "432ea204eb154574b20bdf611efeaed6eb054219220f3cd71a5dcb16450e289a"
+  "embeddings.npy": "289d12b01361c3282f1e853316c18c75f841c06a8b14e176d287db8bd6b6c24c"
  },
  "hashes": {
   "reports.json": "32c3a7828ceff03bfee6091092341506fdb2e28dd5be17389c2f4a9430dc3f48",
-  "chunks.jsonl": "69df1f44fbb2a346474e39ad5b0df3f83e234b5f7bea6486d6018c12e23d557e"
+  "chunks.jsonl": "f7a4b746107e2471d15e50a7ebbbb457c5b160103cfb8efb44e179a0b8141c89"
  }
 }
