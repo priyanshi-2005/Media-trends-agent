@@ -9,4 +9,4 @@ How often the right report is among the 8 passages the agent keeps, for 36 quest
 | English | 6 of 12 | 6 of 12 | 6 of 12 |
 | **All** | 12 of 36 | 24 of 36 | 27 of 36 |
 
-Search model: `intfloat/multilingual-e5-small`. Processor: Intel(R) Xeon(R) 6975P-C (x86_64, VNNI yes). Median search time: 17 ms.
+Search model: `intfloat/multilingual-e5-small`. Processor: AMD EPYC 9V45 96-Core Processor (x86_64, VNNI yes). Median search time: 16 ms.

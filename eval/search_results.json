@@ -1,6 +1,6 @@
 {
  "processor": {
-  "name": "Intel(R) Xeon(R) 6975P-C",
+  "name": "AMD EPYC 9V45 96-Core Processor",
   "machine": "x86_64",
   "vnni": true
  },
@@ -12,8 +12,8 @@
   "dimensions": 384
  },
  "snapshot": "v1@69df1f44fbb2",
- "model_load_s": 2.4,
- "search_ms_median": 17,
+ "model_load_s": 4.2,
+ "search_ms_median": 16,
  "found": {
   "word": {
    "hi": "2/12",
@@ -83,7 +83,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "Are sequels and franchise films still a guarantee of success?",
+   "english_version": "Are sequel and franchise films still a guarantee of success?",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-franchise-reality",
@@ -125,7 +125,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people in India go to cinemas at least once a year?",
+   "english_version": "How many people in India go to a cinema hall at least once a year?",
    "top_reports": [
     "ormax-cinema-luxury",
     "ormax-cinema-habit",
@@ -223,7 +223,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": null,
+   "english_version": "Who watches short-episode stories on mobile?",
    "top_reports": [
     "ficci-ey-2026",
     "ficci-ey-2023",
@@ -237,7 +237,7 @@
    "word": false,
    "full": false,
    "english": false,
-   "english_version": "How many types of people pay to watch OTT content?",
+   "english_version": "How many types of people pay to watch OTT?",
    "top_reports": [
     "ormax-ott-2023",
     "ormax-ott-2026",
@@ -251,7 +251,7 @@
    "word": false,
    "full": false,
    "english": false,
-   "english_version": null,
+   "english_version": "What are the types of people who watch free OTT without paying money?",
    "top_reports": [
     "ormax-ott-2023",
     "ormax-ott-2026",
@@ -335,12 +335,12 @@
    "word": false,
    "full": false,
    "english": false,
-   "english_version": null,
+   "english_version": "Which series has been watched the most on OTT platforms so far this year?",
    "top_reports": [
     "ormax-supply-2024",
     "ormax-originals-2024",
-    "ormax-originals-2023",
-    "ormax-isolation-inclusion"
+    "ormax-isolation-inclusion",
+    "ormax-originals-2023"
    ]
   },
   {
@@ -363,7 +363,7 @@
    "word": false,
    "full": false,
    "english": true,
-   "english_version": "Do English speakers prefer watching content in Hindi?",
+   "english_version": "Do people prefer to watch English shows in Hindi?",
    "top_reports": [
     "ficci-ey-2025",
     "ficci-ey-2026",
