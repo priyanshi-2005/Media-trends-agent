@@ -1,6 +1,6 @@
 {
  "processor": {
-  "name": "Intel(R) Xeon(R) 6973P-C",
+  "name": "AMD EPYC 9V74 80-Core Processor",
   "machine": "x86_64",
   "vnni": true
  },
@@ -12,8 +12,8 @@
   "dimensions": 384
  },
  "snapshot": "v1@69df1f44fbb2",
- "model_load_s": 3.7,
- "search_ms_median": 16,
+ "model_load_s": 3.6,
+ "search_ms_median": 20,
  "found": {
   "word": {
    "hi": "2/12",
@@ -41,12 +41,12 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people watch online videos in India?",
+   "english_version": "How many people in India watch online video?",
    "top_reports": [
     "ormax-ott-2023",
+    "ormax-ott-2026",
     "ficci-ey-2023",
-    "ficci-ey-2024",
-    "ormax-avod-rise"
+    "ficci-ey-2024"
    ]
   },
   {
@@ -55,7 +55,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "What do writers who write films and series think about their profession?",
+   "english_version": "What do writers of films and series think about their profession?",
    "top_reports": [
     "ormax-right-draft-2023",
     "ormax-ctv-micro-spectrum",
@@ -83,7 +83,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "Are sequels and franchise films still a guarantee of success?",
+   "english_version": "Are sequel and franchise films still a guarantee of success?",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-franchise-reality",
@@ -101,8 +101,8 @@
    "top_reports": [
     "ormax-kdramas",
     "ficci-ey-2023",
-    "ormax-ctv-micro-spectrum",
-    "ey-film-exhibition-2025"
+    "ficci-ey-2026",
+    "ormax-ctv-micro-spectrum"
    ]
   },
   {
@@ -125,7 +125,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people in India go to a cinema hall at least once a year?",
+   "english_version": "How many people in India go to cinemas at least once a year?",
    "top_reports": [
     "ormax-cinema-luxury",
     "ormax-cinema-habit",
@@ -240,9 +240,9 @@
    "english_version": "How many types of people pay to watch OTT content?",
    "top_reports": [
     "ormax-ott-2023",
+    "ormax-ott-2026",
     "ormax-ott-linear-venn",
-    "ficci-ey-2023",
-    "ficci-ey-2026"
+    "ficci-ey-2023"
    ]
   },
   {
@@ -254,9 +254,9 @@
    "english_version": null,
    "top_reports": [
     "ormax-ott-2023",
+    "ormax-ott-2026",
     "ficci-ey-2026",
-    "ficci-ey-2024",
-    "ormax-owomaniya-2023"
+    "ficci-ey-2024"
    ]
   },
   {
@@ -265,7 +265,7 @@
    "word": true,
    "full": true,
    "english": true,
-   "english_version": "How much money did South Indian dubbed films earn at the Hindi box office?",
+   "english_version": "How much money did Hindi box office earn from South Indian dubbed films?",
    "top_reports": [
     "ormax-bo-2024",
     "ficci-ey-2026",
@@ -363,7 +363,7 @@
    "word": false,
    "full": false,
    "english": true,
-   "english_version": "Do English speakers prefer watching content in Hindi?",
+   "english_version": "Do people prefer to watch English shows in Hindi?",
    "top_reports": [
     "ficci-ey-2025",
     "ficci-ey-2026",
@@ -396,7 +396,7 @@
     "ormax-dhurandhar-venn",
     "ormax-cinema-luxury",
     "ficci-ey-2025",
-    "ey-film-exhibition-2025"
+    "ficci-ey-2026"
    ]
   },
   {
