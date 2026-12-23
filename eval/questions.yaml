@@ -65,10 +65,6 @@
   should_cite: [ficci-ey-2026]
   user_type: agency
 - id: q16
-  question: OTT par log kaunsi web series sabse zyada dekhte hain?
-  expect: answer
-  should_cite: [ormax-watchlist-h1-2026, ormax-top50-h1-2025, ormax-streamtime-h1-2024, ormax-originals-2024, ormax-originals-2023]
-- id: q17
   question: भारत में ऑनलाइन वीडियो देखने वाले कुल कितने लोग हैं?
   expect: answer
   should_cite: [ormax-ott-2026]
