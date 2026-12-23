@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 from .config import DATA_DIR
+from .layout import page_text
 from .schemas import Chunk, Report
 
 CATALOGUE = DATA_DIR / "catalogue.csv"
@@ -91,7 +92,7 @@ def chunk_report(report: Report, path: Path) -> list[Chunk]:
     if path.suffix == ".pdf":
         import pymupdf
         with pymupdf.open(path) as doc:
-            pages = [page.get_text("text", sort=True) for page in doc]
+            pages = [page_text(page) for page in doc]
     else:
         raw = path.read_text(encoding="utf-8")
         pages = [clean_web_text(p) for p in raw.split("\f")] if raw.startswith("Source: http") else raw.split("\f")

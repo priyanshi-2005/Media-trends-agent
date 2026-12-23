@@ -46,7 +46,7 @@ There are two halves.
 |---|---|---|
 | Catalogue | `data/catalogue.csv` | The human-approved list of reports. Only rows with `status=approved` are used. |
 | Download | `scripts/download_reports.py` | Fetches PDFs, and saves web pages as clean text. |
-| Read | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. |
+| Read | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. Pages with two columns are read one column at a time (`layout.py`). |
 | Keyword index | **SQLite FTS5 (BM25)** | A classic search engine built into Python. Same query, same results, always. |
 | Meaning index | **NVIDIA `nemotron-3.5-embed-1b`** | Turns each page into a list of numbers ("embedding"), so the agent can find pages that *mean* the same thing, even across Hindi and English. |
 | Manifest | `manifest.json` | Fingerprints (hashes) of the data, to prove which library produced an answer. |
@@ -144,6 +144,7 @@ data/catalogue.csv      the report list (human approved)
 data/snapshots/v1/      frozen library built from the catalogue
 src/media_agent/
   corpus.py             catalogue → page-level chunks
+  layout.py             reads PDF pages column by column, tables row by row
   index.py              chunks → snapshot (keyword + meaning indexes)
   retrieve.py           hybrid search with a fixed order
   nvidia.py             NVIDIA Build calls, with an on-disk cache
