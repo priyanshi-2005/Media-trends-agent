@@ -246,7 +246,8 @@ Each passage keeps its report name and page number.
 that say the same thing in other words, also when the question is in Hindi or Hinglish and the report
 is in English. Meaning search uses a free, open-source model that runs inside this app.
 For a question in Hindi or Hinglish, the agent also writes a short English version of it and searches
-with both. This English version is only for searching: the answer comes back in your language.
+with both. This English version is only for searching. The answer is written in your language, but some facts
+in a Hinglish answer can stay in English.
 
 **3. Picking the evidence.** An AI model picks the sentences that answer the question, three times.
 Only sentences picked at least twice are used, so the choice is steady.

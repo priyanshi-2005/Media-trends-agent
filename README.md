@@ -30,15 +30,15 @@ Every answer has these parts:
 
 The page shows which step is running while it works. A finished answer can be downloaded as a text file. The **Report library** tab lists every report, and the **How it works** tab explains the steps.
 
-These questions show what the agent can do. A new answer usually takes less than a minute.
+These questions show what the agent can do. A new answer usually takes 10 to 30 seconds.
 
 | Question | Answer to expect | Source |
 |---|---|---|
 | What share of Hindi box office comes from audiences under 30? | 57% | Ormax TOBAR 2026 |
 | How much did dubbed South Indian films contribute to Hindi box office in 2024 compared with 2025? | It fell from 31% to 7% | Ormax Box Office Reports 2024 and 2025 |
-| How do Indian viewers decide what to watch on OTT platforms? | Recommendations 39%, promos 33%, storyline 29% | Ipsos India 2025 |
+| How do Indian viewers decide what to watch on OTT platforms? | Reviews from friends, family and influencers 39%, promos 33%, storyline 29% | Ipsos India 2025 |
 | हिंदी फिल्मों के बॉक्स ऑफिस में 30 साल से कम उम्र के दर्शकों का कितना हिस्सा है? | An answer in Hindi: 57% | Ormax TOBAR 2026 |
-| Hindi filmon ke liye log theatre kyun kam jaate hain? | A Hinglish answer: film quality is the main worry, and 51% use pirated sources | EY Film Exhibition 2025 |
+| South ki dubbed filmon se Hindi box office ko kitna paisa mila? | A Hinglish answer: 31% of collections in 2024 | Ormax Box Office Report 2024 |
 | Which team won the IPL cricket final in 2026? | "Not enough evidence", because the reports do not cover it | None |
 
 ## How it works
@@ -58,7 +58,7 @@ flowchart LR
 
 1. **Report list.** `data/catalogue.csv` lists the approved reports. Nothing else can enter the library.
 2. **Download.** A script gets each PDF or web page from its publisher.
-3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This stops a number from being linked to the wrong topic.
+3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This lowers the risk of a number being linked to the wrong topic.
 4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible.
 5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns each passage into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages.
 
@@ -86,10 +86,13 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 
 1. **Check the question.** The code tidies the wording. If the question has fewer than three words, the agent asks for more detail.
 2. **Look for a saved answer.** If the same question was already answered with the same library and settings, the saved answer is shown word for word.
-3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`. Word search finds passages that share words with the question. Meaning search finds passages that say the same thing in other words, so a Hindi question can match an English report. The two result lists are merged by rank. Meaning search counts double for Hindi and Hinglish questions, and at most two passages can come from one report.
+3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`.
+   - Word search finds passages that share words with the question. Meaning search finds passages that say the same thing in other words. The two result lists are merged by rank.
+   - For a Hindi or Hinglish question, the language model also writes a short English version, and the agent searches with both. The answer is written in the user's language, but some facts in a Hinglish answer can stay in English.
+   - At most two passages can come from one report. If an older edition of a yearly report is found, the best passage from the newest edition is added, so the latest figures are used.
 4. **Pick the evidence.** The code cuts the passages into small numbered pieces. The language model picks the pieces that answer the question. It does this up to three times, and the code keeps only the pieces picked at least twice. This makes the choice steadier than asking once.
 5. **Write the answer.** The model writes one sentence for each chosen piece, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model.
-6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
+6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
 
 ### Why the answers can be trusted
 
@@ -121,39 +124,38 @@ There are two tests. The first checks only the search. The second checks complet
 
 This test has [36 questions](eval/search_questions.yaml) that use different words from the reports. It counts how often a right report is among the eight passages the agent keeps. The same questions were used to choose the search model and settings.
 
-| Language | Word search alone | Word search and meaning search together |
-|---|---:|---:|
-| Hindi script | 2 of 12 | 12 of 12 |
-| Hinglish | 4 of 12 | 6 of 12 |
-| English in other words | 6 of 12 | 6 of 12 |
-| **Total** | **12 of 36** | **24 of 36** |
+| Language | Word search alone | With meaning search | With the English version too |
+|---|---:|---:|---:|
+| Hindi script | 2 of 12 | 12 of 12 | 12 of 12 |
+| Hinglish | 4 of 12 | 6 of 12 | 9 of 12 |
+| English in other words | 6 of 12 | 6 of 12 | 6 of 12 |
+| **Total** | **12 of 36** | **24 of 36** | **27 of 36** |
 
 ### Answer test
 
-This test has [15 questions](eval/questions.yaml): 14 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
+This test has [16 questions](eval/questions.yaml): 15 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
 
 | What was checked | Result |
 |---|---:|
-| Answered when the reports cover the question, and said "Not enough evidence" when they do not | 15 of 15 |
-| Used the expected report | 13 of 14 |
-| Gave the same facts both times | 13 of 15 |
-| Finished without an error | 15 of 15 |
+| Answered when the reports cover the question, and said "Not enough evidence" when they do not | 16 of 16 |
+| Used the expected report | 15 of 15 |
+| Gave the same facts both times | 13 of 16 |
+| Finished without an error | 16 of 16 |
 
-Two answers show where the agent can still improve:
+Both runs found the same passages for all 16 questions. In the three pairs that differed, the main figures stayed the same.
 
-- **Who people watch Hindi films with:** it used the right report but missed the main figure, that 49% go with friends or siblings.
-- **Why people go to theatres less (asked in Hinglish):** it answered from a different report than expected.
+One answer shows where the agent can still improve. For **who people watch Hindi films with**, it used the right report but missed the main figure, that 49% go with friends or siblings.
 
 The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
 
-The code also has 43 automated tests for reading PDFs, searching, picking evidence, checking facts, handling failures and the web page.
+The code also has 55 automated tests for reading PDFs, searching, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
 | Tool | What it does here | Why it was chosen |
 |---|---|---|
 | LangGraph | Runs the steps in order | Every step and branch is clear and easy to test |
-| NVIDIA Nemotron 3.5 Super | Picks the evidence and writes the answer | Follows the fixed answer form reliably |
+| NVIDIA Nemotron 3.5 Super | Picks the evidence, writes the answer, and puts Hindi and Hinglish questions into English for the search | Follows the fixed answer form reliably |
 | multilingual-e5-small | Meaning search | Open source, understands Hindi and English, and small enough to run inside the app |
 | ONNX Runtime | Runs the search model on a normal processor | Fast, and needs no graphics card |
 | SQLite FTS5 | Word search and saved answers | Same search, same result, and no extra server |
@@ -227,8 +229,9 @@ src/media_agent/
 
 ## Current limits
 
-- **Search is weaker for Hinglish and reworded English.** It found the right report for half of those test questions. If an answer misses the point, try the question in Hindi script or with simpler words.
+- **Search can miss a report when the question uses very different words.** In the search test this happened most with reworded English, where it found the right report for half of the questions. If an answer misses the point, try simpler words or the words a report would use.
+- **Older reports can say "now".** A fact from a 2022 report may describe 2022 as today. Check the year shown with the source.
 - **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
 - **Most Ormax Media sources are free highlights** of longer paid reports.
-- **Charts saved as pictures are not read.** Only text inside a report is.
+- **Charts are only partly read.** The text in a chart is read, but a number can lose its label. Charts saved as pictures are not read.
 - **The free NVIDIA plan has a speed limit,** so answers are slower when many people ask at once.
