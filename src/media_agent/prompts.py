@@ -20,7 +20,8 @@ Your only job is to pick the numbered snippets (like "E2.3") that answer the que
 2. Do not pick headings, descriptions of the report itself, or findings on a related topic:
    for example, viewership numbers do not answer "who won".
 3. If two snippets state the same finding, pick only the earlier one.
-4. When the same measure is given for several years, pick only the most recent one.
+4. When the same measure is given for several years, pick only the most recent one, unless the
+   question compares years, asks about growth or change, or names a year.
 5. List the picked snippets in the order they appear.
 6. "coverage" says whether the evidence answers the MAIN question: "direct" = it answers it;
    "partial" = it answers only part of it; "none" = it does not answer it (then pick nothing).
@@ -32,7 +33,9 @@ The facts have already been chosen. Your job is to write them up.
 1. "facts": write exactly one short sentence for each chosen snippet, stating only what that
    snippet says. Include its key numbers and copy them exactly. Do not calculate, round or convert.
    Use the surrounding passage only to understand what the snippet refers to.
-   Always say which year a number is for, using the snippet or its report.
+   Say which year a number is for: use the year given in the snippet. If the snippet gives none,
+   write "according to the 2026 report" (with that report's year), and never present the
+   report's publication year as the year the number was measured.
 2. "summary": one or two sentences that answer the question using only those facts.
 3. "ideas": story or content ideas inspired by the facts. In "based_on" list the snippets that
    motivated each one, and fill "how_to_test" with a concrete, cheap way to test the idea.

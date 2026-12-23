@@ -84,6 +84,50 @@ def dense(snap: Snapshot, qvec: np.ndarray, k: int, allowed: set[str]) -> list[s
     return [snap.chunks[i].chunk_id for i in order if snap.chunks[i].chunk_id in allowed][:k]
 
 
+_EDITION = re.compile(r"^(.+)-(\d{4})$")   # report ids such as ormax-ott-2025 and ormax-ott-2026
+
+
+def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, allowed: set[str], cfg: dict,
+                        trace: dict) -> list[tuple[str, float]]:
+    """When a kept passage comes from a yearly report and a newer edition of that report is in the
+    library (and allowed by the filters) but not in the list, add the newer edition's best passage
+    by meaning, right after the older one. Plain code, so the latest figures can reach the model."""
+    rows_of: dict[str, list[int]] = {}
+    for i, ch in enumerate(snap.chunks):
+        if ch.chunk_id in allowed:
+            rows_of.setdefault(ch.report_id, []).append(i)
+    editions: dict[str, list[tuple[int, str]]] = {}
+    for rid in snap.reports:
+        m = _EDITION.match(rid)
+        if m:
+            editions.setdefault(m.group(1), []).append((int(m.group(2)), rid))
+    in_list = {snap.by_id[c].report_id for c, _ in kept}
+    added: list[str] = []
+    out = list(kept)
+    for cid, score in kept:
+        if len(added) >= cfg.get("max_newer_editions", 2):
+            break
+        m = _EDITION.match(snap.by_id[cid].report_id)
+        if not m:
+            continue
+        newer = [(y, r) for y, r in editions[m.group(1)] if y > int(m.group(2)) and r in rows_of]
+        if not newer:
+            continue
+        rid = max(newer)[1]
+        if rid in in_list:
+            continue
+        rows = rows_of[rid]
+        sims = np.max(np.stack([snap.embeddings[rows] @ (q / max(float(np.linalg.norm(q)), 1e-12)) for q in qvecs]), axis=0)
+        best = min(range(len(rows)), key=lambda i: (-round(float(sims[i]), 3), snap.chunks[rows[i]].chunk_id))
+        new_id = snap.chunks[rows[best]].chunk_id
+        out.insert(out.index((cid, score)) + 1, (new_id, score))
+        in_list.add(rid)
+        added.append(new_id)
+    if added:
+        trace["newer_editions"] = added
+    return out[: cfg["final_k"]]
+
+
 def rrf(lists: list[list[str]], k: int, weights: list[float] | None = None) -> list[tuple[str, float]]:
     scores: dict[str, float] = {}
     for lst, w in zip(lists, weights or [1.0] * len(lists)):
@@ -120,7 +164,7 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
     # Word search cannot match a Hindi or Hinglish question against English reports,
     # so meaning search counts more for those questions.
     dense_weight = 1.0 if answer_language(brief.question) == "English" else cfg["dense_weight_not_english"]
-    lists, weights = [], []
+    lists, weights, qvecs = [], [], []
     for q in queries:
         lists.append(bm25(snap, q, cfg["bm25_k"], allowed))
         weights.append(1.0)
@@ -134,6 +178,7 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
         else:
             try:
                 for qvec in embedder.embed(queries, input_type="query"):
+                    qvecs.append(qvec)
                     lists.append(dense(snap, qvec, cfg["dense_k"], allowed))
                     weights.append(dense_weight)
                 trace["dense"] = lists[len(queries)][:10]
@@ -158,8 +203,11 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
         if per_report.get(rid, 0) < cfg["max_per_report"]:
             per_report[rid] = per_report.get(rid, 0) + 1
             kept.append((cid, score))
+    kept = kept[: cfg["final_k"]]
+    if qvecs:
+        kept = _add_newer_editions(snap, kept, qvecs, allowed, cfg, trace)
     evidence = []
-    for n, (cid, score) in enumerate(kept[: cfg["final_k"]], start=1):
+    for n, (cid, score) in enumerate(kept, start=1):
         ch = snap.by_id[cid]
         rep = snap.reports[ch.report_id]
         evidence.append(Evidence(evidence_id=f"E{n}", chunk_id=cid, report_id=rep.report_id, title=rep.title,

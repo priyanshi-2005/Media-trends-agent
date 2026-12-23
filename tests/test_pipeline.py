@@ -290,3 +290,14 @@ def test_failed_english_version_falls_back_to_the_original_question(snap, tmp_pa
     assert ans.status in ("answered", "partial", "insufficient_evidence") and ans.search_question is None
     agent.ask(HINDI_Q)
     assert llm.search_calls == 2          # not saved, so the second ask tries again
+
+
+def test_number_check_accepts_the_cited_reports_year_only():
+    from media_agent.schemas import Evidence
+    e = Evidence(evidence_id="E1", chunk_id="r:p1:0", report_id="ormax-ott-2026", title="The Ormax OTT Audience Report: 2026",
+                 publisher="Ormax Media", year=2026, page=1, url="https://example.org", text="OTT audience: 664.9 million", score=1.0)
+    ok = Claim(type="fact", text="According to the 2026 report, the OTT audience is 664.9 million.", evidence_ids=["E1"])
+    bad = Claim(type="fact", text="In 2025 the OTT audience was 664.9 million.", evidence_ids=["E1"])
+    kept, withheld = validate([ok, bad], [e])
+    assert kept == [ok]                                         # the report's own year is allowed
+    assert "2025" in withheld[0]["reason"]                      # any other year must be in the passage

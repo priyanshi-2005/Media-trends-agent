@@ -2,7 +2,7 @@
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
 workflow_version: "0.4.0"
-prompt_version: "answer-v5"
+prompt_version: "answer-v6"
 search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
@@ -55,6 +55,7 @@ retrieval:
   min_evidence: 2     # fewer than this -> "insufficient evidence"
   max_per_report: 3   # at most this many of the final passages from one report
   dense_weight_not_english: 2.0   # meaning search counts double for Hindi and Hinglish questions
+  max_newer_editions: 2   # add the newest edition of a yearly report when an older one is kept (0 = off)
   search_in_english: true   # also search with an English version of Hindi and Hinglish questions
   use_rerank: false   # the online reranker is optional; meaning search alone ranks well enough
   use_dense: true
