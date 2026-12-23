@@ -69,17 +69,23 @@ def get_agent(library_version: str):   # a rebuilt library has a new version, so
 
 
 # ---------- answer display ----------
+def esc(text: str) -> str:
+    """Two dollar signs in one line would otherwise turn into a math formula."""
+    return (text or "").replace("$", "\\$")
+
+
 def link(e) -> str:
     return f"{e.url}#page={e.page}" if e.url.lower().endswith(".pdf") else e.url
 
 
 def show_answer(ans: FinalAnswer) -> None:
     if ans.status == "needs_clarification":
-        st.info("**Please add a bit more detail.** " + ans.clarification)
+        st.info("**Please add a bit more detail.** " + esc(ans.clarification))
         return
+    st.markdown(f"**Your question:** {esc(ans.brief.question)}")
     kind, label, meaning = STATUS.get(ans.status, ("error", "Something went wrong", ""))
     getattr(st, kind)(f"**{label}**" + (" (saved answer)" if ans.from_cache else "") + f"  \n{meaning}")
-    st.markdown(ans.summary)
+    st.markdown(esc(ans.summary))
 
     if ans.notes:
         st.caption("This answer used word search only, because the meaning search model was not available. "
@@ -96,17 +102,17 @@ def show_answer(ans: FinalAnswer) -> None:
     ideas = [c for c in ans.claims if c.type == "creative_hypothesis"]
     if facts:
         st.subheader("What the reports say")
-        st.markdown("\n".join(f"- {c.text} {cite(c.evidence_ids)}" for c in facts))
+        st.markdown("\n".join(f"- {esc(c.text)} {cite(c.evidence_ids)}" for c in facts))
     if ideas:
         st.subheader("Ideas to test")
         st.caption("Suggestions based on the facts above. They are not facts themselves.")
         for c in ideas:
             with st.container(border=True):
-                st.markdown(f"💡 {c.text} {cite(c.evidence_ids)}")
-                st.caption(f"How to test it: {c.how_to_test}")
+                st.markdown(f"💡 {esc(c.text)} {cite(c.evidence_ids)}")
+                st.caption(f"How to test it: {esc(c.how_to_test)}")
     if ans.gaps:
         st.subheader("Gaps in the evidence")
-        st.markdown("\n".join(f"- {g}" for g in ans.gaps))
+        st.markdown("\n".join(f"- {esc(g)}" for g in ans.gaps))
     if ans.status == "insufficient_evidence":
         st.markdown("**What to try next**\n"
                     "- Ask about audiences, box office, OTT viewing or the media industry in India.\n"
@@ -116,12 +122,12 @@ def show_answer(ans: FinalAnswer) -> None:
     if ans.evidence:
         st.subheader("Sources")
         st.markdown("\n".join(
-            f"- **[{e.evidence_id}]** {e.title}, {e.publisher}, {e.year}, page {e.page}"
+            f"- **[{e.evidence_id}]** {esc(e.title)}, {e.publisher}, {e.year}, page {e.page}"
             + (" (free highlights of a paid report)" if e.kind == "public_highlights" else "")
             + f" · [open]({link(e)})" for e in ans.evidence))
     if ans.withheld:
         with st.expander(f"{len(ans.withheld)} statement(s) held back because they failed the fact check"):
-            st.markdown("\n".join(f"- {w['claim']} ({w['reason']})" for w in ans.withheld))
+            st.markdown("\n".join(f"- {esc(w['claim'])} ({esc(w['reason'])})" for w in ans.withheld))
 
     st.download_button("Download this answer (Markdown)", graph.render_markdown(ans),
                        file_name="media-trends-answer.md", mime="text/markdown", icon=":material/download:")
@@ -149,30 +155,24 @@ st.set_page_config(page_title="Media Trends Agent", page_icon="🎬", layout="ce
 rows = library_rows()
 years = sorted({r["year"] for r in rows}) or [2022, 2026]
 st.title("🎬 Media Trends Agent")
-st.markdown("Answers about Hindi film and series audiences in India, taken only from published media reports. "
-            "Every fact shows the report and page it came from.")
-c1, c2, c3 = st.columns(3)
-c1.metric("Reports", len(rows))
-c2.metric("Years covered", f"{years[0]} to {years[-1]}")
-c3.metric("Source page", "For every fact")
+st.markdown("Answers about Hindi film and series audiences in India, taken only from published media reports.")
+st.caption(f"{len(rows)} reports · {years[0]} to {years[-1]} · every fact linked to its report page")
 
 ask_tab, library_tab, how_tab = st.tabs(["Ask a question", "Report library", "How it works"])
 
 with ask_tab:
-    with st.container(border=True):
-        st.markdown("**How to use it**\n"
-                    "1. **Ask a question** in English, Hindi or Hinglish, or pick an example below.\n"
-                    "2. **Narrow it down** if you like: audience, format, report years.\n"
-                    "3. **Check the source.** Click a label such as **[E1]** to open the report page behind a fact.")
+    steps = st.columns(3)
+    steps[0].markdown("**1. Ask**  \nIn English, Hindi or Hinglish.")
+    steps[1].markdown("**2. Narrow it down**  \nOptional filters below.")
+    steps[2].markdown("**3. Check the source**  \nClick **[E1]** to open the page.")
 
-    st.caption("Try an example")
-    cols = st.columns(len(EXAMPLES))
-    for col, (label, question, role) in zip(cols, EXAMPLES):
-        col.button(label, key=f"ex_{label}", help=question, on_click=fill_example, args=(question, role),
-                   use_container_width=True)
-
-    question = st.text_area("Your question", key="question", height=90,
+    question = st.text_area("Your question", key="question", height=68,
                             placeholder="For example: What kind of Hindi films do audiences under 30 go to theatres for?")
+    with st.container(horizontal=True, wrap=True, gap="small", vertical_alignment="center"):
+        st.caption("Try:", width="content")
+        for label, example, ex_role in EXAMPLES:
+            st.button(label, key=f"ex_{label}", help=example, on_click=fill_example, args=(example, ex_role),
+                      width="content")
     with st.expander("Narrow it down (optional)"):
         audience = st.text_input("Audience", placeholder="e.g. 18-24, women, Tier 2 cities",
                                  help="Who you want to know about. Leave empty for everyone.")
@@ -213,7 +213,7 @@ with ask_tab:
     shown = st.session_state.get("answer")
     with answer_area.container():
         if shown == "empty":
-            st.info("Please type a question first, or pick one of the examples above.")
+            st.info("Please type a question first, or pick one of the examples.")
         elif isinstance(shown, tuple):
             st.error(shown[1])
         elif shown is not None:
@@ -222,16 +222,20 @@ with ask_tab:
 with library_tab:
     st.markdown(f"The agent answers only from these **{len(rows)} reports**. It never searches the open web.")
     search = st.text_input("Search the reports", key="lib_search", placeholder="e.g. OTT, box office, Ormax, 2025")
-    table = [{"Report": r["title"], "Publisher": r["publisher"], "Year": r["year"],
-              "Type": "Free highlights" if r["kind"] == "public_highlights" else "Full report", "Link": r["url"]}
+    table = [{"Report": r["title"], "Link": r["url"], "Publisher": r["publisher"], "Year": r["year"],
+              "Type": "Highlights" if r["kind"] == "public_highlights" else "Full"}
              for r in sorted(rows, key=lambda r: (-r["year"], r["publisher"], r["title"]))]
     if search.strip():
         words = search.lower().split()
         table = [t for t in table if all(w in f"{t['Report']} {t['Publisher']} {t['Year']} {t['Type']}".lower()
                                          for w in words)]
-    st.dataframe(table, hide_index=True, use_container_width=True,
-                 column_config={"Link": st.column_config.LinkColumn("Link", display_text="Open"),
-                                "Year": st.column_config.NumberColumn(format="%d")})
+    st.dataframe(table, hide_index=True, width="stretch",
+                 column_config={"Report": st.column_config.TextColumn("Report", width="large"),
+                                "Link": st.column_config.LinkColumn("Link", display_text="Open", width="small"),
+                                "Publisher": st.column_config.TextColumn("Publisher", width="medium"),
+                                "Year": st.column_config.NumberColumn("Year", format="%d", width="small"),
+                                "Type": st.column_config.TextColumn("Type", width="small")})
+    st.caption("Highlights: the free public summary of a longer paid report. Full: the complete report.")
     st.caption(f"{len(table)} report(s) shown. All rights remain with the publishers.")
 
 with how_tab:

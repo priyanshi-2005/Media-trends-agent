@@ -30,7 +30,10 @@ def main() -> None:
         from .embedder import LocalEmbedder
         from .index import build_snapshot
         embedder = None if args.no_embed else LocalEmbedder()
-        print(json.dumps(build_snapshot(args.name, embedder=embedder), indent=1))
+        manifest = build_snapshot(args.name, embedder=embedder)
+        print(json.dumps(manifest, indent=1))
+        if embedder is not None and manifest["embeddings"] is None:
+            raise SystemExit("ERROR: meaning search could not be added to the library, so it was not built correctly.")
     else:
         from .nvidia import NvidiaClient
         from .graph import Agent, render_markdown

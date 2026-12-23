@@ -47,6 +47,8 @@ class LocalEmbedder:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = c.get("threads", 2)
         opts.inter_op_num_threads = 1
+        # int8 models can lose precision on x86 processors without VNNI; this keeps results the same
+        opts.add_session_config_entry("session.x64quantprecision", "1")
         self.session = ort.InferenceSession(str(paths["model_file"]), opts, providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.session.get_inputs()}
         self.tokenizer = Tokenizer.from_file(str(paths["tokenizer_file"]))

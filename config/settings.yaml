@@ -6,8 +6,8 @@ prompt_version: "answer-v4"
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
 # Meaning search: an open-source multilingual model that runs inside the app (no API key).
-# Chosen on 23 Dec 2026 from 4 open models by how often it found the right report for
-# 36 test questions in Hindi, Hinglish and English (see the README).
+# Chosen from 4 open models because it found the right report most often for the 36 Hindi,
+# Hinglish and English questions in eval/search_questions.yaml, while staying small and fast.
 # The exact revision and file hashes are pinned, and checked after download.
 embedding:
   repo: "intfloat/multilingual-e5-small"

@@ -1,0 +1,148 @@
+# Search test: 36 questions that are not in eval/questions.yaml, written in other words than
+# the reports use. 12 in Hindi script, 12 in Hinglish and 12 in English. A question counts as
+# found when one of the 8 passages the agent keeps comes from an accepted report.
+# Used by scripts/eval_search.py, which needs no API key.
+- id: h01
+  language: hi
+  question: "भारत में ऑनलाइन वीडियो देखने वाले कुल कितने लोग हैं?"
+  accept: [ormax-ott-2026, ormax-ott-2025, ormax-ott-2023, ormax-just-short-500m, ormax-avod-rise, ormax-ott-growth-2022]
+- id: h02
+  language: hi
+  question: "फिल्म और सीरीज़ लिखने वाले लेखक अपने पेशे के बारे में क्या सोचते हैं?"
+  accept: [ormax-right-draft-2026, ormax-right-draft-2023]
+- id: h03
+  language: hi
+  question: "पर्दे के पीछे और पर्दे पर महिलाओं की हिस्सेदारी कितनी कम है?"
+  accept: [ormax-owomaniya-2025, ormax-owomaniya-2023]
+- id: h04
+  language: hi
+  question: "क्या सीक्वल और फ्रेंचाइज़ी फिल्में अब भी सफलता की गारंटी हैं?"
+  accept: [ormax-franchise-reality, ormax-franchise-power-list]
+- id: h05
+  language: hi
+  question: "कोरियाई ड्रामा देखने वाले भारतीय दर्शक कितने बढ़े?"
+  accept: [ormax-kdramas]
+- id: h06
+  language: hi
+  question: "दर्शक बॉलीवुड की कहानियों को दक्षिण की फिल्मों से कमज़ोर क्यों मानते हैं?"
+  accept: [ormax-south-threat]
+- id: h07
+  language: hi
+  question: "भारत में साल में कम से कम एक बार सिनेमाघर जाने वाले लोग कितने हैं?"
+  accept: [ormax-sizing-cinema-2023, ormax-sizing-cinema-2022, ormax-cinema-habit]
+- id: h08
+  language: hi
+  question: "पाइरेसी से फिल्म उद्योग को कितना नुकसान होता है?"
+  accept: [ey-film-exhibition-2025, ficci-ey-2025, ficci-ey-2026, ficci-ey-2024]
+- id: h09
+  language: hi
+  question: "लोग अब अकेले के बजाय परिवार के साथ ओटीटी क्यों देखने लगे हैं?"
+  accept: [ormax-isolation-inclusion, ormax-ctv-growth, ormax-ctv-prime-time, ormax-ctv-micro-spectrum]
+- id: h10
+  language: hi
+  question: "साल 2025 में सबसे ज़्यादा कमाई करने वाली हिंदी फिल्म कौन सी थी?"
+  accept: [ormax-bo-2025, ormax-bo-long-tail, ormax-dhurandhar-venn]
+- id: h11
+  language: hi
+  question: "फिल्म सिटी बनाने से राज्य को क्या फायदा होता है?"
+  accept: [kpmg-film-city-2025]
+- id: h12
+  language: hi
+  question: "छोटे बजट की कहानी वाली फिल्में बड़ी फिल्मों के सामने क्यों पिछड़ रही हैं?"
+  accept: [ormax-bo-divide, ormax-bo-size-matters]
+- id: h13
+  language: hing
+  question: "Kya log ab bhi parivaar ke saath picture dekhne jaate hain ya doston ke saath?"
+  accept: [ormax-accompaniment-2024]
+- id: h14
+  language: hing
+  question: "Mobile par chhote chhote episode wali kahaniyan kaun dekhta hai?"
+  accept: [ormax-micro-dramas, ormax-ctv-micro-spectrum, ficci-ey-2026]
+- id: h15
+  language: hing
+  question: "Paisa dekar OTT dekhne wale kitne tarah ke log hote hain?"
+  accept: [ormax-svod-segments]
+- id: h16
+  language: hing
+  question: "Bina paise diye free OTT dekhne walon ke types batao"
+  accept: [ormax-avod-segments]
+- id: h17
+  language: hing
+  question: "South ki dubbed filmon se Hindi box office ko kitna paisa mila?"
+  accept: [ormax-bo-2024, ormax-bo-2025, ormax-bo-10k-2022]
+- id: h18
+  language: hing
+  question: "Kya TV dekhne wale hi OTT bhi dekhte hain?"
+  accept: [ormax-ott-linear-venn]
+- id: h19
+  language: hing
+  question: "Lekhakon ko credit aur payment ko lekar kya dikkat hai?"
+  accept: [ormax-right-draft-2026, ormax-right-draft-2023]
+- id: h20
+  language: hing
+  question: "Chhote shehron mein cinema hall ki kami hai kya?"
+  accept: [ey-film-exhibition-2025]
+- id: h21
+  language: hing
+  question: "Dhurandhar theatre mein dekhne walon ne Netflix par bhi dekhi kya?"
+  accept: [ormax-dhurandhar-venn]
+- id: h22
+  language: hing
+  question: "Is saal ab tak OTT par sabse zyada kaunsi series dekhi gayi?"
+  accept: [ormax-watchlist-h1-2026, ormax-top50-h1-2025, ormax-streamtime-h1-2024]
+- id: h23
+  language: hing
+  question: "Cinema jaana aam aadmi ke liye mehenga shauk ban gaya hai kya?"
+  accept: [ormax-cinema-luxury, ey-film-exhibition-2025]
+- id: h24
+  language: hing
+  question: "Log angrezi shows Hindi mein dekhna pasand karte hain kya?"
+  accept: [ormax-english-content, ormax-dubbed-delivered]
+- id: h25
+  language: en
+  question: "Are viewers comfortable following stories in a tongue they do not speak?"
+  accept: [ormax-dubbed-delivered, ormax-english-content]
+- id: h26
+  language: en
+  question: "Is seeing a movie on the big screen a routine or a rare outing for most Indians?"
+  accept: [ormax-cinema-habit, ormax-cinema-luxury]
+- id: h27
+  language: en
+  question: "Do people who pay for streaming also buy cinema tickets?"
+  accept: [ormax-svod-theatrical-venn]
+- id: h28
+  language: en
+  question: "Are earnings spreading beyond the few biggest hits?"
+  accept: [ormax-bo-long-tail]
+- id: h29
+  language: en
+  question: "How do reviews, friends and trailers shape what a household streams next?"
+  accept: [ipsos-ott-content-selection-2025]
+- id: h30
+  language: en
+  question: "Which kinds of stories are streaming platforms commissioning less of?"
+  accept: [ormax-supply-2025, ormax-supply-2024]
+- id: h31
+  language: en
+  question: "What personality groups can a writer imagine among today's theatre crowd?"
+  accept: [ormax-tobar-2026-types, ormax-cine-sense-2023]
+- id: h32
+  language: en
+  question: "How unequal is the presence of men and women in dialogue and senior jobs?"
+  accept: [ormax-owomaniya-2025, ormax-owomaniya-2023]
+- id: h33
+  language: en
+  question: "How many districts or towns have nowhere to see a film?"
+  accept: [ey-film-exhibition-2025]
+- id: h34
+  language: en
+  question: "Is television in the living room replacing the phone for watching series?"
+  accept: [ormax-ctv-growth, ormax-ctv-prime-time, ormax-ctv-micro-spectrum, ormax-isolation-inclusion]
+- id: h35
+  language: en
+  question: "Which well-loved film titles do audiences want to see continued?"
+  accept: [ormax-franchise-power-list]
+- id: h36
+  language: en
+  question: "What did cinema lose in audience numbers because of the pandemic?"
+  accept: [ormax-sizing-cinema-2022]

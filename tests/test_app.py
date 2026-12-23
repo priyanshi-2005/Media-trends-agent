@@ -74,6 +74,7 @@ def test_new_answer_replaces_the_old_one(app):
     app.button(key="ask").click().run()
     text = page_text(app)
     assert "Summary for: How big" in text and "Summary for: What share" not in text
+    assert "Your question:** How big is India's OTT audience?" in text      # the question stays above its answer
     assert any("Answered" in s.value for s in app.success)
 
 
