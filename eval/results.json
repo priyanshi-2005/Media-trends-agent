@@ -1,73 +1,252 @@
 {
  "summary": {
   "questions": 15,
-  "errors": 15,
-  "status_ok": 0,
-  "retrieval_hit": "0/0",
-  "repeatable": 0,
-  "same_wording": 0,
-  "same_retrieval": 0
+  "errors": 0,
+  "status_ok": 13,
+  "retrieval_hit": "12/14",
+  "repeatable": 3,
+  "same_wording": 3,
+  "same_retrieval": 15,
+  "degraded_runs": 15
  },
  "rows": [
   {
    "id": "q01",
-   "error": "BadRequestError: Error code: 400"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 61.5
   },
   {
    "id": "q02",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-tobar-2026",
+    "ormax-tobar-2026-types"
+   ],
+   "withheld": 0,
+   "seconds": 75.3
   },
   {
    "id": "q03",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-cinema-habit",
+    "ormax-cinema-luxury"
+   ],
+   "withheld": 0,
+   "seconds": 68.7
   },
   {
    "id": "q04",
-   "error": "BadRequestError: Error code: 400"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-ott-2025",
+    "ormax-ott-2026",
+    "ormax-ott-growth-2022"
+   ],
+   "withheld": 0,
+   "seconds": 65.0
   },
   {
    "id": "q05",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-cine-sense-2023",
+    "ormax-cinema-luxury",
+    "ormax-tobar-2026-types"
+   ],
+   "withheld": 0,
+   "seconds": 55.1
   },
   {
    "id": "q06",
-   "error": "BadRequestError: Error code: 400"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ficci-ey-2026",
+    "ormax-bo-2024",
+    "ormax-bo-2025"
+   ],
+   "withheld": 0,
+   "seconds": 56.0
   },
   {
    "id": "q07",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ficci-ey-2026",
+    "ormax-supply-2024",
+    "ormax-supply-2025"
+   ],
+   "withheld": 0,
+   "seconds": 65.3
   },
   {
    "id": "q08",
-   "error": "BadRequestError: Error code: 400"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ficci-ey-2026",
+    "ormax-ctv-micro-spectrum",
+    "ormax-micro-dramas"
+   ],
+   "withheld": 0,
+   "seconds": 64.5
   },
   {
    "id": "q09",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ipsos-ott-content-selection-2025"
+   ],
+   "withheld": 0,
+   "seconds": 63.5
   },
   {
    "id": "q10",
-   "error": "BadRequestError: Error code: 400"
+   "status": "insufficient_evidence",
+   "status_ok": false,
+   "retrieval_hit": false,
+   "repeatable": true,
+   "same_wording": true,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [],
+   "withheld": 0,
+   "seconds": 105.0
   },
   {
    "id": "q11",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ficci-ey-2025",
+    "ficci-ey-2026",
+    "ormax-ctv-prime-time",
+    "ormax-isolation-inclusion"
+   ],
+   "withheld": 0,
+   "seconds": 58.9
   },
   {
    "id": "q12",
-   "error": "BadRequestError: Error code: 400"
+   "status": "insufficient_evidence",
+   "status_ok": false,
+   "retrieval_hit": false,
+   "repeatable": true,
+   "same_wording": true,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [],
+   "withheld": 0,
+   "seconds": 44.6
   },
   {
    "id": "q13",
-   "error": "BadRequestError: Error code: 400"
+   "status": "partial",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ormax-accompaniment-2024",
+    "ormax-cinema-luxury",
+    "ormax-sizing-cinema-2023",
+    "ormax-south-threat",
+    "ormax-tobar-2026"
+   ],
+   "withheld": 0,
+   "seconds": 87.3
   },
   {
    "id": "q14",
-   "error": "BadRequestError: Error code: 400"
+   "status": "insufficient_evidence",
+   "status_ok": true,
+   "retrieval_hit": null,
+   "repeatable": true,
+   "same_wording": true,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [],
+   "withheld": 0,
+   "seconds": 46.7
   },
   {
    "id": "q15",
-   "error": "BadRequestError: Error code: 400"
+   "status": "answered",
+   "status_ok": true,
+   "retrieval_hit": true,
+   "repeatable": false,
+   "same_wording": false,
+   "same_retrieval": true,
+   "degraded": true,
+   "cited": [
+    "ficci-ey-2026"
+   ],
+   "withheld": 0,
+   "seconds": 56.6
   }
  ]
 }
