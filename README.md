@@ -7,8 +7,8 @@ only from a fixed library of public media-consumption reports published between 
 Every fact links to the report and page it came from. Creative ideas are clearly labelled as
 hypotheses to test, never as facts.
 
-> **Status:** early build. The agent, tests and web page work. The report library (60 candidates)
-> is waiting for review, so the live app has no data yet.
+> **Status:** the agent, tests and web page work, on a library of 54 public reports.
+> The latest test results are in [`eval/results.md`](eval/results.md). The web page is not online yet.
 
 ---
 
@@ -171,7 +171,8 @@ streamlit_app.py        the web page
 
 - [x] LangGraph workflow, hybrid search, citation validator, tests
 - [x] Streamlit web page
-- [ ] Review and approve the report catalogue (target 80 to 100 reports)
-- [ ] Build snapshot v1 and deploy
+- [x] Review and approve the first report catalogue, build snapshot v1 (54 reports)
+- [ ] Put the web page online
+- [ ] Grow the library to 80 to 100 reports
 - [ ] 30 to 50 test questions with expected pages, plus repeat-run checks
 - [ ] Hindi and Hinglish question testing

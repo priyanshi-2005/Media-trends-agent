@@ -38,9 +38,19 @@ def _units(text: str, pdf: bool) -> list[str]:
     blocks = re.split(r"\n\s*\n", text) if pdf else text.split("\n")
     out = []
     for block in blocks:
+        lines = [" ".join(line.split()) for line in block.split("\n") if line.strip()]
+        rows = sum(_is_row(line) for line in lines)
+        if pdf and rows >= 3 and 2 * rows >= len(lines):     # a table or chart: keep its rows apart
+            out += lines
+            continue
         for part in _BULLET.split(" ".join(block.split())):
             out += _SENTENCE_END.split(part)
     return [u.strip() for u in out if u.strip()]
+
+
+def _is_row(line: str) -> bool:
+    # A line that starts in lower case is the middle of a sentence, even if it ends in a number.
+    return len(line) <= ROW_CHARS and not line[0].islower() and bool(_ROW.fullmatch(line))
 
 
 def _join_rows(units: list[str]) -> list[str]:
@@ -52,7 +62,7 @@ def _join_rows(units: list[str]) -> list[str]:
     i = 0
     while i < len(units):
         j = i
-        while j < len(units) and len(units[j]) <= ROW_CHARS and _ROW.fullmatch(units[j]):
+        while j < len(units) and _is_row(units[j]):
             j += 1
         if j - i < 3:
             out.append(units[i])

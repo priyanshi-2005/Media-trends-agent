@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
@@ -149,13 +151,25 @@ def test_snippets_are_short_numbered_and_not_repeated():
     assert all(len(s.text) <= MAX_CHARS for s in out)
 
 
-def test_chart_rows_stay_together_under_their_title():
+def test_sentence_lines_ending_in_numbers_are_not_a_chart():
     from media_agent.schemas import Evidence
     from media_agent.snippets import split_evidence
     ev = Evidence(evidence_id="E1", chunk_id="r:p1:0", report_id="r", title="t", publisher="p", year=2025, page=1,
                   score=1.0, url="https://x.org/a.pdf",
-                  text="Viewers often ask friends first.\n\nWhat decides the choice (%)\n\nReviews from friends 39\n\n"
-                       "Storyline 29\n\nActors 18\n\nSource: a survey of urban viewers in India.")
+                  text="Revenue of the segment fell by 9%\nin a year, after growth of 12% in 2023\nand a decline in 2022")
+    assert [s.text for s in split_evidence([ev])] == [
+        "Revenue of the segment fell by 9% in a year, after growth of 12% in 2023 and a decline in 2022"]
+
+
+@pytest.mark.parametrize("gap", ["\n", "\n\n"])
+def test_chart_rows_stay_together_under_their_title(gap):
+    from media_agent.schemas import Evidence
+    from media_agent.snippets import split_evidence
+    ev = Evidence(evidence_id="E1", chunk_id="r:p1:0", report_id="r", title="t", publisher="p", year=2025, page=1,
+                  score=1.0, url="https://x.org/a.pdf",
+                  text="Viewers often ask friends first.\n\nWhat decides the choice (%)\n\n"
+                       + gap.join(["Reviews from friends 39", "Storyline 29", "Actors 18"])
+                       + "\n\nSource: a survey of urban viewers in India.")
     assert [s.text for s in split_evidence([ev])] == [
         "Viewers often ask friends first.",
         "What decides the choice (%): Reviews from friends 39; Storyline 29; Actors 18",
