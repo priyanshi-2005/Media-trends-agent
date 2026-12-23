@@ -103,16 +103,28 @@ def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
     return None
 
 
-def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None) -> tuple[list[Evidence], dict]:
-    """llm is only needed for the optional online reranker; embedder runs meaning search."""
+def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
+             english: str | None = None) -> tuple[list[Evidence], dict]:
+    """llm is only needed for the optional online reranker; embedder runs meaning search.
+
+    english is an optional plain English version of a Hindi or Hinglish question. When given,
+    both searches also run with it, so English reports can be matched word for word."""
     cfg = settings()["retrieval"]
     allowed = _allowed(snap, brief)
     query = search_text(brief)
+    queries = [query] + ([search_text(brief.model_copy(update={"question": english}))] if english else [])
     trace: dict = {"query": query, "allowed_chunks": len(allowed)}
+    if english:
+        trace["english_query"] = queries[1]
 
-    kw = bm25(snap, query, cfg["bm25_k"], allowed)
-    trace["bm25"] = kw[:10]
-    lists = [kw]
+    # Word search cannot match a Hindi or Hinglish question against English reports,
+    # so meaning search counts more for those questions.
+    dense_weight = 1.0 if answer_language(brief.question) == "English" else cfg["dense_weight_not_english"]
+    lists, weights = [], []
+    for q in queries:
+        lists.append(bm25(snap, q, cfg["bm25_k"], allowed))
+        weights.append(1.0)
+    trace["bm25"] = lists[0][:10]
     trace["degraded"] = []
     if cfg["use_dense"]:
         problem = "meaning search skipped (the search model could not be loaded)" if embedder is None \
@@ -121,17 +133,14 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None) -> tuple[lis
             trace["degraded"].append(problem)
         else:
             try:
-                qvec = embedder.embed([query], input_type="query")[0]
-                dn = dense(snap, qvec, cfg["dense_k"], allowed)
-                trace["dense"] = dn[:10]
-                lists.append(dn)
+                for qvec in embedder.embed(queries, input_type="query"):
+                    lists.append(dense(snap, qvec, cfg["dense_k"], allowed))
+                    weights.append(dense_weight)
+                trace["dense"] = lists[len(queries)][:10]
             except Exception as e:   # keep going with keyword search only
                 trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
 
-    # Word search cannot match a Hindi or Hinglish question against English reports,
-    # so meaning search counts more for those questions.
-    weights = [1.0, 1.0 if answer_language(brief.question) == "English" else cfg["dense_weight_not_english"]]
-    fused = rrf(lists, cfg["rrf_k"], weights[:len(lists)])[: cfg["fused_k"]]
+    fused = rrf(lists, cfg["rrf_k"], weights)[: cfg["fused_k"]]
     scores = None
     if cfg["use_rerank"] and llm is not None and fused:
         try:

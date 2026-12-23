@@ -13,6 +13,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python scripts/eval_search.py
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       - run: python scripts/run_eval.py
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}

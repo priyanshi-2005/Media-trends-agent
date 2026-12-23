@@ -20,8 +20,9 @@ Your only job is to pick the numbered snippets (like "E2.3") that answer the que
 2. Do not pick headings, descriptions of the report itself, or findings on a related topic:
    for example, viewership numbers do not answer "who won".
 3. If two snippets state the same finding, pick only the earlier one.
-4. List the picked snippets in the order they appear.
-5. "coverage" says whether the evidence answers the MAIN question: "direct" = it answers it;
+4. When the same measure is given for several years, pick only the most recent one.
+5. List the picked snippets in the order they appear.
+6. "coverage" says whether the evidence answers the MAIN question: "direct" = it answers it;
    "partial" = it answers only part of it; "none" = it does not answer it (then pick nothing).
 Return only JSON matching the schema."""
 
@@ -31,12 +32,25 @@ The facts have already been chosen. Your job is to write them up.
 1. "facts": write exactly one short sentence for each chosen snippet, stating only what that
    snippet says. Include its key numbers and copy them exactly. Do not calculate, round or convert.
    Use the surrounding passage only to understand what the snippet refers to.
+   Always say which year a number is for, using the snippet or its report.
 2. "summary": one or two sentences that answer the question using only those facts.
 3. "ideas": story or content ideas inspired by the facts. In "based_on" list the snippets that
    motivated each one, and fill "how_to_test" with a concrete, cheap way to test the idea.
 4. "gaps": parts of the question the chosen snippets do not answer. Do not use outside knowledge.
 5. Write every text field in the answer language given in the request.
 Return only JSON matching the schema."""
+
+SEARCH_SYSTEM = """You help search a library of English-language media reports about India.
+Rewrite the user's question as one plain English question, for searching only.
+Keep every name, number, year and place. Do not answer the question and do not add new topics.
+Use at most 30 words. Return only JSON matching the schema."""
+
+SEARCH_SCHEMA = {"type": "object", "properties": {"english": {"type": "string"}}, "required": ["english"]}
+
+
+def search_prompt(question: str) -> str:
+    return f"Question: {question}"
+
 
 _HINGLISH = {"hai", "hain", "kya", "kyun", "kyon", "kaise", "kitna", "kitne", "log", "logon", "ke", "ki",
              "ka", "mein", "se", "aur", "nahi", "jaate", "jate", "dekhte", "filmon", "kam", "zyada", "liye"}

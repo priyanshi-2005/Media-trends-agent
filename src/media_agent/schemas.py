@@ -98,3 +98,4 @@ class FinalAnswer(BaseModel):
     clarification: str = ""
     fingerprint: dict = Field(default_factory=dict)       # versions that produced this answer
     from_cache: bool = False
+    search_question: str | None = None   # English version used for searching a Hindi or Hinglish question

@@ -1,6 +1,6 @@
 """The agent itself, as a LangGraph state machine.
 
-    check_brief -> cache_lookup -> retrieve -> select -> write -> validate -> finish
+    check_brief -> cache_lookup -> understand -> retrieve -> select -> write -> validate -> finish
          |              |             |           |                   |
      (clarify)     (cache hit)    (too little) (nothing        (retry write once)
                                                 answers it)
@@ -21,11 +21,21 @@ from .config import CACHE_DIR, canonical_json, settings, sha256, snapshot_dir
 from .embedder import model_id, shared_embedder
 from .index import Snapshot
 from .nvidia import _DiskCache
-from .prompts import SELECT_SCHEMA, SELECT_SYSTEM, WRITE_SYSTEM, select_prompt, write_prompt, write_schema
+from .prompts import (SEARCH_SCHEMA, SEARCH_SYSTEM, SELECT_SCHEMA, SELECT_SYSTEM, WRITE_SYSTEM, answer_language,
+                      search_prompt, select_prompt, write_prompt, write_schema)
 from .retrieve import retrieve
 from .schemas import Brief, Claim, Evidence, FinalAnswer, ModelAnswer
 from .snippets import Snippet, split_evidence, tally
 from .validate import validate
+
+
+def english_version(llm, question: str) -> str | None:
+    """One plain English version of a Hindi or Hinglish question, used only for searching.
+    Returns None for English questions or when the setting is off; raises if the model call fails."""
+    if not settings()["retrieval"]["search_in_english"] or answer_language(question) == "English":
+        return None
+    raw = llm.chat_json(SEARCH_SYSTEM, search_prompt(question), SEARCH_SCHEMA)
+    return " ".join(str(raw.get("english", "")).split()[:40]) or ""
 
 
 class State(TypedDict, total=False):
@@ -40,6 +50,8 @@ class State(TypedDict, total=False):
     claims: list[Claim]
     withheld: list[dict]
     attempts: int
+    english: str | None
+    english_failed: bool
     answer: FinalAnswer
 
 
@@ -65,6 +77,7 @@ class Agent:
             "snapshot": self.snap.id,
             "workflow_version": s["workflow_version"],
             "prompt_version": s["prompt_version"],
+            "search_prompt_version": s["search_prompt_version"],
             "models": {"chat_model": s["nvidia"]["chat_model"], "embedding": model_id(),
                        **({"rerank_model": s["nvidia"]["rerank_model"]} if s["retrieval"]["use_rerank"] else {})},
             "generation": {k: s["nvidia"][k] for k in ("temperature", "top_p", "seed", "max_tokens", "thinking")},
@@ -86,8 +99,19 @@ class Agent:
             return {"answer": ans}
         return {}
 
+    def understand(self, state: State) -> State:
+        """For Hindi and Hinglish questions: one plain English version, used only for searching."""
+        try:
+            english = english_version(self.llm, state["brief"].question)
+            return {"english": english or None, "english_failed": english == ""}
+        except Exception as e:   # search with the original question only
+            print(f"WARNING: no English version of the question ({type(e).__name__}: {e})", file=sys.stderr)
+            return {"english": None, "english_failed": True}
+
     def do_retrieve(self, state: State) -> State:
-        ev, trace = retrieve(self.snap, state["brief"], self.llm, self.embedder)
+        ev, trace = retrieve(self.snap, state["brief"], self.llm, self.embedder, state.get("english"))
+        if state.get("english_failed"):
+            trace["english_query_failed"] = True
         return {"evidence": ev, "trace": trace}
 
     def select(self, state: State) -> State:
@@ -149,9 +173,11 @@ class Agent:
             retrieved=[e.chunk_id for e in state.get("evidence", [])],
             selected=[s.snippet_id for s in state.get("selected", [])],
             notes=list(state.get("trace", {}).get("degraded", [])),
+            search_question=state.get("english"),
             fingerprint=state["fingerprint"],
         )
-        if status in ("answered", "partial") and not ans.notes:   # only store verified, full-quality answers
+        full_quality = not ans.notes and not state.get("english_failed")
+        if status in ("answered", "partial") and full_quality:   # only store verified, full-quality answers
             self.answers.put(state["cache_key"], json.loads(ans.model_dump_json()))
         return {"answer": ans}
 
@@ -168,7 +194,7 @@ class Agent:
 
     @staticmethod
     def route_cache(state: State) -> str:
-        return "finish" if state.get("answer") else "retrieve"
+        return "finish" if state.get("answer") else "understand"
 
     @staticmethod
     def route_evidence(state: State) -> str:
@@ -188,6 +214,7 @@ class Agent:
         g.add_node("check_brief", self.check_brief)
         g.add_node("clarify", self.clarify)
         g.add_node("cache_lookup", self.cache_lookup)
+        g.add_node("understand", self.understand)
         g.add_node("retrieve", self.do_retrieve)
         g.add_node("select", self.select)
         g.add_node("write", self.write)
@@ -196,7 +223,8 @@ class Agent:
         g.add_edge(START, "check_brief")
         g.add_conditional_edges("check_brief", self.route_brief, ["clarify", "cache_lookup"])
         g.add_edge("clarify", END)
-        g.add_conditional_edges("cache_lookup", self.route_cache, ["finish", "retrieve"])
+        g.add_conditional_edges("cache_lookup", self.route_cache, ["finish", "understand"])
+        g.add_edge("understand", "retrieve")
         g.add_conditional_edges("retrieve", self.route_evidence, ["select", "finish"])
         g.add_conditional_edges("select", self.route_select, ["write", "finish"])
         g.add_edge("write", "validate")

@@ -32,7 +32,7 @@ def test_retrieval_is_stable_and_filtered(snap):
     assert ev1[0].chunk_id == "fx-ott-2025:p2:0"
     assert all(e.year >= 2022 for e in ev1)                  # 2019 report filtered out
     assert all(e.report_id == "fx-ott-2025" for e in ev1)    # format filter
-    assert len(ev1) <= 2                                      # at most 2 passages from one report
+    assert len(ev1) <= 3                                      # at most 3 passages from one report
 
 
 def test_validator_blocks_invented_numbers_and_ids(snap):
@@ -263,3 +263,30 @@ def test_model_file_must_match_its_pinned_hash(tmp_path, monkeypatch):
     monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda *a, **k: str(fake_file))
     with pytest.raises(RuntimeError, match="does not match the pinned hash"):
         LocalEmbedder()
+
+
+HINDI_Q = Brief(question="टियर 2 शहरों में ओटीटी सीरीज़ देखने वाले कौन सी शैलियाँ पसंद करते हैं?", format="series_ott")
+
+
+def test_hindi_question_is_also_searched_in_english(snap, tmp_path):
+    llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
+    ans = make_agent(snap, tmp_path, llm).ask(HINDI_Q)
+    assert llm.search_calls == 1 and ans.search_question == FakeLLM.english
+    assert ans.status == "answered"
+    assert ans.brief.question == HINDI_Q.question            # the page still shows the user's own words
+
+
+def test_english_question_needs_no_english_version(snap, tmp_path):
+    llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
+    ans = make_agent(snap, tmp_path, llm).ask(Q)
+    assert llm.search_calls == 0 and ans.search_question is None
+
+
+def test_failed_english_version_falls_back_to_the_original_question(snap, tmp_path):
+    llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
+    llm.english = TimeoutError("chat model busy")
+    agent = make_agent(snap, tmp_path, llm)
+    ans = agent.ask(HINDI_Q)
+    assert ans.status in ("answered", "partial", "insufficient_evidence") and ans.search_question is None
+    agent.ask(HINDI_Q)
+    assert llm.search_calls == 2          # not saved, so the second ask tries again

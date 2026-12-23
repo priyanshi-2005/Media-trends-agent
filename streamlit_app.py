@@ -35,7 +35,8 @@ EXAMPLES = [  # every one of these is answered by the report library
 
 STEPS = {  # what the page shows while each step of the agent runs
     "check_brief": "Looking for a saved answer...",
-    "cache_lookup": "Searching the reports...",
+    "cache_lookup": "Understanding the question...",
+    "understand": "Searching the reports...",
     "retrieve": "Picking the evidence that answers the question...",
     "select": "Writing the answer...",
     "write": "Checking every fact against its source page...",
@@ -161,18 +162,10 @@ st.caption(f"{len(rows)} reports · {years[0]} to {years[-1]} · every fact link
 ask_tab, library_tab, how_tab = st.tabs(["Ask a question", "Report library", "How it works"])
 
 with ask_tab:
-    steps = st.columns(3)
-    steps[0].markdown("**1. Ask**  \nIn English, Hindi or Hinglish.")
-    steps[1].markdown("**2. Narrow it down**  \nOptional filters below.")
-    steps[2].markdown("**3. Check the source**  \nClick **[E1]** to open the page.")
-
+    st.markdown("**1. Ask** in English, Hindi or Hinglish &nbsp;·&nbsp; **2. Narrow it down** if you like "
+                "&nbsp;·&nbsp; **3. Check the source**: click **[E1]** to open the report page.")
     question = st.text_area("Your question", key="question", height=68,
                             placeholder="For example: What kind of Hindi films do audiences under 30 go to theatres for?")
-    with st.container(horizontal=True, wrap=True, gap="small", vertical_alignment="center"):
-        st.caption("Try:", width="content")
-        for label, example, ex_role in EXAMPLES:
-            st.button(label, key=f"ex_{label}", help=example, on_click=fill_example, args=(example, ex_role),
-                      width="content")
     with st.expander("Narrow it down (optional)"):
         audience = st.text_input("Audience", placeholder="e.g. 18-24, women, Tier 2 cities",
                                  help="Who you want to know about. Leave empty for everyone.")
@@ -180,7 +173,12 @@ with ask_tab:
         role = st.radio("I am a", list(ROLES), key="role", horizontal=True,
                         help="Story writers get story ideas to test. Agencies get ideas for planning and campaigns.")
         y0, y1 = st.slider("Report years", 2022, 2026, (2022, 2026), help="Only use reports published in these years.")
-    ask = st.button("Ask", key="ask", type="primary", icon=":material/search:")
+    with st.container(horizontal=True, wrap=True, gap="small", vertical_alignment="center"):
+        ask = st.button("Ask", key="ask", type="primary", icon=":material/search:", width="content")
+        st.caption("or try:", width="content")
+        for label, example, ex_role in EXAMPLES:
+            st.button(label, key=f"ex_{label}", help=example, on_click=fill_example, args=(example, ex_role),
+                      width="content")
 
     answer_area = st.empty()
     if ask:
@@ -247,6 +245,8 @@ Each passage keeps its report name and page number.
 *word search* finds passages that share words with the question, and *meaning search* finds passages
 that say the same thing in other words, also when the question is in Hindi or Hinglish and the report
 is in English. Meaning search uses a free, open-source model that runs inside this app.
+For a question in Hindi or Hinglish, the agent also writes a short English version of it and searches
+with both. This English version is only for searching: the answer comes back in your language.
 
 **3. Picking the evidence.** An AI model picks the sentences that answer the question, three times.
 Only sentences picked at least twice are used, so the choice is steady.
@@ -266,6 +266,6 @@ instead of guessing.
   Open the source before using a figure.
 - Many Ormax Media sources are free highlights of longer paid reports.
 - Charts saved only as pictures are not read.
-- Answers take about half a minute to a minute and a half. A question asked before with the same settings
-  is answered at once from the saved answer.
+- A new answer usually takes 10 to 30 seconds. A question asked before with the same settings is answered
+  at once from the saved answer.
 """)
