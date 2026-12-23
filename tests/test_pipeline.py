@@ -211,6 +211,8 @@ def test_agent_keeps_working_when_search_services_are_down(snap, tmp_path):
     ans = agent.ask(Q)
     assert ans.status == "answered"
     assert any("meaning search skipped" in n for n in ans.notes) and any("reranking skipped" in n for n in ans.notes)
+    note = next(line for line in render_markdown(ans).split("\n") if line.startswith("> Note:"))
+    assert "meaning search and reranking were not available" in note and "RuntimeError" not in note
     assert "Note:" in render_markdown(ans)
     agent.ask(Q)
     assert llm.write_calls == 2   # degraded answers are not saved, so the second ask runs again

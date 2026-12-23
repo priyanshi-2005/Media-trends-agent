@@ -7,8 +7,8 @@ only from a fixed library of public media-consumption reports published between 
 Every fact links to the report and page it came from. Creative ideas are clearly labelled as
 hypotheses to test, never as facts.
 
-> **Status:** the agent, tests and web page work, on a library of 54 public reports.
-> The latest test results are in [`eval/results.md`](eval/results.md). The web page is not online yet.
+> **Try it:** [the live web page](https://priyanshi-2005-media-trends-agent-streamlit-app-h2smva.streamlit.app/).
+> An answer can take up to a minute.
 
 ---
 
@@ -128,6 +128,19 @@ streamlit run streamlit_app.py           # web page at http://localhost:8501
 | `build snapshot` | By hand | Downloads approved reports, builds the library with NVIDIA embeddings, commits it. If the embedding service is down, the library still builds and the agent uses keyword search until the next build |
 | `evaluate` | By hand | Asks every question in `eval/questions.yaml` twice and writes `eval/results.md`: right status, right source cited, same facts both times |
 
+## Test results
+
+15 test questions, each asked twice with empty caches. The full answers are in [`eval/results.md`](eval/results.md).
+
+| Check (23 December 2026) | Result |
+|---|---|
+| The same facts both times | 13 of 15 |
+| Answered when the reports cover the question, or said "not enough evidence" when they don't | 13 of 15 |
+| Cited the report we expected | 11 of 14 |
+
+These runs used keyword search only, because NVIDIA's embedding service was down. For the two questions
+it got wrong (one of them in Hindi), keyword search didn't find the right report.
+
 ## Deploy (Streamlit Community Cloud, free)
 
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
@@ -172,7 +185,7 @@ streamlit_app.py        the web page
 - [x] LangGraph workflow, hybrid search, citation validator, tests
 - [x] Streamlit web page
 - [x] Review and approve the first report catalogue, build snapshot v1 (54 reports)
-- [ ] Put the web page online
+- [x] Put the web page online
 - [ ] Grow the library to 80 to 100 reports
 - [ ] 30 to 50 test questions with expected pages, plus repeat-run checks
 - [ ] Hindi and Hinglish question testing

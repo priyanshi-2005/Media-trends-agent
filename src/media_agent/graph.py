@@ -206,7 +206,10 @@ def render_markdown(ans: FinalAnswer) -> str:
              "insufficient_evidence": "Not enough evidence", "error": "Error"}[ans.status]
     out = [f"**Status: {label}**" + (" (saved answer)" if ans.from_cache else ""), "", ans.summary, ""]
     if ans.notes:
-        out += ["> Note: " + "; ".join(ans.notes) + ". This answer may differ from a normal run and was not saved.", ""]
+        skipped = " and ".join(n.split(" skipped")[0] for n in ans.notes)
+        out += [f"> Note: {skipped} {"were" if len(ans.notes) > 1 else "was"} not available for this answer, so it used a simpler search. "
+                "It may differ from a normal run and was not saved.", "",
+                "<details><summary>Technical details</summary>", ""] + [f"- {n}" for n in ans.notes] + ["", "</details>", ""]
     facts = [c for c in ans.claims if c.type == "fact"]
     ideas = [c for c in ans.claims if c.type == "creative_hypothesis"]
     if facts:

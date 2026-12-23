@@ -15,6 +15,7 @@ try:  # Streamlit Cloud secrets -> environment variable the agent reads
 except Exception:  # no secrets file locally; .env / shell variable is used instead
     pass
 
+from media_agent.config import snapshot_dir  # noqa: E402
 from media_agent.graph import Agent, render_markdown  # noqa: E402
 from media_agent.nvidia import NvidiaClient  # noqa: E402
 from media_agent.schemas import Brief  # noqa: E402
@@ -23,8 +24,8 @@ FORMATS = {"Any": "any", "Film (theatrical)": "film_theatrical", "Film (OTT)": "
            "Series (OTT)": "series_ott", "TV": "tv"}
 
 
-@st.cache_resource
-def get_agent():
+@st.cache_resource(max_entries=1)
+def get_agent(library_version: str):   # a rebuilt library has a new version, so the agent loads again
     return Agent(llm=NvidiaClient())
 
 
@@ -46,7 +47,7 @@ with st.form("ask"):
 
 if submitted:
     try:
-        agent = get_agent()
+        agent = get_agent((snapshot_dir() / "manifest.json").read_text(encoding="utf-8"))
     except Exception as e:
         st.error(f"The agent is not ready yet. {type(e).__name__}: {e}")
         st.stop()
