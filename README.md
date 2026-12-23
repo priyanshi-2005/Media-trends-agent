@@ -1,192 +1,204 @@
-# Media Trends Agent 🎬
+# Media Trends Agent
 
-**A source-backed research assistant for Hindi film and series creators in India.**
+[![tests](https://github.com/priyanshi-2005/Media-trends-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshi-2005/Media-trends-agent/actions/workflows/ci.yml)
 
-Story writers and media agencies ask a question in English, Hindi or Hinglish, and the agent answers
-only from a fixed library of public media-consumption reports published between 2022 and 2026.
-Every fact links to the report and page it came from. Creative ideas are clearly labelled as
-hypotheses to test, never as facts.
+Media Trends Agent answers questions about Hindi film and series audiences in India. It uses only a fixed library of 55 public media reports from 2022 to 2026, and shows the report and page behind every fact. If the reports do not answer a question, it says "Not enough evidence" instead of guessing.
 
-> **Try it:** [the live web page](https://priyanshi-2005-media-trends-agent-streamlit-app-h2smva.streamlit.app/).
-> An answer can take up to a minute.
-
----
+**Live app:** https://priyanshi-2005-media-trends-agent-streamlit-app-h2smva.streamlit.app/ (no account needed)
 
 ## What it does
 
-Ask: *"What kind of Hindi films do audiences under 30 go to theatres for?"*
+Useful facts about film and series audiences are spread across long industry reports. This agent finds the right passages, turns them into a short answer, and shows where each fact came from.
 
-The agent returns:
+It is made for story writers, and it also has a mode for media agencies. Questions can be asked in English, Hindi or Hinglish. The user can also choose an audience, a format (film or series, theatre or OTT) and the report years.
 
-- **What the reports say:** short factual findings, each with a citation like `[E1]`
-- **Creative hypotheses:** story or content ideas inspired by those facts, each with a cheap way to test it
-- **Gaps in the evidence:** what the reports don't cover, so you know where the answer stops
-- **Sources:** report title, publisher, year and page number, with a link
-- **Status:** `answered`, `partial`, `insufficient evidence` or `needs clarification`
+Every answer has these parts:
 
-It refuses to guess. If the library doesn't cover a question, it says so instead of making something up.
-
-## Three promises
-
-| Promise | How the code keeps it |
+| Part | What it shows |
 |---|---|
-| **Source-backed** | Every factual claim must cite a retrieved page. Code checks that every number in the claim appears on that page. Claims that fail are withheld and shown as withheld. |
-| **Repeatable** | Verified answers are saved and returned word for word when the same question is asked again on the same library and settings. A fresh answer can still vary a little, because hosted models do. To limit that, the model picks report sentences several times and code keeps the majority. `eval/results.md` shows how often two fresh runs agree. |
-| **Honest about weak evidence** | Each source is tagged `full_pdf`, `public_highlights` or `secondary`, and the answer shows which kind it used. |
+| Status | Answered, partly answered, or not enough evidence |
+| What the reports say | Short facts, each with a source label such as `[E3]` |
+| Creative hypotheses | Story ideas based on those facts, each with a low-cost way to test it |
+| Gaps in the evidence | What the reports do not cover |
+| Sources | Report title, publisher, year, page and link |
 
----
+## Try it
 
-## How it works, in plain words
+Paste any of these into the live app. An answer takes about 35 to 90 seconds.
 
-There are two halves.
-
-### 1. Offline: turn reports into a frozen, searchable library ("snapshot")
-
-| Step | Tool | What it does |
+| Question | Answer to expect | Source |
 |---|---|---|
-| Catalogue | `data/catalogue.csv` | The human-approved list of reports. Only rows with `status=approved` are used. |
-| Download | `scripts/download_reports.py` | Fetches PDFs, and saves web pages as clean text. |
-| Read | **PyMuPDF** | Pulls the text out of each PDF page and keeps the page number, so every citation can be checked. Pages with two columns are read one column at a time (`layout.py`). |
-| Keyword index | **SQLite FTS5 (BM25)** | A classic search engine built into Python. Same query, same results, always. |
-| Meaning index | **NVIDIA `nemotron-3.5-embed-1b`** | Turns each page into a list of numbers ("embedding"), so the agent can find pages that *mean* the same thing, even across Hindi and English. |
-| Manifest | `manifest.json` | Fingerprints (hashes) of the data, to prove which library produced an answer. |
+| What share of Hindi box office comes from audiences under 30? | 57% | Ormax TOBAR 2026 |
+| How much did dubbed South Indian films contribute to Hindi box office in 2024 compared with 2025? | It fell from 31% to 7% | Ormax Box Office Reports 2024 and 2025 |
+| How do Indian viewers decide what to watch on OTT platforms? | Recommendations 39%, promos 33%, storyline 29% | Ipsos India 2025 |
+| Hindi filmon ke liye log theatre kyun kam jaate hain? | A Hinglish answer: 70% feel that Hindi films lack originality | Three Ormax Media articles |
+| Which team won the IPL cricket final in 2026? | "Not enough evidence", because the reports do not cover it | None |
 
-### 2. Online: answer a question, with code in control (LangGraph)
+## How it works
+
+The project has two parts. The first builds the report library ahead of time. The second answers questions from that library.
+
+### Part 1: Building the library
 
 ```mermaid
 flowchart LR
-  A[check_brief] -->|too vague| C[clarify]
-  A --> B[cache_lookup]
-  B -->|seen before| F[finish]
-  B --> R[retrieve]
-  R -->|too little evidence| F
-  R --> S[select]
-  S -->|nothing answers it| F
-  S --> W[write]
-  W --> V[validate]
-  V -->|nothing verified, retry once| W
-  V --> F
+  A[Approved report list] --> B[Download PDFs and web pages]
+  B --> C[Read the text page by page]
+  C --> D[Split it into short passages]
+  D --> E[Make the passages searchable]
+  E --> F[(Report library)]
 ```
 
-| Step (node) | Tool | What it does |
-|---|---|---|
-| `check_brief` | Python | Cleans up the question and makes a fingerprint of everything that could change the answer. |
-| `cache_lookup` | SQLite | If this exact question was answered before on the same library and settings, returns the saved answer. |
-| `retrieve` | BM25 + embeddings + **NVIDIA `nemotron-3.5-rerank-1b`** | Finds pages two ways and merges the lists by rank. A reranker model then re-scores them. Ties always break by page ID. |
-| `select` | **NVIDIA Nemotron chat model** (OpenAI-compatible API) + Python | Code cuts the pages into numbered snippets. The model picks the ones that answer the question, up to 3 times, and code keeps those picked at least twice. |
-| `write` | **NVIDIA Nemotron chat model** | Writes one sentence per chosen snippet, plus a summary and story ideas. `guided_json` forces a fixed shape, and code attaches the citations. |
-| `validate` | Plain Python | Drops any fact that cites nothing, cites a page that wasn't retrieved, or has a number not on the cited page. |
-| `finish` | Python | Picks the status and saves verified answers. |
+1. **Report list.** `data/catalogue.csv` lists the approved reports. Nothing else can enter the library.
+2. **Download.** A script gets each PDF or web page from its publisher.
+3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This stops a number from being linked to the wrong topic.
+4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible.
+5. **Index.** The passages are stored in a SQLite index for word search. The build can also add NVIDIA embeddings, which meaning search needs.
 
-**Why LangGraph?** Each step is a box (node), and each arrow is an ordinary Python `if`. The model
-never decides what happens next, which is what makes the workflow repeatable.
+The library then stays fixed until it is built again. The agent never searches the open web, so every answer can be traced to a known set of reports.
 
-**Why isn't "temperature 0" enough?** Hosted models can still vary slightly from run to run. So we
-make everything *around* the model deterministic, check its output in code, and save verified answers.
+### Part 2: Answering a question
 
----
-
-## The report library
-
-`data/catalogue.csv` has one row per report edition:
-
-| Column | Meaning |
-|---|---|
-| `report_id` | Short stable ID, used in citations and file names |
-| `year` | Publication year (the library covers 2022 to 2026) |
-| `formats` | `film_theatrical`, `film_ott`, `series_ott`, `tv` (used to filter searches) |
-| `kind` | `full_pdf` (complete report), `public_highlights` (free summary of a paid report), `secondary` (platform or press source) |
-| `status` | `candidate` → `approved` or `excluded`. Only `approved` rows enter a snapshot. |
-
-**Scope:** Hindi-language (Bollywood) films and series, India, published 2022 to 2026.
-Raw PDFs are not stored in git. The catalogue keeps the original links, and the publishers keep their rights.
-
----
-
-## Run it locally
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-pytest                                   # runs on fictional test reports, no key needed
-
-cp .env.example .env                     # put your NVIDIA key here (never commit it)
-export $(cat .env | xargs)
-python scripts/smoke_test.py             # checks the key and model names
-python scripts/download_reports.py       # fetches approved reports into data/raw/
-PYTHONPATH=src python -m media_agent.cli build v1
-PYTHONPATH=src python -m media_agent.cli ask "Which genres do Hindi OTT viewers prefer?"
-streamlit run streamlit_app.py           # web page at http://localhost:8501
+```mermaid
+flowchart TD
+  Q([Question]) --> A[1. Check the question]
+  A -->|too short| C[Ask for more detail]
+  A --> B[2. Look for a saved answer]
+  B -->|found| Z([Answer])
+  B --> R[3. Find passages]
+  R -->|too few| N[Not enough evidence]
+  R --> S[4. Pick the evidence]
+  S -->|nothing answers it| N
+  S --> W[5. Write the answer]
+  W --> V[6. Check every fact]
+  V -->|every fact failed: rewrite once| W
+  V --> Z
 ```
 
-## GitHub Actions (automation)
+LangGraph runs these steps in a fixed order. Python code decides every branch, so the language model never chooses what happens next.
 
-| Workflow | When it runs | What it does |
-|---|---|---|
-| `tests` | Every push and PR | Runs the test suite |
-| `nvidia smoke test` | By hand | Checks that the `NVIDIA_API_KEY` secret works and the model names exist |
-| `build snapshot` | By hand | Downloads approved reports, builds the library with NVIDIA embeddings, commits it. If the embedding service is down, the library still builds and the agent uses keyword search until the next build |
-| `keep app awake` | Every 30 minutes, or by hand | Opens the live web page in a headless browser so Streamlit doesn't put it to sleep, and wakes it if it is asleep. It never asks a question, so it uses no NVIDIA credits |
-| `evaluate` | By hand | Asks every question in `eval/questions.yaml` twice and writes `eval/results.md`: right status, right source cited, same facts both times |
+1. **Check the question.** The code tidies the wording. If the question has fewer than three words, the agent asks for more detail.
+2. **Look for a saved answer.** If the same question was already answered with the same library and settings, the saved answer is shown word for word.
+3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`. Word search finds passages that share words with the question. Meaning search and reranking, both from NVIDIA, are built in to find passages that say the same thing in other words and to put the best ones first.
+4. **Pick the evidence.** The code cuts the passages into small numbered pieces. The language model picks the pieces that answer the question. It does this up to three times, and the code keeps only the pieces picked at least twice. This makes the choice steadier than asking once.
+5. **Write the answer.** The model writes one sentence for each chosen piece, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model.
+6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
+
+### Why the answers can be trusted
+
+- **Every fact has a source.** Readers can open the report and check it.
+- **Numbers are checked by code,** not by the language model.
+- **Facts and ideas are kept apart.** Story ideas are always labelled as ideas to test.
+- **It can say no.** When the evidence is missing, the agent says so.
+- **It keeps working if a search service fails.** It uses the search that is available and shows a note in the answer.
+
+## Report library
+
+The library has 55 reports, split into 2,375 passages.
+
+| Publisher | Reports | Passages | What they cover |
+|---|---:|---:|---|
+| Ormax Media | 48 | 262 | Box office, theatre audiences and OTT (free public articles and PDFs) |
+| FICCI and EY | 4 | 1,989 | Yearly reports on India's media and entertainment sector, 2023 to 2026 |
+| KPMG India | 1 | 73 | Film cities |
+| EY | 1 | 43 | Film exhibition in India |
+| Ipsos India | 1 | 8 | How viewers choose what to watch on OTT |
+
+The [report list](data/catalogue.csv) has the link to every report. It has 61 approved reports, and six are not in the library because their files could not be downloaded. The repository stores the extracted passages, not the original files. All rights remain with the publishers.
 
 ## Test results
 
-15 test questions, each asked twice with empty caches. The full answers are in [`eval/results.md`](eval/results.md).
+The agent was tested with [15 questions](eval/questions.yaml): 14 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
 
-| Check (23 December 2026) | Result |
-|---|---|
-| The same facts both times | 13 of 15 |
-| Answered when the reports cover the question, or said "not enough evidence" when they don't | 13 of 15 |
-| Cited the report we expected | 11 of 14 |
+| What was checked | Result |
+|---|---:|
+| Answered when the reports cover the question, and said "Not enough evidence" when they do not | 13 of 15 |
+| Used the expected report | 11 of 14 |
+| Gave the same facts both times | 13 of 15 |
+| Finished without an error | 15 of 15 |
 
-These runs used keyword search only, because NVIDIA's embedding service was down. For the two questions
-it got wrong (one of them in Hindi), keyword search didn't find the right report.
+Both wrong results were "Not enough evidence" for questions that the reports do cover. One of them was written in Hindi script. In both cases, word search did not find the right report.
 
-## Deploy (Streamlit Community Cloud, free)
+These results are from 23 December 2026 and do not include the full 2023 and 2024 reports from FICCI and EY. The answers are in [`eval/results.md`](eval/results.md).
 
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
-2. Create an app: repo `priyanshi-2005/Media-trends-agent`, branch `main`, file `streamlit_app.py`.
-3. In **Advanced settings → Secrets**, add `NVIDIA_API_KEY = "nvapi-..."`.
+The code also has 34 automated tests for reading PDFs, searching, picking evidence, checking facts and handling service failures.
 
-Every push to `main` redeploys automatically.
+## Tools used
 
-## Project layout
+| Tool | What it does here | Why it was chosen |
+|---|---|---|
+| LangGraph | Runs the steps in order | Every step and branch is clear and easy to test |
+| NVIDIA Nemotron 3.5 Super | Picks the evidence and writes the answer | Follows the fixed answer form reliably |
+| NVIDIA embedding and rerank models | Meaning search and ranking | Can match a Hindi question with an English report |
+| SQLite FTS5 | Word search and saved answers | Same search, same result, and no extra server |
+| PyMuPDF | Reads PDF reports | Gives the position of the text and the page number |
+| Pydantic | Checks the shape of the data | Catches a badly formed answer before it is shown |
+| Streamlit | Web page and hosting | Free, and updates when the code changes |
+| GitHub Actions | Tests and scheduled jobs | Runs directly from the repository |
+
+## Run it yourself
+
+You need Python 3.12 or later and an NVIDIA API key from [build.nvidia.com](https://build.nvidia.com).
+
+```bash
+git clone https://github.com/priyanshi-2005/Media-trends-agent.git
+cd Media-trends-agent
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+
+pytest                               # runs the tests, no key needed
+
+export NVIDIA_API_KEY="your-key"
+streamlit run streamlit_app.py       # opens the web page on your computer
+```
+
+To ask a question from the terminal:
+
+```bash
+PYTHONPATH=src python -m media_agent.cli ask "How big is India's OTT audience?"
+```
+
+All settings that can change an answer, such as the model names and the number of passages, are in [`config/settings.yaml`](config/settings.yaml).
+
+## Automation
+
+| GitHub workflow | When it runs | What it does |
+|---|---|---|
+| `tests` | On every push | Runs the automated tests |
+| `keep app awake` | Every 30 minutes | Opens the live app, and wakes it if it is asleep |
+| `build snapshot` | By hand | Downloads the reports and builds the library again |
+| `evaluate` | By hand | Runs the 15 test questions and saves the results |
+| `nvidia smoke test` | By hand | Checks that the NVIDIA key and models work |
+
+The live app runs on Streamlit Community Cloud and updates after every push to `main`. The NVIDIA key is stored as a private secret in Streamlit and GitHub. It is never in the code.
+
+## Project structure
 
 ```
-config/settings.yaml    every model name and number that can change an answer
-data/catalogue.csv      the report list (human approved)
-data/snapshots/v1/      frozen library built from the catalogue
+streamlit_app.py          The web page
+config/settings.yaml      Models and settings
+data/catalogue.csv        The approved report list
+data/snapshots/v1/        The report library
+eval/                     Test questions and results
+scripts/                  Report download, test run and key check
+tests/                    Automated tests
 src/media_agent/
-  corpus.py             catalogue → page-level chunks
-  layout.py             reads PDF pages column by column, tables row by row
-  index.py              chunks → snapshot (keyword + meaning indexes)
-  retrieve.py           hybrid search with a fixed order
-  nvidia.py             NVIDIA Build calls, with an on-disk cache
-  snippets.py           pages → numbered snippets, and the vote count
-  prompts.py            the two prompts the model sees: pick, then write
-  validate.py           citation and number checks
-  graph.py              the LangGraph workflow and answer formatting
-scripts/                smoke test, report downloader
-tests/                  tests on fictional fixture reports
-streamlit_app.py        the web page
+  graph.py                Runs the steps and formats the answer
+  retrieve.py             Finds the passages
+  snippets.py             Cuts passages into pieces and counts the votes
+  prompts.py              Instructions and answer forms for the model
+  validate.py             Checks sources and numbers
+  layout.py               Reads PDF pages in the right order
+  corpus.py, index.py     Build the report library
+  nvidia.py               Connects to the NVIDIA models
+  schemas.py              Data shapes
+  config.py, cli.py       Settings and terminal commands
 ```
 
-## Glossary
+## Current limits
 
-- **Agent:** a program that uses an AI model as one step inside a larger, code-controlled process.
-- **RAG (retrieval-augmented generation):** find relevant text first, then have the model answer only from it.
-- **Embedding:** a list of numbers that represents a text's meaning. Similar meanings give similar numbers.
-- **BM25:** a classic keyword-ranking formula used by search engines.
-- **Reranker:** a model that re-scores a short list of search results for relevance.
-- **Snapshot:** a frozen, versioned copy of the library, so answers can be reproduced.
-- **Guided JSON:** a setting that forces the model's reply to match a JSON schema.
-
-## Roadmap
-
-- [x] LangGraph workflow, hybrid search, citation validator, tests
-- [x] Streamlit web page
-- [x] Review and approve the first report catalogue, build snapshot v1 (54 reports)
-- [x] Put the web page online
-- [ ] Grow the library to 80 to 100 reports
-- [ ] 30 to 50 test questions with expected pages, plus repeat-run checks
-- [ ] Hindi and Hinglish question testing
+- **Meaning search is off.** NVIDIA's search service is unavailable, so the app uses word search only. It can miss a report that uses different words, especially for questions in Hindi script. Answers are not saved while the service is off.
+- **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
+- **Most Ormax Media sources are free highlights** of longer paid reports.
+- **Charts saved as pictures are not read.** Only text inside a report is.
+- **The free NVIDIA plan has a speed limit,** so answers are slower when many people ask at once.
