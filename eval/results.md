@@ -2,38 +2,37 @@
 
 ```
 {
- "questions": 17,
+ "questions": 16,
  "errors": 0,
  "status_ok": 16,
- "retrieval_hit": "15/16",
- "same_facts": 12,
- "average_fact_overlap": 0.84,
- "repeatable": 13,
- "same_wording": 3,
- "same_retrieval": 17,
+ "retrieval_hit": "15/15",
+ "same_facts": 15,
+ "average_fact_overlap": 0.97,
+ "repeatable": 15,
+ "same_wording": 1,
+ "same_retrieval": 16,
  "degraded_runs": 0
 }
 ```
 
 | id | status | status ok | right source | same facts | fact overlap | repeatable | same passages | withheld | s |
 |---|---|---|---|---|---|---|---|---|---|
-| q01 | answered | True | True | True | 1.0 | True | True | 0 | 20.9 |
-| q02 | answered | True | True | True | 1.0 | True | True | 0 | 25.4 |
-| q03 | answered | True | True | False | 0.75 | False | True | 0 | 37.7 |
-| q04 | answered | True | True | False | 0.0 | False | True | 0 | 39.3 |
-| q05 | answered | True | True | True | 1.0 | True | True | 0 | 19.4 |
-| q06 | answered | True | True | True | 1.0 | True | True | 0 | 24.9 |
-| q07 | answered | True | True | True | 1.0 | True | True | 0 | 36.5 |
-| q08 | answered | True | True | False | 0.83 | False | True | 0 | 31.6 |
-| q09 | answered | True | True | False | 0.75 | True | True | 0 | 36.5 |
-| q10 | answered | True | True | True | 1.0 | True | True | 0 | 27.7 |
-| q11 | answered | True | True | True | 1.0 | True | True | 0 | 30.2 |
-| q12 | answered | True | True | True | 1.0 | True | True | 0 | 29.0 |
-| q13 | answered | True | True | False | 0.0 | False | True | 0 | 45.0 |
-| q14 | insufficient_evidence | True | None | True | 1.0 | True | True | 0 | 4.5 |
-| q15 | answered | True | True | True | 1.0 | True | True | 0 | 10.5 |
-| q16 | insufficient_evidence | False | False | True | 1.0 | True | True | 0 | 9.3 |
-| q17 | answered | True | True | True | 1.0 | True | True | 0 | 32.2 |
+| q01 | answered | True | True | True | 1.0 | True | True | 0 | 15.0 |
+| q02 | answered | True | True | True | 1.0 | True | True | 0 | 27.6 |
+| q03 | answered | True | True | True | 1.0 | True | True | 0 | 23.4 |
+| q04 | answered | True | True | True | 1.0 | True | True | 0 | 33.1 |
+| q05 | answered | True | True | True | 1.0 | True | True | 0 | 84.8 |
+| q06 | answered | True | True | False | 0.5 | False | True | 0 | 28.7 |
+| q07 | answered | True | True | True | 1.0 | True | True | 0 | 19.8 |
+| q08 | answered | True | True | True | 1.0 | True | True | 0 | 23.8 |
+| q09 | answered | True | True | True | 1.0 | True | True | 0 | 35.3 |
+| q10 | answered | True | True | True | 1.0 | True | True | 0 | 25.7 |
+| q11 | answered | True | True | True | 1.0 | True | True | 0 | 23.2 |
+| q12 | answered | True | True | True | 1.0 | True | True | 0 | 30.6 |
+| q13 | answered | True | True | True | 1.0 | True | True | 0 | 46.1 |
+| q14 | insufficient_evidence | True | None | True | 1.0 | True | True | 0 | 5.4 |
+| q15 | answered | True | True | True | 1.0 | True | True | 0 | 10.9 |
+| q16 | answered | True | True | True | 1.0 | True | True | 0 | 33.8 |
 
 # Evaluation results
 
@@ -50,14 +49,14 @@ According to the 2026 report, 57% of Hindi box office comes from audiences below
 
 ### Creative hypotheses (ideas to test, not facts)
 - Write a coming-of-age Hindi film centered on college friends who plan their lives around first-day movie releases. [E1]
-  - *How to test:* Post a short concept teaser on Instagram and YouTube targeting users aged 15-30 and measure engagement and comment volume.
-- Create a series where each episode follows a different under-30 audience member deciding which Hindi film to watch on opening weekend. [E1]
-  - *How to test:* Run a small poll among college students asking which opening-weekend film factors matter most to them.
-- Develop a marketing campaign for a Hindi film that uses meme-style social media content to appeal to the under-30 box office share. [E1]
-  - *How to test:* Release two versions of a trailer—one meme-heavy and one traditional—and compare views and shares among viewers under 30.
+  - *How to test:* Post a short concept reel on Instagram and YouTube targeting 15-30 year olds and measure engagement and comments.
+- Create a series about a young influencer whose meme reviews drive first-day box office for Hindi films. [E1]
+  - *How to test:* Run a small poll among cinema-goers under 30 asking if social media memes influence their decision to watch a film on day one.
+- Develop a marketing campaign for a Hindi film that uses only YouTube, Instagram, and online ticketing apps to reach under-30 audiences. [E1]
+  - *How to test:* Launch a micro-budget digital-only campaign for a short film and track ticket sales by age group through the ticketing app.
 
 ### Gaps in the evidence
-- The snippet does not provide a breakdown of the under-30 audience by specific age bands, gender, region, or language preference.
+- The snippets do not provide the share of Hindi box office from audiences aged 30 and above.
 
 ### Sources
 - **[E1]** The Ormax Bollywood Audience Report (TOBAR) 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-bollywood-audience-report-tobar-2026.html)
@@ -72,24 +71,25 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-Hindi film audiences discover new films mainly through digital channels, with YouTube, Instagram and online ticketing apps as the top three sources, followed by in-theatre advertising; among ticketing apps, BookMyShow has the highest recall, followed by District.
+Hindi film audiences discover new films mainly through digital channels, with YouTube, Instagram, and online ticketing apps as the top three sources, followed by in-theatre advertising; among ticketing apps, BookMyShow has the highest recall, followed by District.
 
 ### What the reports say
 - Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising. [E1]
 - Among ticketing apps, BookMyShow has the highest recall, followed by District. [E1]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A short film about two rival ticketing apps competing for the attention of Hindi film audiences, using YouTube and Instagram as key battlegrounds. [E1]
-  - *How to test:* Post a 30-second teaser on YouTube and Instagram and track which platform drives more ticketing-app recall in a small audience poll.
-- A series set inside a cinema where in-theatre advertising shapes the characters' film choices and relationships. [E1]
-  - *How to test:* Run a social-media poll asking viewers whether in-theatre ads influence what they watch next.
-- A comedy sketch about a meme page that becomes the most trusted source for discovering new Hindi films. [E1]
-  - *How to test:* Create meme-style posts about upcoming films on Instagram and measure engagement and recall among followers.
+- A short film about a young filmmaker who promotes their debut movie exclusively through YouTube and Instagram teasers, then watches ticket sales spike after BookMyShow features the film. [E1]
+  - *How to test:* Release two identical micro-trailers for a short film—one promoted only on YouTube/Instagram and one with no digital push—and compare ticket clicks on BookMyShow over one week.
+- A series following a theatre owner who relies on in-theatre advertising to attract audiences, only to discover that most viewers first heard about the films through Instagram and online ticketing apps. [E1]
+  - *How to test:* Survey 30 theatre-goers after a screening asking where they first heard about the film, then rank the sources to see if digital beats in-theatre ads.
+- A comedy about two rival ticketing apps, one with high recall and one struggling, competing for the attention of Hindi film audiences planning their next movie outing. [E1]
+  - *How to test:* Run a small poll among 50 college students asking which ticketing app they remember first when booking a movie, and compare recall between BookMyShow and District.
 
 ### Gaps in the evidence
-- The snippets do not provide percentages or audience shares for each marketing source.
-- The snippets do not cover non-digital or offline discovery channels beyond in-theatre advertising.
-- The snippets do not break down discovery sources by age, gender, region, or language preference.
+- The snippets do not provide the percentage of audiences who use each marketing source.
+- The snippets do not cover non-digital sources such as television, newspapers, radio, or word of mouth.
+- The snippets do not break down discovery sources by age group, gender, or region.
+- The snippets do not indicate which source drives the most ticket purchases versus mere awareness.
 
 ### Sources
 - **[E1]** The Ormax Bollywood Audience Report (TOBAR) 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-bollywood-audience-report-tobar-2026.html)
@@ -100,39 +100,30 @@ Hindi film audiences discover new films mainly through digital channels, with Yo
 
 ## q03: What stops people from going to theatres more often to watch Hindi films?
 
-status_ok=True · retrieval_hit=True · same_facts=False · repeatable=False · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
 **Status: Answered**
 
-Hindi-speaking audiences have little incentive to visit theatres because OTT and linear TV offer easy alternatives, while theatre-going requires social coordination, transport, and significant expense. Overpriced food and beverages are an even bigger barrier than ticket prices, and unpredictable film quality prevents cinema-going from becoming a regular habit.
+People go to theatres less often because it is costly and cumbersome, and overpriced food and beverages are the biggest barrier, even more than ticket prices.
 
 ### What the reports say
-- With a wide range of alternatives to watch movie content being available, including OTT and linear TV channels, there is very little incentive for an average Indian in the Hindi-speaking markets to visit a movie theatre. [E1]
-- Additionally, given the social nature of the activity, watching a film in the theatre demands more effort, including multiple steps like coordinating with social groups, identifying showtimes, finding transportation, and incurring a significant expense. [E2]
-- It's turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing. [E2]
+- Watching a film in the theatre demands more effort, including multiple steps like coordinating with social groups, identifying showtimes, finding transportation, and incurring a significant expense. [E2]
+- Theatre-going turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing. [E2]
 - Overpriced F&B at movie theatres is the biggest barrier that prevents higher incidence of movie-going, even more than high ticket prices. [E5]
-- The biggest hindrance to cinema-going emerging as a definitive habit in India, is the sizeable variance in the quality of the movies being created. [E9]
-- Therefore, uncertainty about the quality of films, and the absence of a strong string of films as a given, prevents greater involvement in the activity. [E9]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A slice-of-life story about a group of friends who plan a theatre outing but keep delaying it because coordinating schedules, transport, and costly tickets and snacks makes the plan feel like too much effort compared to streaming at home. [E2] [E5]
-  - *How to test:* Post a short scene or logline on a Hindi film writers' forum or social media and ask readers whether they have abandoned theatre plans for similar reasons, tracking which barrier—cost, coordination, or F&B—gets mentioned most.
-- A drama centred on a single-screen theatre owner trying to survive by lowering F&B prices and curating a reliable string of good Hindi films to rebuild the local habit of regular cinema-going. [E5] [E9]
-  - *How to test:* Interview a few local theatre managers or owners about whether cheaper snacks and a guaranteed run of well-reviewed films would bring back repeat customers, and note their top operational constraints.
-- A comedy about a family that saves up for one big cinema trip, only to find the film disappointing, highlighting how uneven movie quality makes audiences hesitant to spend money and time on theatres. [E9]
-  - *How to test:* Run a small poll among college students or young adults asking how often they avoid theatres because they are unsure a film will be good, and compare responses to those citing cost as the main reason.
+- A comedy about a group of friends who spend more time coordinating showtimes, transport, and money than actually watching the film. [E2]
+  - *How to test:* Post a short social-media poll asking Hindi-film audiences whether coordinating with friends or cost stops them from going to theatres more often.
+- A drama set around a family that skips the movies because theatre snacks cost more than the tickets. [E5]
+  - *How to test:* Run a small focus group of college students asking if they would visit theatres more often if F&B prices were halved.
 
 ### Gaps in the evidence
-- The snippets do not provide data on how many people cite each specific barrier, so it is unclear which factor is most decisive for different audience segments.
-- There is no information about geographic differences within Hindi-speaking markets, such as urban versus rural access to theatres.
-- The snippets do not mention language or dubbing preferences, release windows, or piracy as possible deterrents.
-- No demographic breakdown is given for who is most affected by high F&B prices or uncertain film quality.
+- Whether high ticket prices alone deter audiences when F&B is affordable.
+- Whether the barriers differ by city tier, age group, or gender.
 
 ### Sources
-- **[E1]** Cinema: Mass entertainment or luxury item?, Ormax Media (2023), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/cinema-mass-entertainment-or-luxury-item.html)
 - **[E2]** Is cinema-going a 'habit' in India?, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/is-cinema-going-a-habit-in-india.html)
 - **[E5]** The Ormax Bollywood Audience Report (TOBAR) 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-bollywood-audience-report-tobar-2026.html)
-- **[E9]** Is cinema-going a 'habit' in India?, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/is-cinema-going-a-habit-in-india.html)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -140,37 +131,38 @@ Hindi-speaking audiences have little incentive to visit theatres because OTT and
 
 ## q04: How big is India's OTT audience and how fast has it grown?
 
-status_ok=True · retrieval_hit=True · same_facts=False · repeatable=False · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
 **Status: Answered**
 
-India's OTT audience reached 664.9 million in 2026, growing 11% from 601.2 million in 2025, and has expanded from 423.8 million in 2022.
+India's OTT audience grew from 423.8 million in 2022 to 664.9 million in 2026, with annual growth rates ranging from 9.9% to 20% across the period.
 
 ### What the reports say
 - India's OTT universe grew by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026. [E1]
-- The report defines an OTT audience as anyone who watched at least one online video (free or paid) during the past month. [E1]
-- India's CTV audience base is now at 206.9 million, which is a staggering 60% growth over the 2025 CTV audience base of 129.2 million. [E1]
-- The total number of active paid OTT subscriptions are estimated at 172.6 million. [E1]
-- Paid subscriptions have seen a 16% growth vis-à-vis 148.2 Mn in 2025. [E1]
-- 44 cities in India have an OTT audience that is 1 million or more in size. [E1]
-- The 2022 edition of The Ormax OTT Audience (Sizing) Report pegs India's digital video universe at 423.8 Million, i.e., a growth of 20% over the previous year. [E2]
-- The 2022 edition of The Ormax OTT Audience (Sizing) Report reveals that India's OTT universe has grown by 20% over the last year. [E2]
+- As per the report, India's OTT audience universe, defined as those who have watched a digital video at least once in the last one month, is now at 423.8 Million (or 42.38 Crore) people. [E2]
+- The growth from 2021 to 2022 stands a healthy 20%, with 70.6 Million new audiences entering the universe. [E2]
+- As per the report, India's OTT audience universe, defined as those who have watched digital videos at least once in the last one month, is now at 547.3 Million (or 54.73 Crore) people. [E4]
+- The growth from 2023 to 2024 stands at 13.8%, which is comparable to the growth from 2022 to 2023 (13.5%). [E4]
+- India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 601.2 million in 2025, i.e., a growth of 9.9% vis-a-vis 2024 [E5]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A family drama set in one of the 44 Indian cities with an OTT audience of one million or more, exploring how streaming habits differ across generations. [E1]
-  - *How to test:* Post a short scene concept on social media targeting users from those 44 cities and measure engagement and comments.
-- A thriller about a rural migrant who discovers CTV streaming in a big city, reflecting the 60% growth in Connected TV audiences from 129.2 million to 206.9 million. [E1]
-  - *How to test:* Run a small poll among viewers in tier-2 and tier-3 cities asking if they have recently started watching content on a connected TV.
-- A romance where two characters connect over a shared paid OTT subscription, capturing the 16% growth in active paid subscriptions to 172.6 million. [E1]
-  - *How to test:* Create a 30-second video teaser and track watch time and shares among OTT subscribers.
+- A multi-generational household argues over what to watch on their new connected TV, capturing the rapid CTV adoption that accompanied the universe reaching 664.9 million in 2026. [E1]
+  - *How to test:* Create a short scene and track shares and completion rates on a short-video platform.
+- A rural family discovers free streaming on a shared smartphone and becomes the first in their village to binge-watch regional series, reflecting the small-town and rural growth driving OTT expansion. [E2]
+  - *How to test:* Post a 60-second concept video on regional social media groups and measure comment intent to watch such a story.
+- A city dweller cancels paid streaming and switches to free YouTube and social media videos, mirroring the shift where AVOD growth alone expanded the universe while paid segments declined. [E4]
+  - *How to test:* Run a poll among 50 urban viewers asking if they dropped a paid OTT subscription in the past year.
 
 ### Gaps in the evidence
-- The snippets do not provide the total population of India or the percentage of the population that constitutes the OTT audience for 2026.
-- The snippets do not provide year-by-year audience figures for every year between 2022 and 2026.
+- The snippets do not provide the 2021 audience base figure, only the 20% growth and 70.6 million new audiences from 2021 to 2022.
+- They do not break down audience size by age, gender, language, or device beyond the general CTV figures mentioned in context.
+- They do not explain the specific reasons behind year-to-year growth rate changes.
 
 ### Sources
 - **[E1]** The Ormax OTT Audience Report: 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-ott-audience-report-2026.html)
 - **[E2]** India's OTT universe: The growth story, Ormax Media (2022), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/indias-ott-universe-the-growth-story.html)
+- **[E4]** A rise in AVOD audience fuels India's OTT growth, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/a-rise-in-avod-audience-fuels-indias-ott-growth.html)
+- **[E5]** The Ormax OTT Audience Report: 2025, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-ott-audience-report-2025.html)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -189,16 +181,15 @@ Both the Hindi edition of Ormax Cine Sense and TOBAR 2026 identify five types of
 - TOBAR 2026 also identifies five types of Hindi movie-goers in India. [E2]
 
 ### Creative hypotheses (ideas to test, not facts)
-- Write a Hindi film script featuring five distinct characters, each representing one of the five movie-goer types identified by Ormax Cine Sense. [E1]
-  - *How to test:* Draft character sketches for each type and share them with a small group of Hindi film viewers to see if they recognize themselves.
-- Develop a Hindi theatre marketing campaign that tailors messaging to each of the five audience types from both reports. [E1] [E2]
-  - *How to test:* Run two versions of a trailer—one generic and one segmented—and track ticket inquiries from different audience groups.
-- Create a series of short Hindi videos profiling the five TOBAR 2026 theatregoer segments and their content preferences. [E2]
-  - *How to test:* Publish one video per segment on social media and compare engagement across the five videos.
+- Write a Hindi film script featuring five distinct audience archetypes as characters who debate which movie to watch together. [E1] [E2]
+  - *How to test:* Post a short scene on social media and track which archetype viewers say they identify with most.
+- Create a short series where each episode follows one of the five Hindi film-goer types choosing a theatre film. [E1] [E2]
+  - *How to test:* Release the first episode on a free video platform and measure completion and comment engagement.
+- Develop a quiz for Hindi cinema fans that matches them to one of the five movie-goer types. [E1] [E2]
+  - *How to test:* Publish the quiz on a film community page and count shares and type distribution.
 
 ### Gaps in the evidence
-- The specific names and definitions of the five types of movie-goers are not provided in the chosen snippets.
-- The snippets do not describe how the five types differ in behaviour, content taste, or demographics.
+- The names and defining traits of the five types are not provided in the chosen snippets.
 
 ### Sources
 - **[E1]** Cine Sense: Five types of Hindi film-goers in India, Ormax Media (2023), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/cine-sense-five-types-of-hindi-film-goers-in-india.html)
@@ -210,7 +201,7 @@ Both the Hindi edition of Ormax Cine Sense and TOBAR 2026 identify five types of
 
 ## q06: How much did dubbed South Indian films contribute to Hindi box office in 2024 compared with 2025?
 
-status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=False · repeatable=False · withheld=0
 
 **Status: Answered**
 
@@ -221,15 +212,16 @@ Dubbed South Indian films contributed 31% of Hindi cinema’s collections in 202
 - 31% of Hindi cinema’s collections came from dubbed versions of South Indian films. [E6]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A Hindi film producer who built a business on dubbing South Indian hits must pivot to original Hindi storytelling after dubbed films' share of Hindi box office collapses from 31% to 7%. [E2] [E6]
-  - *How to test:* Post a one-page logline on a screenwriting forum and ask readers whether they would watch the film and why.
-- A rivalry between a director of original Hindi films and a distributor of dubbed South Indian films plays out as audience tastes shift. [E2] [E6]
-  - *How to test:* Run a Twitter poll asking followers which type of film they prefer: original Hindi or dubbed South Indian.
-- A small-town cinema owner decides whether to keep screening dubbed South Indian films or switch entirely to original Hindi releases as their box office contribution shrinks. [E2] [E6]
-  - *How to test:* Interview three local cinema owners about their screening choices and audience demand.
+- A Hindi filmmaker who built a career remaking South Indian hits must pivot to original storytelling after dubbed films lose their grip on the Hindi box office. [E2] [E6]
+  - *How to test:* Post a one-line logline on a screenwriting forum and ask 20 Hindi-film fans whether they would watch it and why.
+- A small-town cinema owner who relied on dubbed South blockbusters to fill seats faces a crisis when audiences suddenly demand original Hindi films. [E2] [E6]
+  - *How to test:* Run a poll in a local movie-goers WhatsApp group asking how often they watch dubbed South films versus original Hindi films.
+- A dubbing studio in Hyderabad that supplied Hindi versions of South films diversifies into producing original Hindi content as demand collapses. [E2] [E6]
+  - *How to test:* Interview three dubbing artists or studio owners about whether they have noticed a drop in Hindi-dubbing work since 2024.
 
 ### Gaps in the evidence
-- The snippets do not provide absolute rupee amounts for dubbed South Indian film contributions in either year, only percentages.
+- The absolute rupee value of dubbed South film contributions to Hindi box office in 2024 and 2025.
+- Whether the 2024 figure of 31% applies to all of Hindi cinema’s collections or only to a subset.
 
 ### Sources
 - **[E2]** The Ormax Box Office Report: 2025, Ormax Media (2026), page 2 (public highlights). [link](https://www.ormaxmedia.com/data/library/TheOrmaxBoxOfficeReport-2025.pdf#page=2)
@@ -245,28 +237,22 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-Fiction series dominate Indian streaming originals, holding about 70% share since 2022 and 71% share in 2025.
+Fiction series dominate Indian streaming originals, holding a 71% share of those launched in 2025.
 
 ### What the reports say
 - Fiction series continue to dominate, with 71% share of streaming originals launched in 2025. [E1]
-- However, since 2022, fiction series continue to be the dominant format, with about 70% share of OTT originals. [E2]
-- There hasn't been a fundamental shift in the format breakup since 2023, with fiction series dominating, at 71% share. [E3]
 
 ### Creative hypotheses (ideas to test, not facts)
-- Write a Hindi fiction series about a family-run streaming platform struggling to survive after a major merger and platform bans. [E1] [E3]
-  - *How to test:* Post a one-page series pitch on a writers' forum and ask 10 readers if they would watch it.
-- Create a thriller series set in a small Indian town where a reality show turns into a real crime investigation. [E2]
-  - *How to test:* Run a poll with 20 potential viewers asking whether they prefer fiction series or reality shows on OTT.
-- Develop a multi-language fiction series featuring Hindi, Telugu, and Tamil characters to reflect shifting language shares on streaming platforms. [E3]
-  - *How to test:* Survey 15 viewers in Hindi, Telugu, and Tamil markets about their interest in multi-language originals.
+- Develop a fiction series for Indian streaming platforms, as fiction series account for 71% of originals launched in 2025. [E1]
+  - *How to test:* Create a short pilot episode and measure audience engagement on a low-cost digital platform.
+- Explore non-fiction formats for Indian streaming originals, since fiction series held 71% of the 2025 share, leaving a smaller portion for other genres. [E1]
+  - *How to test:* Produce a short non-fiction pilot and compare its viewer response to a fiction pilot on social media.
 
 ### Gaps in the evidence
-- The snippets do not provide genre breakdowns within fiction series, such as crime, romance, or drama.
+- The snippets do not identify specific genres within fiction series or provide data for years other than 2025.
 
 ### Sources
 - **[E1]** Supply trends: Indian streaming originals in 2025, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/supply-trends-indian-streaming-originals-in-2025.html)
-- **[E2]** Supply trends: Indian streaming originals in 2024, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/supply-trends-indian-streaming-originals-in-2024.html)
-- **[E3]** Supply trends: Indian streaming originals in 2025, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/supply-trends-indian-streaming-originals-in-2025.html)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -274,38 +260,29 @@ Fiction series dominate Indian streaming originals, holding about 70% share sinc
 
 ## q08: What are micro dramas and how large is their audience in India?
 
-status_ok=True · retrieval_hit=True · same_facts=False · repeatable=False · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
 **Status: Answered**
 
-Micro dramas are professionally produced, mobile-first, vertical short-form series of 60 to 100 episodes, each running 30 to 120 seconds, designed for high-frequency individual viewing. In India, they reached 73.2 million viewers in less than a year, with 75% of their base in AVOD and 55% in rural markets.
+Micro dramas are professionally produced vertical-format series of 60 to 100 episodes, each running 30 to 120 seconds, and they reached 73.2 million viewers in India in less than a year.
 
 ### What the reports say
-- CTV and Micro Dramas are contrasting use cases: large-screen, long-form co-viewing versus mobile-first, short-form, high-frequency viewing. [E1]
-- Only about 15 million audiences are common to CTV's 129.2 million audience and Micro Dramas' 73.2 million audience size. [E1]
 - Micro Dramas amassed 73.2 million viewers in less than a year of existence in the Indian market. [E2]
-- Micro Dramas are built for mobile-first, vertical viewing, and optimised for short, high-frequency, individual consumption moments. [E2]
-- 75% of Micro Drama audiences are in AVOD and 55% are in rural markets. [E3]
-- Micro dramas are professionally generated content and may have 60 to 100 episodes, with a per-episode run-time of 30 to 120 seconds; they do not compete with streamers or TV channels, but provide a crisper, vertical-format oriented storytelling and watching experience. [E9]
+- Micro dramas are professionally generated content and may have 60 to 100 episodes, with a per-episode run-time of 30 to 120 seconds; they do not compete with streamers or TV channels, but provide a crisper, vertical-format oriented storytelling and watching experience. [E8]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A crossover story that contrasts a large-screen family co-viewing drama with a mobile-first micro drama for the same characters, targeting the small 15 million overlapping audience. [E1]
-  - *How to test:* Create one episode each in CTV long-form and micro drama formats, promote to both audience segments, and measure cross-platform viewership and overlap.
-- A rural Indian micro drama series told in vertical 60-second episodes about everyday village life, distributed free on AVOD platforms. [E2] [E3] [E9]
-  - *How to test:* Produce a pilot of five 60-second episodes in one regional language, release on a free AVOD app, and measure views, completion rate, and rural audience share within four weeks.
-- A high-frequency micro drama for individual mobile viewers, releasing one 30- to 120-second episode daily to build a habit-forming audience. [E2] [E9]
-  - *How to test:* Release daily episodes for two weeks on a mobile app and track daily active viewers, repeat viewership, and average watch time per episode.
+- Create a romance or sitcom micro drama with 60 to 100 short episodes designed for high-frequency individual viewing moments. [E2] [E8]
+  - *How to test:* Release a pilot batch of episodes and measure viewer growth against the 73.2 million micro drama audience benchmark.
+- Write a 10-episode micro drama series in a regional Indian language, with each episode under two minutes, targeting mobile-first viewers. [E8]
+  - *How to test:* Publish the series on a short-video app and track downloads and completion rates over four weeks.
 
 ### Gaps in the evidence
-- The snippets do not define the term 'micro drama' beyond describing its format and viewing behaviour.
-- The snippets do not provide audience demographics such as age, gender, or income beyond rural/urban and AVOD share.
-- The snippets do not state revenue, monetisation, or time-spent metrics for micro dramas in India.
+- The snippets do not define the exact audience demographics for micro dramas in India.
+- They do not state how many of the 73.2 million viewers are active or repeat viewers versus one-time viewers.
 
 ### Sources
-- **[E1]** From CTV to Micro Dramas: India's fascinating OTT spectrum, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/from-ctv-to-micro-dramas-indias-fascinating-ott-spectrum.html)
 - **[E2]** From CTV to Micro Dramas: India's fascinating OTT spectrum, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/from-ctv-to-micro-dramas-indias-fascinating-ott-spectrum.html)
-- **[E3]** From CTV to Micro Dramas: India's fascinating OTT spectrum, Ormax Media (2025), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/from-ctv-to-micro-dramas-indias-fascinating-ott-spectrum.html)
-- **[E9]** Shape the future: Indian media and entertainment is scripting a new story, FICCI and EY (2025), page 54. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-shape-the-future-indian-media-and-entertainment-is-scripting-a-new-story.pdf#page=54)
+- **[E8]** Shape the future: Indian media and entertainment is scripting a new story, FICCI and EY (2025), page 54. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-shape-the-future-indian-media-and-entertainment-is-scripting-a-new-story.pdf#page=54)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -313,11 +290,11 @@ Micro dramas are professionally produced, mobile-first, vertical short-form seri
 
 ## q09: How do Indian viewers decide what to watch on OTT platforms?
 
-status_ok=True · retrieval_hit=True · same_facts=False · repeatable=True · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
 **Status: Answered**
 
-Indian OTT viewers choose what to watch mainly through recommendations from friends, family, and influencers (39%), followed by promos (33%) and storyline (29%), while 18% select based on actors.
+Indian OTT viewers decide what to watch mainly through recommendations from friends, family, and influencers (39%), followed by promos (33%) and storyline (29%), while 18% choose based on actors.
 
 ### What the reports say
 - 18% of viewers make OTT selections based on the actors involved. [E1]
@@ -325,15 +302,16 @@ Indian OTT viewers choose what to watch mainly through recommendations from frie
 - Personalized recommendations from OTT platform 15; Continuation with previous season 15; Director / Production house 14; IMDB ratings 12; Show location Setting 12; Any other 2. [E2]
 
 ### Creative hypotheses (ideas to test, not facts)
-- A thriller in which an aspiring actor lands a lead role because 18% of viewers choose shows by cast, then must live up to the audience's hero-worship expectations. [E1]
-  - *How to test:* Run a poll among 50 regular OTT viewers asking whether they would start a new series solely for a favourite actor.
-- A family drama about a group of relatives who gather every weekend to pick a show using only influencer reels and friend recommendations, ignoring trailers and ratings entirely. [E2]
-  - *How to test:* Post a short pilot scene on Instagram and YouTube Shorts and measure comments asking for a full episode versus scroll-past rates.
-- A comedy series set in a writers' room where the team obsessively designs promos, storylines, and episode counts to match the top selection factors rather than artistic vision. [E2]
-  - *How to test:* Create a two-minute animatic and test recall of the promo-driven plot points with a small viewing group.
+- A family drama about a group of relatives who gather every weekend to pick a show using a voting system based on actor loyalty, trailer hype, and influencer reels. [E1] [E2]
+  - *How to test:* Post a short concept video on Instagram and YouTube asking viewers which selection factor—actor, trailer, or influencer recommendation—would make them watch a new family show, and track poll responses and comments.
+- A thriller series set in a small Indian town where the plot hinges on a mysterious show whose popularity, IMDB rating, and adult content advisory drive curious viewers to binge it. [E2]
+  - *How to test:* Create a mock landing page for the fictional show listing its popularity, IMDB score, and advisory, then run a small targeted ad to measure click-through intent.
+- A rom-com about an aspiring influencer whose OTT recommendations help friends choose shows, until her own watchlist is dictated by personalized platform algorithms and director loyalty. [E2]
+  - *How to test:* Run a WhatsApp or Telegram poll among a friend circle asking whether they trust influencer picks, platform recommendations, or director names more when choosing what to watch.
 
 ### Gaps in the evidence
-- The snippets do not cover regional-language differences, age or gender breakdowns, subscription cost, or platform-specific behaviour.
+- The snippets do not cover regional language preferences, subscription cost, device type, time of day, or viewing context (solo vs. group).
+- They do not explain how these factors vary by age, gender, city tier, or platform.
 
 ### Sources
 - **[E1]** Navigating the Labyrinth of OTT Content Selection, Ipsos India (2025), page 4. [link](https://www.ipsos.com/sites/default/files/ct/publication/documents/2025-06/Navigating%20the%20Labyrinth%20of%20OTT%20Content%20Selection_1.pdf#page=4)
@@ -349,26 +327,26 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-The report collected accompaniment data for 24 post-pandemic Hindi films from theatre viewers, who chose among four options: Friends/Siblings, Spouse/Partner, Entire Family, and Alone.
+The report collected accompaniment data for 24 post-pandemic Hindi films by asking theatre viewers to choose among four options: Friends/Siblings, Spouse/Partner, Entire Family, or Alone.
 
 ### What the reports say
-- Accompaniment data was collected for 24 post-pandemic Hindi films among theatre viewers, post release, where they were asked to pick one out of four options based on whom they went to the theatre to watch the film with. [E9]
-- The four options were Friends/Siblings, Spouse/Partner, Entire Family, and Alone. [E9]
+- Accompaniment data was collected for 24 post-pandemic Hindi films among theatre viewers, post release, where they were asked to pick one out of four options based on whom they went to the theatre to watch the film with. [E8]
+- The four options were Friends/Siblings, Spouse/Partner, Entire Family, and Alone. [E8]
 
 ### Creative hypotheses (ideas to test, not facts)
-- Write a scene where a group of friends or siblings debate which Hindi film to watch together in a theatre, highlighting how their shared experience shapes their reactions. [E9]
-  - *How to test:* Post a short poll on social media asking Hindi film viewers whether they most often go to theatres with friends/siblings, spouse/partner, entire family, or alone, and compare responses.
-- Develop a story about a couple watching a Hindi film with their spouse or partner, using the theatre outing as a turning point in their relationship. [E9]
-  - *How to test:* Interview five theatre-goers outside a cinema after a Hindi film screening and ask who they came with and why they chose that companion.
-- Create a family drama centered on an entire family going to the theatre to watch a Hindi film, exploring generational differences in taste and the social dynamics of the outing. [E9]
-  - *How to test:* Run a small focus group with families who recently watched a Hindi film together and ask what influenced their decision to attend as a full family.
+- Write a scene where a group of friends or siblings debates which Hindi film to watch together in a theatre, highlighting how their individual tastes shape the group decision. [E8]
+  - *How to test:* Post a short poll on social media asking Hindi film viewers whether they usually pick a film themselves or let friends/siblings decide, and compare responses.
+- Develop a story about a couple navigating relationship tensions while watching a Hindi film as spouse/partner in a theatre, using the shared social experience as a backdrop. [E8]
+  - *How to test:* Interview five couples who recently watched a Hindi film together in a theatre about what they discussed before and after the screening.
+- Create a family drama centered on an entire family watching a Hindi film together in a theatre, exploring generational differences in reactions to the same scenes. [E8]
+  - *How to test:* Observe or record reactions of family groups (parents with children) during a Hindi film screening and note which moments spark shared laughter or discussion.
 
 ### Gaps in the evidence
-- The snippets do not state which accompaniment option people usually choose or how often each option is selected.
-- The snippets do not provide any percentages, rankings, or trends for theatre accompaniment across the 24 films.
+- The snippets do not state which of the four accompaniment options theatre viewers usually choose, so they do not answer who people usually watch Hindi films with in theatres.
+- The snippets do not provide percentages, rankings, or any results from the accompaniment data collected for the 24 films.
 
 ### Sources
-- **[E9]** The Bollywood Accompaniment Report 2024, Ormax Media (2024), page 2 (public highlights). [link](https://ormaxmedia.com/data/insights/library/TheBollywoodTheatricalAccompanimentReport2024-OrmaxMedia.pdf#page=2)
+- **[E8]** The Bollywood Accompaniment Report 2024, Ormax Media (2024), page 2 (public highlights). [link](https://ormaxmedia.com/data/insights/library/TheBollywoodTheatricalAccompanimentReport2024-OrmaxMedia.pdf#page=2)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -380,32 +358,30 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-Connected TV is shifting Indian families from solo to collective streaming, with two-thirds of CTV viewers watching with family members and one CTV impression reaching an average of 2.5 people, pushing SVOD platforms to make content and marketing more age and family-inclusive.
+Connected TV is shifting Indian families from solo to collective streaming, with two-thirds of CTV viewers watching with family, pushing SVOD platforms to make content and marketing more age- and family-inclusive.
 
 ### What the reports say
-- For Connected TV users, the solo versus collective division is 34-66. [E2]
+- For audiences who use Connected TVs, the solo versus collective division is 34-66. [E2]
 - Within the existing SVOD audience base, growth in co-viewing, fuelled by higher usage of Connected TV sets, will compel leading SVOD platforms to rethink their content and marketing strategies to make them more age and family-inclusive. [E4]
-- 36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members. [E6]
-- One CTV impression reaches an average of 2.5 people, creating a household reach multiplier. [E12]
+- 36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members. [E5]
 
 ### Creative hypotheses (ideas to test, not facts)
-- An anthology of short films where each story targets a different age group, encouraging families to gather around the Connected TV and shift away from solo smartphone viewing. [E2] [E4]
-  - *How to test:* Release three short films on a CTV app and track completion rates and co-viewing behavior using in-app analytics from a friendly platform partner.
-- A family drama series designed for co-viewing on Connected TV, with storylines that appeal across generations and natural ad breaks suited to a household audience. [E4] [E6]
-  - *How to test:* Pilot a 10-minute family-friendly episode with 20 urban households that own a CTV, then survey how many family members watched together and whether they would watch more.
-- A multi-generational comedy film marketed as a 'big-screen at home' experience, leveraging the fact that one CTV impression reaches an average of 2.5 people. [E6] [E12]
-  - *How to test:* Run a small social-media ad campaign targeting CTV-owning households and measure click-through and stated intent to watch as a family.
+- A family drama series built around a single Connected TV in a multigenerational home, where each episode centers on a different family member choosing what to watch together. [E2] [E5]
+  - *How to test:* Post a short pilot scene on social media and track comments, shares, and completion rates from family groups versus solo viewers.
+- A thriller in which a family's secrets are exposed through their shared Connected TV watch history and recommendations. [E2] [E5]
+  - *How to test:* Create a teaser trailer and measure engagement from urban Indian audiences who identify as CTV users.
+- A comedy about an SVOD platform that launches a 'family night' content bundle after realizing its viewers are watching together on Connected TVs. [E4] [E5]
+  - *How to test:* Run a small survey with urban Indian SVOD subscribers asking if they would subscribe to a curated family-inclusive package.
 
 ### Gaps in the evidence
-- The snippets do not provide data on how Connected TV viewing changes the specific genres or themes families choose.
-- The snippets do not cover rural CTV co-viewing patterns in detail beyond general growth mentions.
-- The snippets do not state how much time families spend watching together versus individually on Connected TV.
+- How Connected TV viewing habits differ across age groups within families.
+- Specific genres or content types that families prefer to watch together on Connected TVs.
+- Whether co-viewing on Connected TVs is replacing linear TV or supplementing it.
 
 ### Sources
 - **[E2]** Emerging OTT trend: From isolation to inclusion, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/emerging-ott-trend-from-isolation-to-inclusion.html)
 - **[E4]** Emerging OTT trend: From isolation to inclusion, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/emerging-ott-trend-from-isolation-to-inclusion.html)
-- **[E6]** Shape the future: Indian media and entertainment is scripting a new story, FICCI and EY (2025), page 86. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-shape-the-future-indian-media-and-entertainment-is-scripting-a-new-story.pdf#page=86)
-- **[E12]** The Connected TV Era: India's New Prime Time, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-connected-tv-era-indias-new-prime-time.html)
+- **[E5]** Shape the future: Indian media and entertainment is scripting a new story, FICCI and EY (2025), page 86. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/ey-shape-the-future-indian-media-and-entertainment-is-scripting-a-new-story.pdf#page=86)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -417,21 +393,19 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-हिंदी बॉक्स ऑफिस का 57% हिस्सा 30 वर्ष से कम उम्र के दर्शकों से आता है।
+हिंदी बॉक्स ऑफिस का 57% हिस्सा 30 वर्ष से कम आयु के दर्शकों से आता है।
 
 ### What the reports say
-- 57% हिंदी बॉक्स ऑफिस 30 वर्ष से कम उम्र के दर्शकों से आता है। [E3]
+- 57% हिंदी बॉक्स ऑफिस 30 वर्ष से कम आयु के दर्शकों से आता है। [E3]
 
 ### Creative hypotheses (ideas to test, not facts)
-- किशोरों और युवा वयस्कों पर केंद्रित एक हिंदी फिल्म बनाएं, क्योंकि वे बॉक्स ऑफिस का अधिकांश हिस्सा बनाते हैं। [E3]
-  - *How to test:* 30 वर्ष से कम उम्र के दर्शकों के एक छोटे समूह को फिल्म का कॉन्सेप्ट दिखाएं और उनकी रुचि और टिकट खरीदने की इच्छा का सर्वेक्षण करें।
-- रिलीज के पहले दिन युवा दर्शकों को आकर्षित करने के लिए यूट्यूब, इंस्टाग्राम और ऑनलाइन टिकटिंग ऐप्स पर मार्केटिंग अभियान चलाएं। [E3]
-  - *How to test:* पहले दिन की टिकट बिक्री को ट्रैक करें और युवा दर्शकों के लिए लक्षित डिजिटल विज्ञापनों के प्रभाव को मापें।
-- फिल्म देखने के बाद सोशल मीडिया पर मीम साझा करने के लिए प्रोत्साहित करने वाली सामग्री बनाएं, क्योंकि 40% दर्शक ऐसा करते हैं। [E3]
-  - *How to test:* रिलीज के बाद सोशल मीडिया पर फिल्म से संबंधित मीम्स की संख्या और पहुंच को ट्रैक करें।
+- 30 वर्ष से कम उम्र के दर्शकों के लिए एक हिंदी फिल्म बनाएं और रिलीज के पहले दिन उनके लिए विशेष ऑफर दें। [E3]
+  - *How to test:* एक छोटे बजट की फिल्म बनाएं, युवा दर्शकों को लक्षित करके सोशल मीडिया पर प्रचार करें और पहले दिन की टिकट बिक्री का विश्लेषण करें।
+- 15-30 वर्ष के दर्शकों को आकर्षित करने के लिए यूट्यूब, इंस्टाग्राम और ऑनलाइन टिकटिंग ऐप्स पर मार्केटिंग अभियान चलाएं। [E3]
+  - *How to test:* एक छोटे प्रोमो वीडियो के साथ यूट्यूब और इंस्टाग्राम पर विज्ञापन चलाएं और टिकट बुकिंग में वृद्धि को मापें।
 
 ### Gaps in the evidence
-- स्निपेट 30 वर्ष से कम उम्र के दर्शकों के भीतर विशिष्ट आयु समूहों का विवरण नहीं देता है।
+- हिंदी बॉक्स ऑफिस में 30 वर्ष से कम उम्र के दर्शकों के हिस्से का क्षेत्रीय या भाषा-वार विवरण नहीं दिया गया है।
 
 ### Sources
 - **[E3]** The Ormax Bollywood Audience Report (TOBAR) 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-bollywood-audience-report-tobar-2026.html)
@@ -442,39 +416,36 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 ## q13: Hindi filmon ke liye log theatre kyun kam jaate hain?
 
-status_ok=True · retrieval_hit=True · same_facts=False · repeatable=False · withheld=0
+status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
 **Status: Answered**
 
-Log theatre kam jaate hain kyunki unki sabse badi chinta content ki quality hai, aur theatre jaana bahut mehenga hai. Iske alawa, 70% audience ka maanna hai ki Hindi films mein South aur Hollywood ke muqable originality ki kami hai, aur story South cinema ka mukhya antar hai.
+Log theatre kam jaate hain kyunki unki sabse badi chinta content ki quality hai, theatre jaana mehenga hai, aur 70% darshak maante hain ki Hindi films mein South aur Hollywood ki tulna mein originality ki kami hai.
 
 ### What the reports say
-- 75% cinemagoers indicated that the key concern about going to cinema is quality of content. [E2]
-- Cinemagoers indicate the key concern about going to cinema is quality of content. [E3]
+- 75% Cinemagoers indicated that the key 55% concern about going to cinema is quality of content [E2]
+- Cinemagoers indicate the key concern about going to cinema is quality of content [E3]
 - Outdoor entertainment, by its very nature, is a luxury item in the budget planning of most Indian families. [E5]
 - A single trip to a theatre for a family of four can cost them most than annual subscription of three OTT apps. [E5]
-- When asked about whether they felt that Hindi films lacked originality in comparison with South and Hollywood, 70% audience agreed with this statement. [E6]
-- Story emerges as the key differentiator for South cinema over Hindi, which is in line with concerns that Hindi cinema faces regarding original and imaginative stories. [E11]
+- When asked about whether they felt that Hindi films lacked originality in comparison with South and Hollywood, 70% audience agreed with this statement, highlighting a core issue the Hindi film industry is currently facing - that of a dearth of original ideas that can capture the audience's imagination. [E6]
 
 ### Creative hypotheses (ideas to test, not facts)
-- Ek aisi kahani jahan ek middle-class parivaar theatre jaane ke liye paise bachata hai, lekin film dekhne ke baad unhe mehsoos hota hai ki content unke paise ke layak nahi tha. [E2] [E5]
-  - *How to test:* Ek chhota survey karein 20 parivaaron mein ki kya woh theatre jaane ki tulna mein OTT subscriptions ko zyada value for money maante hain.
-- Ek comedy series jisme log theatre jaane ke liye bahane dhoondte hain lekin ant mein unhe ehsas hota hai ki unki sabse badi chinta film ki quality hai, na ki ticket ki keemat. [E2] [E5]
-  - *How to test:* Ek 2 minute ka reel banayein jo theatre jaane ki mehngai aur kharab content ke beech ke tanav ko dikhaye aur engagement dekhein.
-- Ek drama jisme ek Hindi film director apni film ki originality badhane ke liye South cinema ki storytelling technique seekhta hai taaki audience wapas theatre mein aayein. [E6] [E11]
-  - *How to test:* Ek short film ka concept pitch karein jo original story par adharit ho aur uska reaction social media par check karein.
+- Ek multiplex manager ki kahani jo darshakon ki quality content ki chinta ko door karne ke liye sirf hit films ke bajaye alag-alag kishton ki chhoti aur acchi films screen karne ka prayas karta hai. [E2] [E3]
+  - *How to test:* Ek chhote cinema hall ya community screening mein do alag-alag tarah ki films (ek badi hit aur ek chhoti content-driven film) dikhayein aur darshakon ka feedback lein.
+- Ek chhote sheher ki family ki kahani jiske paas ek saal ke OTT subscription ke barabar paas ek baar theatre jaane ke paise hain, aur wo yeh decide karte hain ki kya dekhna zyada zaroori hai. [E5]
+  - *How to test:* Ek local community group mein 10-15 parivaaron se poochein ki wo ek saal ke OTT subscription aur ek baar theatre jaane mein se kya chunenge aur kyun.
+- Ek Bollywood screenwriter ki kahani jo South aur Hollywood films se inspired hokar original kahani likhne ki koshish karta hai kyunki 70% darshak Bollywood ki originality par sawal uthate hain. [E6]
+  - *How to test:* Ek short script likhein aur 10-15 Hindi film darshakon ko dikha kar unse poochein ki kya unhe yeh South/Hollywood films se alag aur original lagta hai.
 
 ### Gaps in the evidence
-- Snippets mein ye nahi bataya gaya ki ticket ki exact keemat kya hai ya OTT subscriptions ki exact cost kya hai.
-- Snippets mein ye nahi hai ki audience kis genre ki original stories dekhna chahte hain.
-- Snippets mein piracy ya digital windows ka asar theatre jaane ke faisle par directly nahi samjhaya gaya hai.
+- Theatre jaane ke baare mein darshakon ki umar, sheher-gaon ka vibhajan, aur ticket ki exact keemat jaise vivaran nahi diye gaye hain.
+- Snippets mein yeh nahi bataya gaya ki darshak theatre ke bajaye kya khaas OTT content dekhna pasand karte hain.
 
 ### Sources
 - **[E2]** Stories, scale and impact: Unlocking India's media and entertainment economy, FICCI and EY (2026), page 120. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/documents/ey-stories-scale-and-impact-unlocking-indias-media-and-entertainment-economy.pdf#page=120)
 - **[E3]** The story of film exhibition in India 2025, EY (2025), page 8. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/pdf/ey-the-story-of-film-exhibition-in-india-2025.pdf#page=8)
 - **[E5]** Cinema: Mass entertainment or luxury item?, Ormax Media (2023), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/cinema-mass-entertainment-or-luxury-item.html)
 - **[E6]** Threat from the South: Bollywood's story problem, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/threat-from-the-south-bollywoods-story-problem.html)
-- **[E11]** Threat from the South: Bollywood's story problem, Ormax Media (2024), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/threat-from-the-south-bollywoods-story-problem.html)
 
 <sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
 
@@ -499,10 +470,17 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 
 **Status: Answered**
 
-India's media and entertainment sector reached INR2.78 trillion in 2025 after growing 9% that year.
+India's media and entertainment sector reached INR2.78 trillion in 2025, growing 9% from the previous year.
 
 ### What the reports say
 - The Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion. [E1]
+
+### Creative hypotheses (ideas to test, not facts)
+- Create a documentary series tracing the growth of India's media and entertainment sector to INR2.78 trillion in 2025. [E1]
+  - *How to test:* Publish a short teaser on social media and measure audience engagement and comments to gauge interest before producing the full series.
+
+### Gaps in the evidence
+- The snippets do not provide a breakdown of the INR2.78 trillion total by individual media segment for 2025.
 
 ### Sources
 - **[E1]** Stories, scale and impact: Unlocking India's media and entertainment economy, FICCI and EY (2026), page 12. [link](https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/documents/ey-stories-scale-and-impact-unlocking-indias-media-and-entertainment-economy.pdf#page=12)
@@ -511,20 +489,7 @@ India's media and entertainment sector reached INR2.78 trillion in 2025 after gr
 
 ---
 
-## q16: OTT par log kaunsi web series sabse zyada dekhte hain?
-
-status_ok=False · retrieval_hit=False · same_facts=True · repeatable=True · withheld=0
-
-**Status: Not enough evidence**
-
-The approved reports do not answer this question.
-
-
-<sub>snapshot v1@69df1f44fbb2 · workflow 0.4.0 · prompt answer-v6</sub>
-
----
-
-## q17: भारत में ऑनलाइन वीडियो देखने वाले कुल कितने लोग हैं?
+## q16: भारत में ऑनलाइन वीडियो देखने वाले कुल कितने लोग हैं?
 
 status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · withheld=0
 
@@ -536,15 +501,15 @@ status_ok=True · retrieval_hit=True · same_facts=True · repeatable=True · wi
 - भारत में ऑनलाइन वीडियो देखने वाले दर्शकों की संख्या 2025 में 601.2 मिलियन से बढ़कर 2026 में 664.9 मिलियन हो गई है। [E2]
 
 ### Creative hypotheses (ideas to test, not facts)
-- एक ऐसी कहानी लिखें जो एक छोटे शहर के परिवार के इर्द-गिर्द घूमे, जो 664.9 मिलियन दर्शकों के इस विशाल समूह का हिस्सा है और ऑनलाइन वीडियो के माध्यम से अपने सपनों को पूरा करने की कोशिश कर रहा है। [E2]
-  - *How to test:* छोटे शहरों के 10-15 दर्शकों से बात करके जानें कि वे ऑनलाइन वीडियो का उपयोग कैसे करते हैं और उनकी कहानियों में क्या समानता है।
-- एक वेब सीरीज़ का प्लॉट तैयार करें जो भारत में बढ़ते OTT दर्शकों के बीच कंटेंट की खपत और डिजिटल विभाजन को दर्शाती हो। [E2]
-  - *How to test:* सोशल मीडिया पर एक छोटा पोल चलाकर यह जानें कि दर्शक किस तरह की कहानियों को देखना पसंद करते हैं।
-- एक डॉक्यूमेंट्री का विचार बनाएं जो 2025 से 2026 तक ऑनलाइन वीडियो दर्शकों में आई 11% वृद्धि के सामाजिक प्रभाव को दिखाए। [E2]
-  - *How to test:* स्थानीय स्तर पर कुछ लोगों का इंटरव्यू लेकर देखें कि इंटरनेट और वीडियो प्लेटफॉर्म ने उनके जीवन में क्या बदलाव लाए हैं।
+- एक ऐसी कहानी लिखें जो एक छोटे शहर के परिवार के इर्द-गिर्द घूमे, जो पहली बार अपने घर में इंटरनेट कनेक्शन लगवाकर ऑनलाइन वीडियो की दुनिया से जुड़ता है। [E2]
+  - *How to test:* छोटे शहरों में रहने वाले उन परिवारों से बात करें जिन्होंने हाल ही में इंटरनेट कनेक्शन लगवाया है और जानें कि वे ऑनलाइन वीडियो का उपयोग कैसे करते हैं।
+- एक सीरीज़ बनाएं जो भारत के 44 उन शहरों पर केंद्रित हो जहां दस लाख या उससे अधिक OTT दर्शक हैं, और दिखाए कि डिजिटल मनोरंजन वहां के लोगों के दैनिक जीवन को कैसे प्रभावित करता है। [E2]
+  - *How to test:* इन 44 शहरों में से किसी एक शहर के स्थानीय लोगों का एक छोटा सर्वेक्षण करें ताकि उनके पसंदीदा ऑनलाइन वीडियो प्लेटफॉर्म और देखने की आदतों के बारे में जानकारी मिल सके।
+- एक पात्र की कहानी तैयार करें जो मुफ्त ऑनलाइन वीडियो देखता है और देखता है कि कैसे डिजिटल कंटेंट उसकी आकांक्षाओं और जीवनशैली को बदलता है। [E2]
+  - *How to test:* मुफ्त ऑनलाइन वीडियो देखने वाले दर्शकों के एक छोटे समूह से बात करें ताकि यह समझा जा सके कि यह कंटेंट उनके जीवन को कैसे प्रभावित करता है।
 
 ### Gaps in the evidence
-- रिपोर्ट में यह स्पष्ट नहीं है कि 664.9 मिलियन में कितने लोग केवल मुफ्त वीडियो देखते हैं और कितने भुगतान करने वाले ग्राहक हैं।
+- रिपोर्ट में यह स्पष्ट नहीं किया गया है कि 664.9 मिलियन दर्शकों में कितने लोग केवल मुफ्त वीडियो देखते हैं और कितने पेड़ सब्सक्रिप्शन लेते हैं।
 
 ### Sources
 - **[E2]** The Ormax OTT Audience Report: 2026, Ormax Media (2026), page 1 (public highlights). [link](https://www.ormaxmedia.com/insights/stories/the-ormax-ott-audience-report-2026.html)

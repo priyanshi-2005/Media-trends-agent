@@ -1,6 +1,6 @@
 {
  "processor": {
-  "name": "AMD EPYC 9V74 80-Core Processor",
+  "name": "Intel(R) Xeon(R) 6975P-C",
   "machine": "x86_64",
   "vnni": true
  },
@@ -12,26 +12,26 @@
   "dimensions": 384
  },
  "snapshot": "v1@69df1f44fbb2",
- "model_load_s": 3.6,
- "search_ms_median": 20,
+ "model_load_s": 2.4,
+ "search_ms_median": 17,
  "found": {
   "word": {
    "hi": "2/12",
-   "hing": "6/12",
+   "hing": "4/12",
    "en": "6/12",
-   "all": "14/36"
+   "all": "12/36"
   },
   "full": {
    "hi": "12/12",
    "hing": "6/12",
-   "en": "8/12",
-   "all": "26/36"
+   "en": "6/12",
+   "all": "24/36"
   },
   "english": {
    "hi": "12/12",
    "hing": "9/12",
-   "en": "8/12",
-   "all": "29/36"
+   "en": "6/12",
+   "all": "27/36"
   }
  },
  "questions": [
@@ -41,7 +41,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people in India watch online video?",
+   "english_version": "How many people watch online videos in India?",
    "top_reports": [
     "ormax-ott-2023",
     "ormax-ott-2026",
@@ -60,7 +60,7 @@
     "ormax-right-draft-2023",
     "ormax-ctv-micro-spectrum",
     "ficci-ey-2025",
-    "ficci-ey-2023"
+    "ficci-ey-2026"
    ]
   },
   {
@@ -83,7 +83,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "Are sequel and franchise films still a guarantee of success?",
+   "english_version": "Are sequels and franchise films still a guarantee of success?",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-franchise-reality",
@@ -116,7 +116,7 @@
     "ormax-south-threat",
     "ormax-cinema-habit",
     "ficci-ey-2024",
-    "ficci-ey-2023"
+    "ficci-ey-2026"
    ]
   },
   {
@@ -199,8 +199,8 @@
    "top_reports": [
     "ormax-bo-size-matters",
     "ficci-ey-2025",
-    "ficci-ey-2023",
-    "ormax-franchise-reality"
+    "ficci-ey-2026",
+    "ficci-ey-2023"
    ]
   },
   {
@@ -220,7 +220,7 @@
   {
    "id": "h14",
    "language": "hing",
-   "word": true,
+   "word": false,
    "full": true,
    "english": true,
    "english_version": null,
@@ -265,7 +265,7 @@
    "word": true,
    "full": true,
    "english": true,
-   "english_version": "How much money did Hindi box office earn from South Indian dubbed films?",
+   "english_version": "How much money did South Indian dubbed films earn at the Hindi box office?",
    "top_reports": [
     "ormax-bo-2024",
     "ficci-ey-2026",
@@ -346,7 +346,7 @@
   {
    "id": "h23",
    "language": "hing",
-   "word": true,
+   "word": false,
    "full": true,
    "english": true,
    "english_version": "Has going to the cinema become an expensive hobby for the common man?",
@@ -363,7 +363,7 @@
    "word": false,
    "full": false,
    "english": true,
-   "english_version": "Do people prefer to watch English shows in Hindi?",
+   "english_version": "Do English speakers prefer watching content in Hindi?",
    "top_reports": [
     "ficci-ey-2025",
     "ficci-ey-2026",
@@ -417,8 +417,8 @@
    "id": "h28",
    "language": "en",
    "word": true,
-   "full": true,
-   "english": true,
+   "full": false,
+   "english": false,
    "english_version": null,
    "top_reports": [
     "ficci-ey-2023",
@@ -473,8 +473,8 @@
    "id": "h32",
    "language": "en",
    "word": false,
-   "full": true,
-   "english": true,
+   "full": false,
+   "english": false,
    "english_version": null,
    "top_reports": [
     "ficci-ey-2023",
