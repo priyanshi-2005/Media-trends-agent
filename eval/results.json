@@ -4,9 +4,9 @@
   "errors": 0,
   "status_ok": 13,
   "retrieval_hit": "11/14",
-  "same_facts": 12,
-  "average_fact_overlap": 0.89,
-  "repeatable": 12,
+  "same_facts": 13,
+  "average_fact_overlap": 0.96,
+  "repeatable": 14,
   "same_wording": 3,
   "same_retrieval": 15,
   "degraded_runs": 15
@@ -27,7 +27,7 @@
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 56.8,
+   "seconds": 59.0,
    "runs": [
     {
      "status": "answered",
@@ -64,28 +64,24 @@
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 62.0,
+   "seconds": 69.1,
    "runs": [
     {
      "status": "answered",
      "selected": [
-      "E1.8",
-      "E1.9"
+      "E1.8"
      ],
      "facts": [
-      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising.",
-      "Among ticketing apps, BookMyShow has the highest recall, followed by District."
+      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising."
      ]
     },
     {
      "status": "answered",
      "selected": [
-      "E1.8",
-      "E1.9"
+      "E1.8"
      ],
      "facts": [
-      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising.",
-      "Among ticketing apps, BookMyShow has the highest recall, followed by District."
+      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising."
      ]
     }
    ]
@@ -95,9 +91,9 @@
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": false,
-   "same_facts": false,
-   "fact_overlap": 0.5,
-   "repeatable": false,
+   "same_facts": true,
+   "fact_overlap": 1.0,
+   "repeatable": true,
    "same_wording": false,
    "same_retrieval": true,
    "degraded": true,
@@ -105,7 +101,7 @@
     "ormax-cinema-habit"
    ],
    "withheld": 0,
-   "seconds": 69.0,
+   "seconds": 67.2,
    "runs": [
     {
      "status": "answered",
@@ -115,20 +111,18 @@
      ],
      "facts": [
       "Watching a film in the theatre demands more effort, including multiple steps like coordinating with social groups, identifying showtimes, finding transportation, and incurring a significant expense.",
-      "Theatre-going turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing."
+      "It turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing."
      ]
     },
     {
      "status": "answered",
      "selected": [
-      "E2.10",
       "E7.9",
       "E7.10"
      ],
      "facts": [
-      "With a wide range of alternatives to watch movie content being available, including OTT and linear TV channels, there is very little incentive for an average Indian in the Hindi-speaking markets to visit a movie theatre.",
-      "Additionally, given the social nature of the activity, watching a film in the theatre demands more effort, including multiple steps like coordinating with social groups, identifying showtimes, finding transportation, and incurring a significant expense.",
-      "It's turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing."
+      "Watching a film in the theatre demands more effort, including multiple steps like coordinating with social groups, identifying showtimes, finding transportation, and incurring a significant expense.",
+      "Theatre-going turns out to be a costly and cumbersome activity, compared to free or low-cost entertainment options like television or OTT viewing."
      ]
     }
    ]
@@ -145,56 +139,31 @@
    "same_retrieval": true,
    "degraded": true,
    "cited": [
-    "ormax-ott-2025",
     "ormax-ott-2026"
    ],
    "withheld": 0,
-   "seconds": 75.7,
+   "seconds": 74.8,
    "runs": [
     {
      "status": "answered",
      "selected": [
       "E1.5",
-      "E1.6",
-      "E1.7",
-      "E2.5",
-      "E2.7",
-      "E3.4",
-      "E3.5",
-      "E3.6"
+      "E2.5"
      ],
      "facts": [
       "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 664.9 million in 2026, i.e., a growth of 11% vis-a-vis 2025.",
-      "45% of India’s estimated 2026 population is consuming online video content, up from 41% last year.",
-      "The Connected TV (CTV) audience base has grown from 129.2 million in 2025 to 206.9 million in 2026, i.e., by 60% in a single year.",
-      "India's OTT universe has grown by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026.",
-      "India's CTV (Connected TV) audience base is now at 206.9 million , which is a staggering 60% growth over the 2025 CTV audience base of 129.2 million.",
-      "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 601.2 million in 2025, i.e., a growth of 9.9% vis-a-vis 2024.",
-      "41% of India’s estimated 2025 population is consuming online video content, up from 38% last year.",
-      "The Connected TV (CTV) audience base has grown from 69.7 million in 2024 to 129.2 million in 2025, i.e., by 85% in a single year."
+      "India's OTT universe has grown by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026."
      ]
     },
     {
      "status": "answered",
      "selected": [
       "E1.5",
-      "E1.6",
-      "E1.7",
-      "E2.5",
-      "E2.7",
-      "E3.4",
-      "E3.5",
-      "E3.6"
+      "E2.5"
      ],
      "facts": [
       "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 664.9 million in 2026, i.e., a growth of 11% vis-a-vis 2025.",
-      "45% of India’s estimated 2026 population is consuming online video content, up from 41% last year.",
-      "The Connected TV (CTV) audience base has grown from 129.2 million in 2025 to 206.9 million in 2026, i.e., by 60% in a single year.",
-      "India's OTT universe has grown by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026.",
-      "India's CTV (Connected TV) audience base is now at 206.9 million , which is a staggering 60% growth over the 2025 CTV audience base of 129.2 million.",
-      "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 601.2 million in 2025, i.e., a growth of 9.9% vis-a-vis 2024.",
-      "41% of India’s estimated 2025 population is consuming online video content, up from 38% last year.",
-      "The Connected TV (CTV) audience base has grown from 69.7 million in 2024 to 129.2 million in 2025, i.e., by 85% in a single year."
+      "India's OTT universe has grown by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026."
      ]
     }
    ]
@@ -215,7 +184,7 @@
     "ormax-tobar-2026-types"
    ],
    "withheld": 0,
-   "seconds": 63.2,
+   "seconds": 61.8,
    "runs": [
     {
      "status": "answered",
@@ -224,8 +193,8 @@
       "E2.6"
      ],
      "facts": [
-      "The Hindi edition of Ormax Cine Sense identified five types of movie-goers in India.",
-      "TOBAR 2026 also identifies five types of Hindi movie-goers in India."
+      "The Hindi edition of Ormax Cine Sense identified five types of movie-goers in India, which have been defined in this article.",
+      "TOBAR 2026 also identifies five types of Hindi movie-goers in India, which have been defined in this article."
      ]
     },
     {
@@ -257,13 +226,13 @@
     "ormax-bo-2025"
    ],
    "withheld": 0,
-   "seconds": 77.4,
+   "seconds": 68.6,
    "runs": [
     {
      "status": "answered",
      "selected": [
-      "E2.4",
-      "E3.4"
+      "E3.4",
+      "E4.4"
      ],
      "facts": [
       "Notably, 31% of Hindi cinema’s collections came from dubbed versions of South Indian films.",
@@ -273,12 +242,12 @@
     {
      "status": "answered",
      "selected": [
-      "E2.4",
-      "E3.4"
+      "E3.4",
+      "E4.4"
      ],
      "facts": [
-      "Notably, 31% of Hindi cinema’s collections came from dubbed versions of South Indian films.",
-      "Notably, 93% of Hindi box office collections came from only original Hindi language films, with dependence on dubbed South films dropping from 31% in 2024 to just 7% in 2025"
+      "31% of Hindi cinema’s collections came from dubbed versions of South Indian films.",
+      "93% of Hindi box office collections came from only original Hindi language films, with dependence on dubbed South films dropping from 31% in 2024 to just 7% in 2025"
      ]
     }
    ]
@@ -295,31 +264,36 @@
    "same_retrieval": true,
    "degraded": true,
    "cited": [
+    "ormax-supply-2024",
     "ormax-supply-2025"
    ],
    "withheld": 0,
-   "seconds": 61.9,
+   "seconds": 63.7,
    "runs": [
     {
      "status": "answered",
      "selected": [
       "E1.7",
-      "E2.1"
+      "E2.1",
+      "E5.6"
      ],
      "facts": [
       "Fiction series continue to dominate, with 71% share of streaming originals launched in 2025.",
-      "Fiction series dominate the portfolio of all major platforms in 2025."
+      "Fiction series dominate the portfolio of all major platforms in 2025.",
+      "However, since 2022, fiction series continue to be the dominant format, with about 70% share of OTT originals"
      ]
     },
     {
      "status": "answered",
      "selected": [
       "E1.7",
-      "E2.1"
+      "E2.1",
+      "E5.6"
      ],
      "facts": [
       "Fiction series continue to dominate, with 71% share of streaming originals launched in 2025.",
-      "Fiction series dominate the portfolio of all major platforms in 2025."
+      "Fiction series dominate the portfolio of all major platforms in 2025.",
+      "However, since 2022, fiction series continue to be the dominant format, with about 70% share of OTT originals"
      ]
     }
    ]
@@ -330,8 +304,8 @@
    "status_ok": true,
    "retrieval_hit": true,
    "same_facts": false,
-   "fact_overlap": 0.33,
-   "repeatable": false,
+   "fact_overlap": 0.67,
+   "repeatable": true,
    "same_wording": false,
    "same_retrieval": true,
    "degraded": true,
@@ -339,19 +313,8 @@
     "ormax-ctv-micro-spectrum"
    ],
    "withheld": 0,
-   "seconds": 123.6,
+   "seconds": 64.2,
    "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E2.4",
-      "E2.9"
-     ],
-     "facts": [
-      "Micro Dramas amassed 73.2 million viewers in less than a year of existence in the Indian market.",
-      "Micro Dramas are built for mobile-first, vertical viewing, and optimised for short, high-frequency, individual consumption moments."
-     ]
-    },
     {
      "status": "answered",
      "selected": [
@@ -362,6 +325,19 @@
       "CTV and Micro Dramas are highly contrasting use cases: large-screen, long-form co-viewing vs. mobile-first, short-form, high-frequency viewing.",
       "In parallel, a new content format, Micro Dramas, has rapidly established a meaningful footprint, amassing 73.2 million viewers in less than a year of existence in the Indian market."
      ]
+    },
+    {
+     "status": "answered",
+     "selected": [
+      "E1.5",
+      "E2.4",
+      "E2.9"
+     ],
+     "facts": [
+      "CTV and Micro Dramas are highly contrasting use cases: large-screen, long-form co-viewing vs. mobile-first, short-form, high-frequency viewing.",
+      "In parallel, a new content format, Micro Dramas, has rapidly established a meaningful footprint, amassing 73.2 million viewers in less than a year of existence in the Indian market.",
+      "Micro Dramas, in contrast, are built for mobile-first, vertical viewing, and optimised for short, high-frequency, individual consumption moments."
+     ]
     }
    ]
   },
@@ -370,9 +346,9 @@
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
+   "same_facts": false,
+   "fact_overlap": 0.67,
+   "repeatable": false,
    "same_wording": false,
    "same_retrieval": true,
    "degraded": true,
@@ -380,52 +356,52 @@
     "ipsos-ott-content-selection-2025"
    ],
    "withheld": 0,
-   "seconds": 133.0,
+   "seconds": 84.1,
    "runs": [
     {
      "status": "answered",
      "selected": [
       "E2.1",
-      "E2.4",
-      "E2.5",
-      "E6.7",
-      "E6.9",
-      "E6.10",
+      "E2.8",
+      "E2.9",
+      "E2.10",
+      "E2.11",
+      "E2.12",
       "E6.11",
       "E6.12"
      ],
      "facts": [
       "18% of viewers make OTT selections based on the actors involved.",
-      "The director and production house play a crucial role in shaping viewer expectations.",
-      "Social media influencers transitioning into OTT content is rapidly gaining traction, capturing audience attention.",
-      "39% of viewers base their content choices on recommendations from friends, family, and influencers.",
-      "Reviews from friends/family/influencers 39",
-      "Promo (Video trailers, Ads) 33",
-      "Overall popularity of the show 19",
-      "Number of episodes 18"
+      "A viewer always prefers to watch a series with familiar actors who have delivered good shows in the past.",
+      "A 48-year-old male from Bareily says past performance gives him confidence to watch new shows.",
+      "The director and production house play a crucial role in shaping viewer expectations beyond the cast.",
+      "Promotional campaigns frequently emphasize phrases like \"From the makers of XXX,\" capitalizing on brand recognition and reputation of established studios.",
+      "Viewers often develop loyalty towards certain production houses, trusting their ability to consistently deliver high-quality content.",
+      "Reviews from friends/family/influencers 39, Promo (Video trailers, Ads) 33, Storyline 29, Overall popularity of the show 19, Actors 18, Number of episodes 18, Country of origin 17, Genre (Action/Thriller/Family/Historical, etc.) 17, Content advisory for Adults only / wider age group 15, Personalized recommendations from OTT platform 15, Continuation with previous season 15, Director / Production house 14, IMDB ratings 12, Show location Setting 12, Any other 2.",
+      "39% of viewers base their content choices on recommendations from friends, family, and influencers."
      ]
     },
     {
      "status": "answered",
      "selected": [
       "E2.1",
-      "E2.4",
-      "E2.5",
-      "E6.7",
-      "E6.9",
-      "E6.10",
-      "E6.11",
-      "E6.12"
+      "E2.8",
+      "E2.9",
+      "E2.10",
+      "E2.11",
+      "E2.12",
+      "E6.5",
+      "E6.6"
      ],
      "facts": [
-      "18% of viewers make OTT selections based on the actors involved.",
+      "18% of viewers make selections based on the actors involved.",
+      "A viewer always prefers to watch a series which has familiar actors who have delivered good shows in the past.",
+      "A 48-year-old male from Bareily says past performance gives him confidence to watch new shows.",
       "The director and production house play a crucial role in shaping viewer expectations.",
-      "Social media influencers are transitioning into OTT content, capturing audience attention.",
+      "Promotional campaigns frequently emphasize phrases like \"From the makers of XXX,\" capitalizing on brand recognition and reputation of established studios.",
+      "Viewers often develop a sense of loyalty towards certain production houses, trusting their ability to consistently deliver high-quality content.",
       "39% of viewers base their content choices on recommendations from friends, family, and influencers.",
-      "Reviews from friends/family/influencers 39",
-      "Promo (Video trailers, Ads) 33",
-      "Overall popularity of the show 19",
-      "Number of episodes 18"
+      "Social influence plays a powerful role in content discovery."
      ]
     }
    ]
@@ -443,7 +419,7 @@
    "degraded": true,
    "cited": [],
    "withheld": 0,
-   "seconds": 45.2,
+   "seconds": 52.0,
    "runs": [
     {
      "status": "insufficient_evidence",
@@ -462,9 +438,9 @@
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
-   "same_facts": false,
-   "fact_overlap": 0.5,
-   "repeatable": false,
+   "same_facts": true,
+   "fact_overlap": 1.0,
+   "repeatable": true,
    "same_wording": false,
    "same_retrieval": true,
    "degraded": true,
@@ -474,35 +450,31 @@
     "ormax-isolation-inclusion"
    ],
    "withheld": 0,
-   "seconds": 66.3,
+   "seconds": 96.4,
    "runs": [
     {
      "status": "answered",
      "selected": [
-      "E1.1",
-      "E6.1",
+      "E2.9",
       "E6.6",
-      "E8.14"
+      "E7.14"
      ],
      "facts": [
-      "Connected TV devices to watch streaming video increased from 32 million to 46 million during the last two years, and 66% of connected TV viewers watch streaming content with other family members.",
-      "The pace at which Connected TV consumption can grow will determine how pay streaming can move towards collective consumption.",
-      "Within the existing SVOD audience base, growth in co-viewing, fuelled by higher usage of Connected TV sets, will compel leading SVOD platforms to rethink their content and marketing strategies to make them more age and family-inclusive.",
+      "36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members.",
+      "Within the existing SVOD audience base, the growth in co-viewing, fuelled by higher usage of Connected TV sets, will compel leading SVOD platforms to rethink their content and marketing strategies, to make them more age and family-inclusive.",
       "One CTV impression reaches an average of 2.5 people, creating a household reach multiplier."
      ]
     },
     {
      "status": "answered",
      "selected": [
-      "E1.1",
-      "E6.1",
+      "E2.9",
       "E6.6",
-      "E8.14"
+      "E7.14"
      ],
      "facts": [
-      "Connected TV devices to watch streaming video increased from 32 million to 46 million during the last two years.",
-      "The pace at which Connected TV consumption can grow will determine how pay streaming can move towards collective consumption.",
-      "Growth in co-viewing, fuelled by higher usage of Connected TV sets, will compel leading SVOD platforms to rethink their content and marketing strategies to make them more age and family-inclusive.",
+      "36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members.",
+      "But within the existing SVOD audience base, the growth in co-viewing, fuelled by higher usage of Connected TV sets, will compel leading SVOD platforms to rethink their content and marketing strategies, to make them more age and family-inclusive.",
       "One CTV impression reaches an average of 2.5 people, creating a household reach multiplier."
      ]
     }
@@ -521,7 +493,7 @@
    "degraded": true,
    "cited": [],
    "withheld": 0,
-   "seconds": 46.0,
+   "seconds": 45.4,
    "runs": [
     {
      "status": "insufficient_evidence",
@@ -552,22 +524,22 @@
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 86.5,
+   "seconds": 85.6,
    "runs": [
     {
      "status": "answered",
      "selected": [
-      "E3.10",
-      "E3.11",
-      "E6.5",
-      "E6.6",
-      "E6.7",
+      "E2.10",
+      "E2.11",
+      "E5.6",
+      "E5.7",
+      "E5.8",
       "E7.11"
      ],
      "facts": [
-      "OTT aur linear TV channels jaise bahut saare options available hone ki wajah se Hindi-speaking markets ke average Indian ke liye movie theatre jaane ka bahut kam incentive hai.",
-      "Ek baar habit toot jaane ke baad use wapas laana mushkil hai.",
-      "70% Hindi theatre-going audience ka maanna hai ki Hindi films South aur Hollywood films ke muqable originality mein kam hain.",
+      "OTT aur linear TV channels jaise wide range of alternatives ke karan, Hindi-speaking markets ke average Indian ke liye movie theatre jaane ka bahut kam incentive milta hai.",
+      "Ek baar habit toot jaane ke baad, use dobara wapas lana mushkil hai.",
+      "70% Hindi theatre-going audience ka maanna hai ki Hindi films South aur Hollywood films ki tulna mein originality mein kam hain.",
       "Sirf 11% Hindi theatre-going audience ka maanna hai ki Hindi films South films se behtar hain, jabki 46% ne mehsoos kiya ki South films behtar hain, aur baaki ne dono ko equally good paya.",
       "South films ki behtar stories ki perception, South films ki preference ke liye sabse mazboot reason hai.",
       "Movie theatres mein overpriced F&B, movie-going ki higher incidence ko rokne wala sabse bada barrier hai, high ticket prices se bhi zyada."
@@ -576,20 +548,20 @@
     {
      "status": "answered",
      "selected": [
-      "E3.10",
-      "E3.11",
-      "E6.5",
-      "E6.6",
-      "E6.7",
+      "E2.10",
+      "E2.11",
+      "E5.6",
+      "E5.7",
+      "E5.8",
       "E7.11"
      ],
      "facts": [
-      "OTT aur linear TV channels jaise bahut se options available hone ki wajah se Hindi-speaking markets mein average Indian ke liye theatre jaane ka bahut kam incentive hai.",
-      "Ek baar habit toot jaane ke baad use wapas laana mushkil hai.",
-      "70% Hindi theatre-going audience ka maanna hai ki Hindi films South aur Hollywood films ke muqable originality mein kam hain.",
-      "Sirf 11% Hindi theatre-going audience ka maanna hai ki Hindi films South films se behtar hain, jabki 46% ne mehsoos kiya ki South films behtar hain, aur baaki ne dono ko barabar samjha.",
-      "South films ki behtar stories hone ki perception, South films ko Hindi films par tarjeeh dene ka sabse mazboot reason hai.",
-      "Movie theatres mein overpriced F&B, movie-going ki higher incidence ko rokne wala sabse bada barrier hai, high ticket prices se bhi zyada."
+      "With a wide range of alternatives to watch movie content being available, including OTT and linear TV channels, there is very little incentive for an average Indian in the Hindi-speaking markets to visit a movie theatre.",
+      "And once the habit is broken, it is a tough ask to reinstate it.",
+      "70% Hindi theatre-going audience believe that Hindi films lack in originality in comparison with South and Hollywood films",
+      "Only 11% Hindi theatre-going audience believe that Hindi films are better than South films, while 46% felt that South films are superior, with the remaining finding both equally good",
+      "The perception that South films have better stories is the strongest reason for preference of South films over those in Hindi.",
+      "Overpriced F&B at movie theatres is the biggest barrier that prevents higher incidence of movie-going, even more than high ticket prices."
      ]
     }
    ]
@@ -607,7 +579,7 @@
    "degraded": true,
    "cited": [],
    "withheld": 0,
-   "seconds": 106.3,
+   "seconds": 45.1,
    "runs": [
     {
      "status": "insufficient_evidence",
@@ -636,12 +608,12 @@
     "ficci-ey-2026"
    ],
    "withheld": 0,
-   "seconds": 55.5,
+   "seconds": 52.6,
    "runs": [
     {
      "status": "answered",
      "selected": [
-      "E6.1"
+      "E7.1"
      ],
      "facts": [
       "Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion"
@@ -650,10 +622,10 @@
     {
      "status": "answered",
      "selected": [
-      "E6.1"
+      "E7.1"
      ],
      "facts": [
-      "Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion."
+      "Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion"
      ]
     }
    ]
