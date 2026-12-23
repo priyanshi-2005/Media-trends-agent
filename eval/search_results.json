@@ -11,21 +11,21 @@
   "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
   "dimensions": 384
  },
- "snapshot": "v1@f7a4b746107e",
- "model_load_s": 4.0,
+ "snapshot": "v1@69df1f44fbb2",
+ "model_load_s": 5.3,
  "search_ms_median": 10,
  "found": {
   "word": {
-   "hi": "1/12",
-   "hing": "3/12",
-   "en": "2/12",
-   "all": "6/36"
+   "hi": "2/12",
+   "hing": "4/12",
+   "en": "6/12",
+   "all": "12/36"
   },
   "full": {
-   "hi": "2/12",
-   "hing": "3/12",
-   "en": "2/12",
-   "all": "7/36"
+   "hi": "12/12",
+   "hing": "6/12",
+   "en": "6/12",
+   "all": "24/36"
   }
  },
  "questions": [
@@ -33,84 +33,84 @@
    "id": "h01",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
+    "ormax-ott-2023",
     "ficci-ey-2023",
     "ficci-ey-2024",
-    "ficci-ey-2025",
-    "ficci-ey-2026"
+    "ormax-avod-rise"
    ]
   },
   {
    "id": "h02",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
+    "ormax-right-draft-2023",
+    "ormax-ctv-micro-spectrum",
     "ficci-ey-2025",
-    "ficci-ey-2023",
-    "ficci-ey-2024",
-    "ficci-ey-2026"
+    "ficci-ey-2023"
    ]
   },
   {
    "id": "h03",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
-    "ficci-ey-2023",
-    "ficci-ey-2026",
-    "ficci-ey-2025",
-    "ficci-ey-2024"
+    "ormax-owomaniya-2023",
+    "ormax-owomaniya-2025",
+    "ormax-right-draft-2026",
+    "ficci-ey-2023"
    ]
   },
   {
    "id": "h04",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
     "ficci-ey-2026",
-    "ficci-ey-2024",
-    "ficci-ey-2025",
-    "ficci-ey-2023"
+    "ormax-franchise-reality",
+    "ormax-bo-size-matters",
+    "ficci-ey-2024"
    ]
   },
   {
    "id": "h05",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
+    "ormax-kdramas",
     "ficci-ey-2023",
-    "ey-film-exhibition-2025",
-    "ficci-ey-2025",
-    "ficci-ey-2026"
+    "ormax-ctv-micro-spectrum",
+    "ey-film-exhibition-2025"
    ]
   },
   {
    "id": "h06",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
+    "ormax-south-threat",
+    "ormax-cinema-habit",
     "ficci-ey-2024",
-    "ficci-ey-2023",
-    "ficci-ey-2025",
-    "ficci-ey-2026"
+    "ficci-ey-2023"
    ]
   },
   {
    "id": "h07",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
-    "ey-film-exhibition-2025",
-    "ficci-ey-2023",
-    "ficci-ey-2026",
-    "ficci-ey-2025"
+    "ormax-cinema-luxury",
+    "ormax-cinema-habit",
+    "ormax-sizing-cinema-2023",
+    "ey-film-exhibition-2025"
    ]
   },
   {
@@ -129,24 +129,24 @@
    "id": "h09",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
     "ipsos-ott-content-selection-2025",
-    "ficci-ey-2026",
-    "ficci-ey-2023",
-    "ficci-ey-2025"
+    "ormax-cinema-luxury",
+    "ormax-isolation-inclusion",
+    "ormax-accompaniment-2024"
    ]
   },
   {
    "id": "h10",
    "language": "hi",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
+    "ormax-bo-2025",
     "ficci-ey-2026",
-    "ficci-ey-2024",
-    "ficci-ey-2025",
-    "ficci-ey-2023"
+    "ormax-bo-2024",
+    "ormax-bo-long-tail"
    ]
   },
   {
@@ -165,12 +165,12 @@
    "id": "h12",
    "language": "hi",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
+    "ormax-bo-size-matters",
     "ficci-ey-2025",
     "ficci-ey-2023",
-    "ficci-ey-2024",
-    "ficci-ey-2026"
+    "ormax-franchise-reality"
    ]
   },
   {
@@ -188,7 +188,7 @@
   {
    "id": "h14",
    "language": "hing",
-   "word": true,
+   "word": false,
    "full": true,
    "top_reports": [
     "ficci-ey-2026",
@@ -203,10 +203,10 @@
    "word": false,
    "full": false,
    "top_reports": [
-    "ipsos-ott-content-selection-2025",
-    "ficci-ey-2026",
+    "ormax-ott-2023",
+    "ormax-ott-linear-venn",
     "ficci-ey-2023",
-    "ficci-ey-2025"
+    "ficci-ey-2026"
    ]
   },
   {
@@ -215,70 +215,70 @@
    "word": false,
    "full": false,
    "top_reports": [
+    "ormax-ott-2023",
     "ficci-ey-2026",
-    "ficci-ey-2023",
     "ficci-ey-2024",
-    "ficci-ey-2025"
+    "ormax-owomaniya-2023"
    ]
   },
   {
    "id": "h17",
    "language": "hing",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
+    "ormax-bo-2024",
     "ficci-ey-2026",
     "ficci-ey-2025",
-    "ficci-ey-2023",
-    "ficci-ey-2024"
+    "ficci-ey-2023"
    ]
   },
   {
    "id": "h18",
    "language": "hing",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
-    "ficci-ey-2023",
-    "ficci-ey-2026",
+    "ormax-ott-linear-venn",
+    "ormax-supply-2025",
     "ipsos-ott-content-selection-2025",
-    "ficci-ey-2025"
+    "ficci-ey-2026"
    ]
   },
   {
    "id": "h19",
    "language": "hing",
-   "word": false,
+   "word": true,
    "full": false,
    "top_reports": [
     "ficci-ey-2023",
     "ficci-ey-2026",
     "kpmg-film-city-2025",
-    "ficci-ey-2024"
+    "ormax-bo-2025"
    ]
   },
   {
    "id": "h20",
    "language": "hing",
-   "word": true,
+   "word": false,
    "full": true,
    "top_reports": [
     "ey-film-exhibition-2025",
-    "ficci-ey-2024",
-    "ficci-ey-2023",
-    "ficci-ey-2026"
+    "ormax-cinema-habit",
+    "ficci-ey-2026",
+    "ficci-ey-2024"
    ]
   },
   {
    "id": "h21",
    "language": "hing",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
+    "ormax-dhurandhar-venn",
     "ficci-ey-2026",
-    "ficci-ey-2023",
-    "ficci-ey-2024",
-    "ficci-ey-2025"
+    "ormax-franchise-reality",
+    "ficci-ey-2023"
    ]
   },
   {
@@ -287,16 +287,16 @@
    "word": false,
    "full": false,
    "top_reports": [
-    "ipsos-ott-content-selection-2025",
-    "ficci-ey-2023",
-    "ficci-ey-2025",
-    "ficci-ey-2024"
+    "ormax-supply-2024",
+    "ormax-originals-2024",
+    "ormax-originals-2023",
+    "ormax-isolation-inclusion"
    ]
   },
   {
    "id": "h23",
    "language": "hing",
-   "word": true,
+   "word": false,
    "full": true,
    "top_reports": [
     "ey-film-exhibition-2025",
@@ -323,22 +323,22 @@
    "word": false,
    "full": false,
    "top_reports": [
-    "ficci-ey-2023",
+    "ormax-bo-long-tail",
     "ipsos-ott-content-selection-2025",
-    "ficci-ey-2025",
-    "ey-film-exhibition-2025"
+    "ficci-ey-2023",
+    "ficci-ey-2025"
    ]
   },
   {
    "id": "h26",
    "language": "en",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
+    "ormax-dhurandhar-venn",
+    "ormax-cinema-luxury",
     "ficci-ey-2025",
-    "ey-film-exhibition-2025",
-    "ficci-ey-2023",
-    "ficci-ey-2026"
+    "ey-film-exhibition-2025"
    ]
   },
   {
@@ -347,16 +347,16 @@
    "word": false,
    "full": false,
    "top_reports": [
+    "ormax-cinema-luxury",
     "ey-film-exhibition-2025",
     "ficci-ey-2026",
-    "ficci-ey-2025",
-    "ficci-ey-2023"
+    "ficci-ey-2025"
    ]
   },
   {
    "id": "h28",
    "language": "en",
-   "word": false,
+   "word": true,
    "full": false,
    "top_reports": [
     "ficci-ey-2023",
@@ -372,19 +372,19 @@
    "full": true,
    "top_reports": [
     "ipsos-ott-content-selection-2025",
-    "ficci-ey-2025",
     "ficci-ey-2026",
-    "ficci-ey-2023"
+    "ficci-ey-2024",
+    "ormax-cinema-habit"
    ]
   },
   {
    "id": "h30",
    "language": "en",
    "word": false,
-   "full": false,
+   "full": true,
    "top_reports": [
-    "ficci-ey-2025",
     "ficci-ey-2026",
+    "ficci-ey-2025",
     "ficci-ey-2023",
     "ficci-ey-2024"
    ]
@@ -395,10 +395,10 @@
    "word": false,
    "full": false,
    "top_reports": [
-    "ficci-ey-2024",
-    "ficci-ey-2026",
-    "ey-film-exhibition-2025",
-    "ficci-ey-2025"
+    "ormax-accompaniment-2024",
+    "ormax-cinema-habit",
+    "ormax-south-threat",
+    "ormax-sizing-cinema-2022"
    ]
   },
   {
@@ -410,7 +410,7 @@
     "ficci-ey-2023",
     "ipsos-ott-content-selection-2025",
     "ficci-ey-2026",
-    "ficci-ey-2025"
+    "ormax-bo-long-tail"
    ]
   },
   {
@@ -420,21 +420,21 @@
    "full": true,
    "top_reports": [
     "ey-film-exhibition-2025",
-    "ficci-ey-2023",
+    "ficci-ey-2024",
     "ficci-ey-2025",
-    "ficci-ey-2024"
+    "ficci-ey-2026"
    ]
   },
   {
    "id": "h34",
    "language": "en",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
     "ficci-ey-2026",
-    "ficci-ey-2023",
-    "ficci-ey-2024",
-    "ficci-ey-2025"
+    "ormax-ctv-micro-spectrum",
+    "ormax-isolation-inclusion",
+    "ficci-ey-2023"
    ]
   },
   {
@@ -444,21 +444,21 @@
    "full": false,
    "top_reports": [
     "ficci-ey-2025",
-    "ficci-ey-2026",
+    "ormax-dhurandhar-venn",
     "ficci-ey-2023",
-    "ey-film-exhibition-2025"
+    "ormax-bo-long-tail"
    ]
   },
   {
    "id": "h36",
    "language": "en",
-   "word": false,
-   "full": false,
+   "word": true,
+   "full": true,
    "top_reports": [
-    "ficci-ey-2023",
-    "ficci-ey-2025",
-    "ficci-ey-2024",
-    "ey-film-exhibition-2025"
+    "ormax-sizing-cinema-2023",
+    "ormax-bo-10k-2022",
+    "ormax-sizing-cinema-2022",
+    "ormax-bo-size-matters"
    ]
   }
  ]
