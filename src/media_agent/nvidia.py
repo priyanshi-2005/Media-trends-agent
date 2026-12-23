@@ -50,7 +50,7 @@ class _DiskCache:
 
 
 class NvidiaClient:
-    def __init__(self, api_key: str | None = None):
+    def __init__(self, api_key: str | None = None, cache_path=None):
         from openai import OpenAI
 
         self.cfg = settings()["nvidia"]
@@ -59,7 +59,8 @@ class NvidiaClient:
             raise RuntimeError("NVIDIA_API_KEY is not set. Add it to .env or your Space/Actions secrets.")
         self.client = OpenAI(api_key=self.api_key, base_url=self.cfg["base_url"],
                              timeout=self.cfg["timeout_s"], max_retries=self.cfg["max_retries"])
-        self.cache = _DiskCache(CACHE_DIR / "nvidia_cache.sqlite")
+        self._last_chat = 0.0
+        self.cache = _DiskCache(cache_path or CACHE_DIR / "nvidia_cache.sqlite")
 
     # ---------- embeddings ----------
     def embed(self, texts: list[str], input_type: str) -> np.ndarray:
@@ -134,6 +135,9 @@ class NvidiaClient:
             extra = {**kwargs.pop("extra_body", {}), **self._thinking_body()}
             if extra:
                 kwargs["extra_body"] = extra
+            wait = self._last_chat + self.cfg.get("min_seconds_between_calls", 1.6) - time.monotonic()
+            time.sleep(max(0.0, wait))      # free tier: ~40 requests/min
+            self._last_chat = time.monotonic()
             resp = self.client.chat.completions.create(
                 model=model,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],

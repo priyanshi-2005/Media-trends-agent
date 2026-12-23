@@ -14,9 +14,10 @@ FIX = Path(__file__).parent / "fixtures"
 class FakeLLM:
     """Deterministic stand-in for NVIDIA Build so tests need no key or network."""
 
-    def __init__(self, answer=None):
-        self.answer = answer
-        self.chat_calls = 0
+    def __init__(self, pick=None, write=None):
+        self.pick = pick        # list of picks, used in turn: (coverage, [words the snippet must contain])
+        self.write = write      # function: {snippet_id: snippet text} -> the written answer
+        self.pick_calls = self.write_calls = 0
 
     def embed(self, texts, input_type):
         out = np.zeros((len(texts), 64), dtype=np.float32)
@@ -30,8 +31,15 @@ class FakeLLM:
         return [float(len(q & set(re.findall(r"\w+", p.lower())))) for p in passages]
 
     def chat_json(self, system, user, schema):
-        self.chat_calls += 1
-        return self.answer(user) if callable(self.answer) else self.answer
+        if "snippet_ids" in schema["properties"]:
+            coverage, words = self.pick[self.pick_calls % len(self.pick)]
+            self.pick_calls += 1
+            lines = re.findall(r"^\[(E\d+\.\d+)\] (.*)$", user, flags=re.M)
+            return {"coverage": coverage, "snippet_ids": [i for i, text in lines if any(w in text for w in words)]}
+        self.write_calls += 1
+        chosen = schema["properties"]["facts"]["required"]
+        texts = dict(re.findall(r"^\[(E\d+\.\d+)\] (.*)$", user, flags=re.M))
+        return self.write({i: texts[i] for i in chosen})
 
 
 @pytest.fixture

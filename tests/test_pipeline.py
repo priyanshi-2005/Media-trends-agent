@@ -46,42 +46,63 @@ def test_validator_blocks_invented_numbers_and_ids(snap):
     assert len(withheld) == 4
 
 
-def good_answer(user):
-    return {"summary": "Crime thrillers lead among Tier 2 Hindi OTT series viewers.",
-            "claims": [
-                {"text": "61 percent of Tier 2 viewers named crime thrillers their favourite genre.", "type": "fact", "evidence_ids": ["E1"], "how_to_test": ""},
-                {"text": "Family drama is at 50 percent.", "type": "fact", "evidence_ids": ["E1"], "how_to_test": ""},
-                {"text": "A crime thriller set in a Tier 2 city could land well.", "type": "creative_hypothesis", "evidence_ids": ["E1"], "how_to_test": "Test two loglines with 50 Tier 2 viewers."},
-            ], "gaps": []}
+CRIME, DRAMA = "61 percent", "34 percent"       # words that identify two snippets in the fixture report
+
+
+def write_up(chosen, facts=None):
+    """A writer that copies each chosen snippet, unless `facts` overrides one by its key words."""
+    texts = {i: next((new for word, new in (facts or {}).items() if word in t), t) for i, t in chosen.items()}
+    return {"facts": texts, "summary": "Crime thrillers lead.", "gaps": [],
+            "ideas": [{"text": "A crime thriller set in a Tier 2 city.", "based_on": [next(iter(chosen))],
+                       "how_to_test": "Test two loglines with 50 Tier 2 viewers."}]}
+
+
+def make_agent(snap, tmp_path, llm):
+    return Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "answers.sqlite"))
 
 
 def test_agent_end_to_end_and_cache(snap, tmp_path):
-    llm = FakeLLM(good_answer)
-    agent = Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "ans.sqlite"))
+    llm = FakeLLM(pick=[("direct", [CRIME, DRAMA])], write=write_up)
+    agent = make_agent(snap, tmp_path, llm)
     a1 = agent.ask(Q)
-    assert a1.status == "partial"                         # the invented 50 percent was withheld
-    assert [c.text for c in a1.claims][0].startswith("61 percent")
-    assert a1.withheld[0]["reason"].startswith("numbers not found")
+    assert a1.status == "answered"
+    facts = [c for c in a1.claims if c.type == "fact"]
+    assert [w for c in facts for w in (CRIME, DRAMA) if w in c.text] == [CRIME, DRAMA]
+    assert all(c.evidence_ids == ["E1"] for c in facts)           # attached by code, not by the model
     assert a1.evidence[0].page == 2
+    assert (llm.pick_calls, llm.write_calls) == (2, 1)            # two identical picks: no third needed
     a2 = agent.ask(Q.model_copy(update={"question": "  Which genres do Hindi OTT series viewers in Tier 2 cities   prefer? "}))
-    assert a2.from_cache and llm.chat_calls == 1
+    assert a2.from_cache and llm.write_calls == 1
     assert a1.model_dump(exclude={"from_cache"}) == a2.model_dump(exclude={"from_cache"})
     md = render_markdown(a1)
     assert "page 2" in md and "How to test" in md
 
 
+def test_vote_ignores_a_pick_made_only_once(snap, tmp_path):
+    picks = [("direct", [CRIME, DRAMA]), ("direct", [CRIME]), ("partial", [CRIME])]
+    ans1 = make_agent(snap, tmp_path / "1", FakeLLM(pick=picks, write=write_up)).ask(Q)
+    ans2 = make_agent(snap, tmp_path / "2", FakeLLM(pick=picks[::-1], write=write_up)).ask(Q)
+    assert ans1.selected == ans2.selected and len(ans1.selected) == 1
+    assert ans1.status == ans2.status == "answered"
+
+
+def test_invented_number_is_withheld(snap, tmp_path):
+    llm = FakeLLM(pick=[("direct", [CRIME, DRAMA])], write=lambda c: write_up(c, {DRAMA: "Family drama is at 50 percent."}))
+    ans = make_agent(snap, tmp_path, llm).ask(Q)
+    assert ans.status == "partial"
+    assert ans.withheld[0]["reason"].startswith("numbers not found")
+
+
 def test_short_question_asks_for_clarification(snap, tmp_path):
-    agent = Agent(llm=FakeLLM(good_answer), snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
-    assert agent.ask(Brief(question="genres?")).status == "needs_clarification"
+    assert make_agent(snap, tmp_path, FakeLLM()).ask(Brief(question="genres?")).status == "needs_clarification"
 
 
 def test_all_claims_unverified_means_insufficient(snap, tmp_path):
-    bad = {"summary": "x", "claims": [{"text": "99 percent love horror.", "type": "fact", "evidence_ids": ["E1"], "how_to_test": ""}], "gaps": []}
-    llm = FakeLLM(bad)
-    agent = Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
-    ans = agent.ask(Q)
-    assert ans.status == "insufficient_evidence"
-    assert llm.chat_calls == 2          # one bounded retry with feedback, then stop
+    def bad(chosen):
+        return {**write_up(chosen, {CRIME: "99 percent love horror."}), "ideas": []}
+    llm = FakeLLM(pick=[("direct", [CRIME])], write=bad)
+    assert make_agent(snap, tmp_path, llm).ask(Q).status == "insufficient_evidence"
+    assert llm.write_calls == 2          # one bounded retry with feedback, then stop
 
 
 def test_web_page_footer_is_removed():
@@ -101,17 +122,31 @@ def test_split_respects_line_boundaries():
 
 
 def test_off_topic_evidence_means_insufficient(snap, tmp_path):
-    # The model says the passages don't answer the main question: show no claims, even cited ones.
-    off = {**good_answer(""), "coverage": "none"}
-    agent = Agent(llm=FakeLLM(off), snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
-    ans = agent.ask(Q)
-    assert ans.status == "insufficient_evidence" and ans.claims == []
+    # The model says the passages don't answer the main question: nothing is written up.
+    llm = FakeLLM(pick=[("none", [CRIME])], write=write_up)
+    ans = make_agent(snap, tmp_path, llm).ask(Q)
+    assert ans.status == "insufficient_evidence" and ans.claims == [] and llm.write_calls == 0
 
 
 def test_partial_coverage_is_marked_partial(snap, tmp_path):
-    part = {**good_answer(""), "coverage": "partial"}
-    agent = Agent(llm=FakeLLM(part), snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
-    assert agent.ask(Q).status == "partial"
+    llm = FakeLLM(pick=[("partial", [CRIME])], write=write_up)
+    assert make_agent(snap, tmp_path, llm).ask(Q).status == "partial"
+
+
+def test_snippets_are_short_numbered_and_not_repeated():
+    from media_agent.schemas import Evidence
+    from media_agent.snippets import MAX_CHARS, split_evidence
+    base = dict(report_id="r", title="t", publisher="p", year=2025, page=1, score=1.0)
+    web = Evidence(evidence_id="E1", chunk_id="r:p1:0", url="https://x.org/a.html", **base,
+                   text="Summary\n45% of people watch online video\n45% of people watch online video\n"
+                        "Paid plans grew by 16% this year. Connected TV grew by 60% in a year.")
+    pdf = Evidence(evidence_id="E2", chunk_id="r:p1:1", url="https://x.org/a.pdf", **base,
+                   text="Audiences under 30 bring in\n57 percent of the box office.\n\n" + "word " * 200)
+    out = split_evidence([web, pdf])
+    assert [s.text for s in out[:3]] == ["45% of people watch online video", "Paid plans grew by 16% this year.",
+                                         "Connected TV grew by 60% in a year."]
+    assert out[3].snippet_id == "E2.1" and out[3].text == "Audiences under 30 bring in 57 percent of the box office."
+    assert all(len(s.text) <= MAX_CHARS for s in out)
 
 
 def test_answer_language_is_decided_in_code():
@@ -144,11 +179,11 @@ class DownLLM(FakeLLM):
 
 
 def test_agent_keeps_working_when_search_services_are_down(snap, tmp_path):
-    llm = DownLLM(good_answer)
-    agent = Agent(llm=llm, snapshot=snap, answer_cache=_DiskCache(tmp_path / "a.sqlite"))
+    llm = DownLLM(pick=[("direct", [CRIME])], write=write_up)
+    agent = make_agent(snap, tmp_path, llm)
     ans = agent.ask(Q)
-    assert ans.status in ("answered", "partial")
+    assert ans.status == "answered"
     assert any("meaning search skipped" in n for n in ans.notes) and any("reranking skipped" in n for n in ans.notes)
     assert "Note:" in render_markdown(ans)
     agent.ask(Q)
-    assert llm.chat_calls == 2   # degraded answers are not saved, so the second ask runs again
+    assert llm.write_calls == 2   # degraded answers are not saved, so the second ask runs again

@@ -1,6 +1,5 @@
 """Streamlit web page for the agent (used on Streamlit Community Cloud).
 
-The agent code is the same as app.py; only the page is different.
 Set NVIDIA_API_KEY in the app's Settings > Secrets.
 """
 import os

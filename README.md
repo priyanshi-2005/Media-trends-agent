@@ -31,7 +31,7 @@ It refuses to guess. If the library doesn't cover a question, it says so instead
 | Promise | How the code keeps it |
 |---|---|
 | **Source-backed** | Every factual claim must cite a retrieved page. Code checks that every number in the claim appears on that page. Claims that fail are withheld and shown as withheld. |
-| **Repeatable** | Same question + same library + same settings → same evidence, same citations in the same order. Verified answers are saved and returned word for word on a repeat. |
+| **Repeatable** | Verified answers are saved and returned word for word when the same question is asked again on the same library and settings. A fresh answer can still vary a little, because hosted models do. To limit that, the model picks report sentences several times and code keeps the majority. `eval/results.md` shows how often two fresh runs agree. |
 | **Honest about weak evidence** | Each source is tagged `full_pdf`, `public_highlights` or `secondary`, and the answer shows which kind it used. |
 
 ---
@@ -60,9 +60,11 @@ flowchart LR
   B -->|seen before| F[finish]
   B --> R[retrieve]
   R -->|too little evidence| F
-  R --> G[generate]
-  G --> V[validate]
-  V -->|nothing verified, retry once| G
+  R --> S[select]
+  S -->|nothing answers it| F
+  S --> W[write]
+  W --> V[validate]
+  V -->|nothing verified, retry once| W
   V --> F
 ```
 
@@ -71,7 +73,8 @@ flowchart LR
 | `check_brief` | Python | Cleans up the question and makes a fingerprint of everything that could change the answer. |
 | `cache_lookup` | SQLite | If this exact question was answered before on the same library and settings, returns the saved answer. |
 | `retrieve` | BM25 + embeddings + **NVIDIA `nemotron-3.5-rerank-1b`** | Finds pages two ways and merges the lists by rank. A reranker model then re-scores them. Ties always break by page ID. |
-| `generate` | **NVIDIA Nemotron chat model** (OpenAI-compatible API) | Writes claims as JSON. Temperature 0 and `guided_json` force a fixed shape. |
+| `select` | **NVIDIA Nemotron chat model** (OpenAI-compatible API) + Python | Code cuts the pages into numbered snippets. The model picks the ones that answer the question, up to 3 times, and code keeps those picked at least twice. |
+| `write` | **NVIDIA Nemotron chat model** | Writes one sentence per chosen snippet, plus a summary and story ideas. `guided_json` forces a fixed shape, and code attaches the citations. |
 | `validate` | Plain Python | Drops any fact that cites nothing, cites a page that wasn't retrieved, or has a number not on the cited page. |
 | `finish` | Python | Picks the status and saves verified answers. |
 
@@ -123,7 +126,7 @@ streamlit run streamlit_app.py           # web page at http://localhost:8501
 | `tests` | Every push and PR | Runs the test suite |
 | `nvidia smoke test` | By hand | Checks that the `NVIDIA_API_KEY` secret works and the model names exist |
 | `build snapshot` | By hand | Downloads approved reports, builds the library with NVIDIA embeddings, commits it |
-| `evaluate` | By hand | Asks every question in `eval/questions.yaml` twice and writes `eval/results.md`: right status, right source cited, same answer both times |
+| `evaluate` | By hand | Asks every question in `eval/questions.yaml` twice and writes `eval/results.md`: right status, right source cited, same facts both times |
 
 ## Deploy (Streamlit Community Cloud, free)
 
@@ -144,7 +147,8 @@ src/media_agent/
   index.py              chunks → snapshot (keyword + meaning indexes)
   retrieve.py           hybrid search with a fixed order
   nvidia.py             NVIDIA Build calls, with an on-disk cache
-  prompts.py            the one prompt the model sees
+  snippets.py           pages → numbered snippets, and the vote count
+  prompts.py            the two prompts the model sees: pick, then write
   validate.py           citation and number checks
   graph.py              the LangGraph workflow and answer formatting
 scripts/                smoke test, report downloader

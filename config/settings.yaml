@@ -1,8 +1,8 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.1.4"
-prompt_version: "answer-v3"
+workflow_version: "0.2.0"
+prompt_version: "answer-v4"
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
 nvidia:
@@ -39,3 +39,8 @@ retrieval:
   min_evidence: 2     # fewer than this -> "insufficient evidence"
   use_rerank: true
   use_dense: true
+
+selection:            # which report sentences become facts
+  votes: 3            # how many times the model picks
+  votes_needed: 2     # a sentence must be picked at least this often
+  max_facts: 8

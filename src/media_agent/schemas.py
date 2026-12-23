@@ -74,12 +74,11 @@ class Claim(BaseModel):
 
 
 class ModelAnswer(BaseModel):
-    """What the writer model must return (enforced with guided_json)."""
+    """The written answer, after code has attached the citations."""
 
     summary: str
     claims: list[Claim]
     gaps: list[str] = Field(default_factory=list)
-    coverage: Literal["direct", "partial", "none"] = "direct"   # does the evidence answer the main question?
 
 
 Status = Literal["answered", "partial", "insufficient_evidence", "needs_clarification", "error"]
@@ -93,8 +92,9 @@ class FinalAnswer(BaseModel):
     withheld: list[dict] = Field(default_factory=list)   # claims dropped by the validator + reason
     gaps: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
-    retrieved: list[str] = Field(default_factory=list)
-    notes: list[str] = Field(default_factory=list)        # e.g. a search step was skipped because a service was down    # every passage shown to the model, in order
+    retrieved: list[str] = Field(default_factory=list)    # every passage shown to the model, in order
+    selected: list[str] = Field(default_factory=list)     # snippets that won the vote, e.g. "E1.3"
+    notes: list[str] = Field(default_factory=list)        # e.g. a search step was skipped because a service was down
     clarification: str = ""
     fingerprint: dict = Field(default_factory=dict)       # versions that produced this answer
     from_cache: bool = False
