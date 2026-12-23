@@ -47,6 +47,11 @@ def html_to_text(html: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
+# Text of the "checking your browser" pages some sites show to automated downloads.
+BLOCKED_PAGE = ("request is being verified", "checking your browser", "verify you are human",
+                "enable javascript and cookies")
+
+
 def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for r in load_catalogue():
@@ -64,6 +69,9 @@ def main():
             print("pdf    ", r.report_id, len(resp.content) // 1024, "KB")
         elif "html" in resp.headers.get("content-type", ""):
             text = html_to_text(resp.text)
+            if any(sign in text.lower() for sign in BLOCKED_PAGE):
+                print("BLOCKED", r.report_id, "(the site showed a robot check instead of the report)")
+                continue
             (RAW_DIR / f"{r.report_id}.md").write_text(f"Source: {r.url}\n\n{text}", encoding="utf-8")
             print("page   ", r.report_id, len(text), "chars")
         else:
