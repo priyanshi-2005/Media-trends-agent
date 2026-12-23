@@ -1,6 +1,6 @@
 {
  "processor": {
-  "name": "AMD EPYC 9V45 96-Core Processor",
+  "name": "Intel(R) Xeon(R) 6973P-C",
   "machine": "x86_64",
   "vnni": true
  },
@@ -12,20 +12,26 @@
   "dimensions": 384
  },
  "snapshot": "v1@69df1f44fbb2",
- "model_load_s": 5.3,
- "search_ms_median": 10,
+ "model_load_s": 3.7,
+ "search_ms_median": 16,
  "found": {
   "word": {
    "hi": "2/12",
-   "hing": "4/12",
+   "hing": "6/12",
    "en": "6/12",
-   "all": "12/36"
+   "all": "14/36"
   },
   "full": {
    "hi": "12/12",
    "hing": "6/12",
-   "en": "6/12",
-   "all": "24/36"
+   "en": "8/12",
+   "all": "26/36"
+  },
+  "english": {
+   "hi": "12/12",
+   "hing": "9/12",
+   "en": "8/12",
+   "all": "29/36"
   }
  },
  "questions": [
@@ -34,6 +40,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "How many people watch online videos in India?",
    "top_reports": [
     "ormax-ott-2023",
     "ficci-ey-2023",
@@ -46,6 +54,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "What do writers who write films and series think about their profession?",
    "top_reports": [
     "ormax-right-draft-2023",
     "ormax-ctv-micro-spectrum",
@@ -58,6 +68,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "How low is women's participation behind the scenes and on screen?",
    "top_reports": [
     "ormax-owomaniya-2023",
     "ormax-owomaniya-2025",
@@ -70,6 +82,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "Are sequels and franchise films still a guarantee of success?",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-franchise-reality",
@@ -82,6 +96,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "How much did the number of Indian viewers watching Korean dramas increase?",
    "top_reports": [
     "ormax-kdramas",
     "ficci-ey-2023",
@@ -94,6 +110,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "Why do viewers consider Bollywood stories weaker than South Indian films?",
    "top_reports": [
     "ormax-south-threat",
     "ormax-cinema-habit",
@@ -106,6 +124,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "How many people in India go to a cinema hall at least once a year?",
    "top_reports": [
     "ormax-cinema-luxury",
     "ormax-cinema-habit",
@@ -118,6 +138,8 @@
    "language": "hi",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": "How much loss does the film industry suffer due to piracy?",
    "top_reports": [
     "ficci-ey-2025",
     "ey-film-exhibition-2025",
@@ -130,6 +152,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "Why are people now watching OTT with family instead of alone?",
    "top_reports": [
     "ipsos-ott-content-selection-2025",
     "ormax-cinema-luxury",
@@ -142,6 +166,8 @@
    "language": "hi",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": "Which Hindi film earned the most in 2025?",
    "top_reports": [
     "ormax-bo-2025",
     "ficci-ey-2026",
@@ -154,6 +180,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "What benefits does a state gain from building a film city?",
    "top_reports": [
     "kpmg-film-city-2025",
     "ey-film-exhibition-2025",
@@ -166,6 +194,8 @@
    "language": "hi",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "Why are small-budget story-driven films falling behind big films?",
    "top_reports": [
     "ormax-bo-size-matters",
     "ficci-ey-2025",
@@ -178,6 +208,8 @@
    "language": "hing",
    "word": false,
    "full": false,
+   "english": true,
+   "english_version": "Do people still go to watch movies with family or with friends?",
    "top_reports": [
     "ficci-ey-2026",
     "ficci-ey-2023",
@@ -188,8 +220,10 @@
   {
    "id": "h14",
    "language": "hing",
-   "word": false,
+   "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2026",
     "ficci-ey-2023",
@@ -202,6 +236,8 @@
    "language": "hing",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": "How many types of people pay to watch OTT content?",
    "top_reports": [
     "ormax-ott-2023",
     "ormax-ott-linear-venn",
@@ -214,6 +250,8 @@
    "language": "hing",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ormax-ott-2023",
     "ficci-ey-2026",
@@ -226,6 +264,8 @@
    "language": "hing",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": "How much money did South Indian dubbed films earn at the Hindi box office?",
    "top_reports": [
     "ormax-bo-2024",
     "ficci-ey-2026",
@@ -238,6 +278,8 @@
    "language": "hing",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": "Do people who watch TV also watch OTT?",
    "top_reports": [
     "ormax-ott-linear-venn",
     "ormax-supply-2025",
@@ -250,6 +292,8 @@
    "language": "hing",
    "word": true,
    "full": false,
+   "english": true,
+   "english_version": "What problems do writers face regarding credit and payment?",
    "top_reports": [
     "ficci-ey-2023",
     "ficci-ey-2026",
@@ -262,6 +306,8 @@
    "language": "hing",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": "Is there a shortage of cinema halls in small towns?",
    "top_reports": [
     "ey-film-exhibition-2025",
     "ormax-cinema-habit",
@@ -274,6 +320,8 @@
    "language": "hing",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": "Did people who watched Dhurandhar in theaters also watch it on Netflix?",
    "top_reports": [
     "ormax-dhurandhar-venn",
     "ficci-ey-2026",
@@ -286,6 +334,8 @@
    "language": "hing",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ormax-supply-2024",
     "ormax-originals-2024",
@@ -296,8 +346,10 @@
   {
    "id": "h23",
    "language": "hing",
-   "word": false,
+   "word": true,
    "full": true,
+   "english": true,
+   "english_version": "Has going to the cinema become an expensive hobby for the common man?",
    "top_reports": [
     "ey-film-exhibition-2025",
     "ficci-ey-2024",
@@ -310,6 +362,8 @@
    "language": "hing",
    "word": false,
    "full": false,
+   "english": true,
+   "english_version": "Do English speakers prefer watching content in Hindi?",
    "top_reports": [
     "ficci-ey-2025",
     "ficci-ey-2026",
@@ -322,6 +376,8 @@
    "language": "en",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ormax-bo-long-tail",
     "ipsos-ott-content-selection-2025",
@@ -334,6 +390,8 @@
    "language": "en",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ormax-dhurandhar-venn",
     "ormax-cinema-luxury",
@@ -346,6 +404,8 @@
    "language": "en",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ormax-cinema-luxury",
     "ey-film-exhibition-2025",
@@ -357,7 +417,9 @@
    "id": "h28",
    "language": "en",
    "word": true,
-   "full": false,
+   "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2023",
     "ficci-ey-2024",
@@ -370,6 +432,8 @@
    "language": "en",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ipsos-ott-content-selection-2025",
     "ficci-ey-2026",
@@ -382,6 +446,8 @@
    "language": "en",
    "word": false,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2026",
     "ficci-ey-2025",
@@ -394,6 +460,8 @@
    "language": "en",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ormax-accompaniment-2024",
     "ormax-cinema-habit",
@@ -405,7 +473,9 @@
    "id": "h32",
    "language": "en",
    "word": false,
-   "full": false,
+   "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2023",
     "ipsos-ott-content-selection-2025",
@@ -418,6 +488,8 @@
    "language": "en",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ey-film-exhibition-2025",
     "ficci-ey-2024",
@@ -430,6 +502,8 @@
    "language": "en",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2026",
     "ormax-ctv-micro-spectrum",
@@ -442,6 +516,8 @@
    "language": "en",
    "word": false,
    "full": false,
+   "english": false,
+   "english_version": null,
    "top_reports": [
     "ficci-ey-2025",
     "ormax-dhurandhar-venn",
@@ -454,6 +530,8 @@
    "language": "en",
    "word": true,
    "full": true,
+   "english": true,
+   "english_version": null,
    "top_reports": [
     "ormax-sizing-cinema-2023",
     "ormax-bo-10k-2022",
