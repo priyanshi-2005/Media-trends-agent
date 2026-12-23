@@ -5,6 +5,7 @@ import pytest
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
+from media_agent.prompts import answer_language
 from media_agent.retrieve import retrieve
 from media_agent.schemas import Brief, Claim
 from media_agent.validate import validate
@@ -177,13 +178,6 @@ def test_chart_rows_stay_together_under_their_title(gap):
         "Source: a survey of urban viewers in India."]
 
 
-def test_answer_language_is_decided_in_code():
-    from media_agent.prompts import answer_language
-    assert answer_language("Which team won the IPL final?") == "English"
-    assert answer_language("हिंदी फिल्मों के दर्शक कौन हैं?").startswith("Hindi")
-    assert answer_language("Hindi filmon ke liye log theatre kyun kam jaate hain?").startswith("Hinglish")
-
-
 def test_claims_come_out_in_a_fixed_order(snap):
     ev, _ = retrieve(snap, Q, FakeLLM(), FakeEmbedder())
     claims = [
@@ -301,3 +295,18 @@ def test_number_check_accepts_the_cited_reports_year_only():
     kept, withheld = validate([ok, bad], [e])
     assert kept == [ok]                                         # the report's own year is allowed
     assert "2025" in withheld[0]["reason"]                      # any other year must be in the passage
+
+
+@pytest.mark.parametrize("question, language", [
+    ("Mobile par chhote chhote episode wali kahaniyan kaun dekhta hai?", "Hinglish"),
+    ("Bina paise diye free OTT dekhne walon ke types batao", "Hinglish"),
+    ("Is saal ab tak OTT par sabse zyada kaunsi series dekhi gayi?", "Hinglish"),
+    ("Hindi filmon ke liye log theatre kyun kam jaate hain?", "Hinglish"),
+    ("How did Kuch Kuch Hota Hai do at the box office?", "English"),
+    ("Which films are like Yeh Jawaani Hai Deewani?", "English"),
+    ("What is the share of Hindi films?", "English"),
+    ("Which team won the IPL final?", "English"),
+    ("लोग क्या देखते हैं?", "Hindi"),
+])
+def test_answer_language(question, language):
+    assert answer_language(question).startswith(language)

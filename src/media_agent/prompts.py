@@ -55,8 +55,18 @@ def search_prompt(question: str) -> str:
     return f"Question: {question}"
 
 
-_HINGLISH = {"hai", "hain", "kya", "kyun", "kyon", "kaise", "kitna", "kitne", "log", "logon", "ke", "ki",
-             "ka", "mein", "se", "aur", "nahi", "jaate", "jate", "dekhte", "filmon", "kam", "zyada", "liye"}
+# Common Hindi words in English letters, and common English words. A question is Hinglish when it has
+# at least two Hindi words and more Hindi than English ones, so a film title such as
+# "Kuch Kuch Hota Hai" inside an English question does not change the answer language.
+_HINGLISH = set("""
+    hai hain ho hota hoti hote tha thi gaya gayi gaye kya kyun kyon kyu kaise kitna kitne kitni kaun kaunsa kaunsi
+    kaunse kab kahan kis log logon ke ki ka ko ne se mein par bhi ab tak ya jo toh aur nahi nahin yeh woh kuch
+    wala wale wali walon jaate jate jaata jaati jaana dekhte dekhta dekhti dekhna dekhne dekha dekhi karte karta
+    karti karna filmon saal saath sabse bahut kam zyada jyada liye apne apni bina chahiye batao bataiye
+""".split())
+_ENGLISH = set("""
+    the of and how what which who why when where did does do are was were in for to with from has have
+""".split())
 
 
 def answer_language(question: str) -> str:
@@ -64,7 +74,8 @@ def answer_language(question: str) -> str:
     if re.search(r"[\u0900-\u097F]", question):
         return "Hindi (Devanagari script)"
     words = set(re.findall(r"[a-z]+", question.lower()))
-    if len(words & _HINGLISH) >= 2:
+    hindi_words = len(words & _HINGLISH)
+    if hindi_words >= 2 and hindi_words > len(words & _ENGLISH):
         return "Hinglish (Hindi written in English letters)"
     return "English"
 

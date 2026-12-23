@@ -2,7 +2,7 @@
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
 workflow_version: "0.4.0"
-prompt_version: "answer-v6"
+prompt_version: "answer-v7"
 search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
