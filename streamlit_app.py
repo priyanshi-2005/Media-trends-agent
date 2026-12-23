@@ -230,11 +230,11 @@ with library_tab:
         table = [t for t in table if all(w in f"{t['Report']} {t['Publisher']} {t['Year']} {t['Type']}".lower()
                                          for w in words)]
     st.dataframe(table, hide_index=True, width="stretch",
-                 column_config={"Report": st.column_config.TextColumn("Report", width="large"),
-                                "Link": st.column_config.LinkColumn("Link", display_text="Open", width="small"),
-                                "Publisher": st.column_config.TextColumn("Publisher", width="medium"),
-                                "Year": st.column_config.NumberColumn("Year", format="%d", width="small"),
-                                "Type": st.column_config.TextColumn("Type", width="small")})
+                 column_config={"Report": st.column_config.TextColumn("Report", width=340),
+                                "Link": st.column_config.LinkColumn("Link", display_text="Open", width=60),
+                                "Publisher": st.column_config.TextColumn("Publisher", width=120),
+                                "Year": st.column_config.NumberColumn("Year", format="%d", width=60),
+                                "Type": st.column_config.TextColumn("Type", width=90)})
     st.caption("Highlights: the free public summary of a longer paid report. Full: the complete report.")
     st.caption(f"{len(table)} report(s) shown. All rights remain with the publishers.")
 
