@@ -1,0 +1,65 @@
+name: keep app awake
+# Streamlit Community Cloud puts apps to sleep after a period with no visitors.
+# This opens the live app in a real (headless) browser every 30 minutes so it stays awake.
+# If the app is already asleep, it clicks the wake-up button. It never asks the agent a
+# question, so it does not use any NVIDIA credits.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: true
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_URL: https://priyanshi-2005-media-trends-agent-streamlit-app-h2smva.streamlit.app/
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install a headless browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Open the app (and wake it if asleep)
+        shell: python
+        run: |
+          import os, sys
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+              page.wait_for_timeout(10_000)
+
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count() > 0:
+                  print("App was asleep: clicking the wake-up button")
+                  wake.first.click()
+                  page.wait_for_timeout(60_000)
+
+              # The app itself runs inside an iframe; look for its title in any frame.
+              found = False
+              for _ in range(12):
+                  for frame in page.frames:
+                      try:
+                          if frame.get_by_text("Media Trends Agent").count() > 0:
+                              found = True
+                              break
+                      except Exception:
+                          pass
+                  if found:
+                      break
+                  page.wait_for_timeout(10_000)
+
+              browser.close()
+              if not found:
+                  print("The app page did not load its title in time")
+                  sys.exit(1)
+              print("App is awake:", url)
