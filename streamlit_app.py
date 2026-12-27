@@ -252,8 +252,9 @@ do not cover, and at most 6 of the 20 passages behind an answer can come from ar
 *word search* finds passages that share words with the question, and *meaning search* finds passages
 that say the same thing in other words, also when the question is in Hindi or Hinglish and the report
 is in English. Meaning search uses a free, open-source model that runs inside this app.
-Before searching, the agent also lists a few words that a report would use for the same thing. For a
-question in Hindi or Hinglish it writes a short English version too. Both are only for searching.
+A fixed word list adds the words that reports use for everyday phrases, such as "accompaniment" for
+"who they go with". For a question in Hindi or Hinglish the agent also writes a short English version.
+Both are only for searching.
 The answer is written in your language, but some facts in a Hinglish answer can stay in English.
 
 **3. Picking the evidence.** An AI model picks the sentences that answer the question, three times.

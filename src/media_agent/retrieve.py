@@ -17,7 +17,7 @@ import re
 
 import numpy as np
 
-from .config import settings
+from .config import settings, word_list
 from .index import Snapshot
 from .prompts import answer_language
 from .schemas import Brief, Evidence
@@ -65,6 +65,13 @@ def search_text(brief: Brief) -> str:
     if brief.format != "any":
         parts.append(brief.format.replace("_", " "))
     return " ".join(parts)
+
+
+def report_words(*questions: str) -> str:
+    """The words that a report would use for what the person asks: "accompaniment" for "who do they
+    go with". They come from a fixed list, so the same question always gets the same words."""
+    text = " " + " ".join(re.sub(r"[^\w-]+", " ", q.lower()).strip() for q in questions) + " "
+    return ", ".join(w["reports_say"] for w in word_list() if any(f" {p} " in text for p in w["people_say"]))
 
 
 def bm25(snap: Snapshot, query: str, k: int, allowed: set[str]) -> list[str]:
@@ -168,14 +175,13 @@ def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
     return None
 
 
-def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None, english: str | None = None,
-             report_words: str | None = None) -> tuple[list[Evidence], dict]:
+def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
+             english: str | None = None) -> tuple[list[Evidence], dict]:
     """llm is only needed for the optional online reranker; embedder runs meaning search.
 
     english is an optional plain English version of a Hindi or Hinglish question. When given,
-    both searches also run with it, so English reports can be matched word for word.
-    report_words are terms that a report would use for what the person asks ("accompaniment" for
-    "who do they go with"). Both searches run with them too, with a lower weight."""
+    both searches also run with it, so English reports can be matched word for word. The words from the fixed
+    word list are one more query, with a lower weight."""
     cfg = settings()["retrieval"]
     allowed = _allowed(snap, brief)
     query = search_text(brief)
@@ -184,10 +190,10 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None, english: str
     if english:
         trace["english_query"] = queries[1]
     factor = [1.0] * len(queries)
-    if report_words:
-        trace["report_words"] = report_words
-        queries.append(report_words)
-        factor.append(cfg["report_words_weight"])
+    if words := report_words(brief.question, english or ""):
+        trace["report_words"] = words
+        queries.append(words)
+        factor.append(cfg["word_list_weight"])
 
     # Word search cannot match a Hindi or Hinglish question against English reports,
     # so meaning search counts more for those questions.

@@ -18,7 +18,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from .config import CACHE_DIR, canonical_json, settings, sha256, snapshot_dir
+from .config import CACHE_DIR, canonical_json, settings, sha256, snapshot_dir, word_list
 from .embedder import model_id, shared_embedder
 from .index import Snapshot
 from .nvidia import _DiskCache
@@ -27,22 +27,16 @@ from .prompts import (SEARCH_SCHEMA, SEARCH_SYSTEM, SELECT_SCHEMA, SELECT_SYSTEM
 from .retrieve import retrieve
 from .schemas import Brief, Claim, Evidence, FinalAnswer, ModelAnswer
 from .snippets import Snippet, split_evidence, tally
-from .validate import validate
+from .validate import validate, without_repeats
 
 
-def search_help(llm, question: str) -> tuple[str | None, str | None]:
-    """(English version, report words), used only for searching; raises if the model call fails.
-
-    The English version is for Hindi and Hinglish questions, so it is None for an English one.
-    The report words are the terms that a report would use for what the person asks."""
-    cfg = settings()["retrieval"]
-    translate = cfg["search_in_english"] and answer_language(question) != "English"
-    if not translate and not cfg["search_report_words"]:
-        return None, None
+def english_version(llm, question: str) -> str | None:
+    """One plain English version of a Hindi or Hinglish question, used only for searching.
+    Returns None for English questions or when the setting is off; raises if the model call fails."""
+    if not settings()["retrieval"]["search_in_english"] or answer_language(question) == "English":
+        return None
     raw = llm.chat_json(SEARCH_SYSTEM, search_prompt(question), SEARCH_SCHEMA)
-    english = " ".join(str(raw.get("english", "")).split()[:40]) if translate else None
-    words = ", ".join(" ".join(str(w).split()[:6]) for w in raw.get("report_words", [])[:8] if str(w).strip())
-    return english, words if cfg["search_report_words"] else None
+    return " ".join(str(raw.get("english", "")).split()[:40]) or ""
 
 
 class State(TypedDict, total=False):
@@ -59,8 +53,7 @@ class State(TypedDict, total=False):
     wrong_language: bool
     attempts: int
     english: str | None
-    report_words: str | None
-    search_help_failed: bool
+    english_failed: bool
     answer: FinalAnswer
 
 
@@ -91,6 +84,7 @@ class Agent:
                        **({"rerank_model": s["nvidia"]["rerank_model"]} if s["retrieval"]["use_rerank"] else {})},
             "generation": {k: s["nvidia"][k] for k in ("temperature", "top_p", "seed", "max_tokens", "thinking")},
             "retrieval": s["retrieval"],
+            "word_list": sha256(canonical_json(word_list())),
             "selection": s["selection"],
         }
 
@@ -109,20 +103,18 @@ class Agent:
         return {}
 
     def understand(self, state: State) -> State:
-        """The words a report would use, and an English version of a Hindi or Hinglish question.
-        Both are used only for searching."""
+        """For Hindi and Hinglish questions: one plain English version, used only for searching."""
         try:
-            english, words = search_help(self.llm, state["brief"].question)
-            return {"english": english or None, "report_words": words or None, "search_help_failed": english == ""}
+            english = english_version(self.llm, state["brief"].question)
+            return {"english": english or None, "english_failed": english == ""}
         except Exception as e:   # search with the original question only
-            print(f"WARNING: no help with the search words ({type(e).__name__}: {e})", file=sys.stderr)
-            return {"english": None, "report_words": None, "search_help_failed": True}
+            print(f"WARNING: no English version of the question ({type(e).__name__}: {e})", file=sys.stderr)
+            return {"english": None, "english_failed": True}
 
     def do_retrieve(self, state: State) -> State:
-        ev, trace = retrieve(self.snap, state["brief"], self.llm, self.embedder, state.get("english"),
-                             state.get("report_words"))
-        if state.get("search_help_failed"):
-            trace["search_help_failed"] = True
+        ev, trace = retrieve(self.snap, state["brief"], self.llm, self.embedder, state.get("english"))
+        if state.get("english_failed"):
+            trace["english_query_failed"] = True
         return {"evidence": ev, "trace": trace}
 
     def select(self, state: State) -> State:
@@ -161,6 +153,7 @@ class Agent:
 
     def do_validate(self, state: State) -> State:
         kept, withheld = validate(state["draft"].claims, state["evidence"])
+        kept = without_repeats(kept)
         wrong = not in_language(state["draft"].summary, answer_language(state["brief"].question))
         return {"claims": kept, "withheld": withheld, "wrong_language": wrong}
 
@@ -187,10 +180,10 @@ class Agent:
             retrieved=[e.chunk_id for e in state.get("evidence", [])],
             selected=[s.snippet_id for s in state.get("selected", [])],
             notes=list(state.get("trace", {}).get("degraded", [])),
-            search_question=state.get("english"), search_words=state.get("report_words"),
+            search_question=state.get("english"),
             fingerprint=state["fingerprint"],
         )
-        full_quality = not ans.notes and not state.get("search_help_failed")
+        full_quality = not ans.notes and not state.get("english_failed")
         if status in ("answered", "partial") and full_quality:   # only store verified, full-quality answers
             self.answers.put(state["cache_key"], json.loads(ans.model_dump_json()))
         return {"answer": ans}

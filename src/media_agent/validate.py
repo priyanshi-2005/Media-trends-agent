@@ -46,6 +46,33 @@ def check_claim(claim: Claim, evidence: dict[str, Evidence]) -> str | None:
     return None
 
 
+# Words that carry no finding of their own. "not", "fell" and the like are not here on purpose.
+_FILLER = set("""a an the of in on at to for from by with and or as is are was were be been being has have had it its
+this that these those which who their there due more most higher also than via i e according report reports per show
+shows showing indicate indicates indicating led lead leads leading drive drives driving driven result results resulting
+estimated defined vis""".split())
+
+
+def _content(text: str) -> set[str]:
+    words = {w for w in re.findall(r"\w+", _NUM.sub(" ", text.lower())) if w not in _FILLER}
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words}
+
+
+def without_repeats(claims: list[Claim]) -> list[Claim]:
+    """Leave out a fact when another fact says all of it: every number and every word of content."""
+    facts = [(c, _content(c.text), _numbers(c.text)) for c in claims if c.type == "fact"]
+    repeated = set()
+    for i, (_, words, numbers) in enumerate(facts):
+        for j, (_, other_words, other_numbers) in enumerate(facts):
+            if i == j or j in repeated or not words or not (words <= other_words and numbers <= other_numbers):
+                continue
+            if (words, numbers) != (other_words, other_numbers) or j < i:     # of two equal facts, keep the first
+                repeated.add(i)
+                break
+    gone = {id(facts[i][0]) for i in repeated}
+    return [c for c in claims if id(c) not in gone]
+
+
 def validate(claims: list[Claim], evidence: list[Evidence]) -> tuple[list[Claim], list[dict]]:
     ev = {e.evidence_id: e for e in evidence}
     kept, withheld = [], []

@@ -117,4 +117,3 @@ class FinalAnswer(BaseModel):
     fingerprint: dict = Field(default_factory=dict)       # versions that produced this answer
     from_cache: bool = False
     search_question: str | None = None   # English version used for searching a Hindi or Hinglish question
-    search_words: str | None = None      # words a report would use, also used only for searching

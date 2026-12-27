@@ -5,11 +5,11 @@ import pytest
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
-from media_agent.config import settings
+from media_agent.config import settings, word_list
 from media_agent.prompts import answer_language, in_language
-from media_agent.retrieve import retrieve
+from media_agent.retrieve import report_words, retrieve
 from media_agent.schemas import Brief, Claim
-from media_agent.validate import validate
+from media_agent.validate import validate, without_repeats
 
 from conftest import FIX, FakeEmbedder, FakeLLM
 
@@ -292,16 +292,43 @@ def test_answer_in_the_wrong_language_is_written_again(snap, tmp_path):
     assert ans.status == "answered" and never.write_calls == 2        # asked once more, never in a loop
 
 
-def test_search_also_uses_the_words_of_a_report(snap, tmp_path):
+def test_english_question_needs_no_english_version(snap, tmp_path):
     llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
     ans = make_agent(snap, tmp_path, llm).ask(Q)
-    assert llm.search_calls == 1 and ans.search_question is None       # no English version of an English question
-    assert ans.search_words == "genre preference, content choice of streaming viewers"
-    plain, _ = retrieve(snap, Brief(question="Where do people buy a cup of tea?"), None, FakeEmbedder())
-    helped, trace = retrieve(snap, Brief(question="Where do people buy a cup of tea?"), None, FakeEmbedder(),
-                             report_words="crime thrillers, series viewers")
-    assert trace["report_words"] and len(helped) > 0
-    assert any("crime" in e.text.lower() for e in helped) >= any("crime" in e.text.lower() for e in plain)
+    assert llm.search_calls == 0 and ans.search_question is None
+
+
+def test_same_question_reads_the_same_passages(snap, tmp_path):
+    """Without the saved answer too: nothing in the search of an English question depends on the language model."""
+    first = make_agent(snap, tmp_path / "1", FakeLLM(pick=[("direct", [CRIME])], write=write_up)).ask(Q)
+    second = make_agent(snap, tmp_path / "2", FakeLLM(pick=[("direct", [CRIME])], write=write_up)).ask(Q)
+    assert not second.from_cache and first.retrieved == second.retrieved
+
+
+def test_word_list_adds_the_words_of_a_report(snap):
+    assert report_words("Who do people watch Hindi films with in theatres?").startswith("accompaniment")
+    assert report_words("Paisa dekar kaun dekhta hai?", "Who are the people who pay for OTT?").startswith("SVOD")
+    assert report_words("Do people like filmstars?") == ""             # only whole words count
+    _, trace = retrieve(snap, Brief(question="Who do people watch Hindi films with?"), None, FakeEmbedder())
+    assert trace["report_words"].startswith("accompaniment")
+    assert "report_words" not in retrieve(snap, Q, None, FakeEmbedder())[1]
+
+
+def test_word_list_is_well_formed():
+    said = [p for w in word_list() for p in w["people_say"]]
+    assert len(said) == len(set(said)) and all(p == p.lower().strip() for p in said)
+    assert all(w["reports_say"] for w in word_list())
+
+
+def test_a_fact_that_repeats_another_one_is_left_out():
+    def left(*texts):
+        return [c.text for c in without_repeats([Claim(text=t, type="fact", evidence_ids=["E1"]) for t in texts])]
+    long = "Connected TV growth is driving long-form consumption, due to the larger screen."
+    assert left("Connected TV led to more long-form consumption.", long) == [long]
+    assert left(long, long) == [long]
+    assert len(left("Men watch crime series on TV.", "Women watch crime series on TV.")) == 2       # another word
+    assert len(left("OTT grew 11% in 2026.", "OTT grew 14% in 2026.")) == 2                         # another number
+    assert len(left("Tickets fell in 2025.", "Tickets grew in 2025, says the report.")) == 2
 
 
 def test_newest_report_is_read_first(tmp_path):

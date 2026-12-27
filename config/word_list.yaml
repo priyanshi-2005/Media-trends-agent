@@ -1,0 +1,43 @@
+# People ask in everyday words, reports use the words of the industry. When a question has one of the
+# "people_say" phrases, the agent also searches with the "reports_say" words. It is a fixed list, so
+# the same question always finds the same pages. The words are used only for searching.
+# A phrase must match whole words. Hindi and Hinglish questions are matched through their English version.
+
+- people_say: [with whom, who with, go with, goes with, watch with, films with, movies with, movie with, couples, with friends, with family, friends or families, friends or family]
+  reports_say: accompaniment, friends and siblings, spouse or partner, entire family, alone
+- people_say: [watch together, watching together, watch alone, same tv, one screen]
+  reports_say: co-viewing, solo viewing, collective viewing
+- people_say: [types of, kinds of, kind of people, kind of viewers, personality groups, audience groups, categories of]
+  reports_say: segments, segmentation of the audience
+- people_say: [free ott, free streaming, without paying, watch for free, free apps, with ads]
+  reports_say: AVOD audience, ad-supported
+- people_say: [paid ott, pay for ott, pay to watch, paying for streaming, paying viewers, people who pay, pay for streaming]
+  reports_say: SVOD audience, paid subscribers
+- people_say: [hear about, find out about, get to know about, come to know about, learn about new, discover new]
+  reports_say: sources of awareness, film marketing sources, discovery
+- people_say: [stopped watching tv, stop watching tv, left tv, quit tv, gave up tv, cancelled cable, cancel cable, stopped watching television, disconnected cable]
+  reports_say: cord cutting, linear TV viewers, pay TV homes
+- people_say: [smart tv, internet tv, tv connected to the internet]
+  reports_say: connected TV, CTV
+- people_say: [tickets sold, how many tickets, how many people went, how many people go]
+  reports_say: footfalls, theatrical audience
+- people_say: [ticket price, price of a ticket, cost of a ticket, ticket cost]
+  reports_say: average ticket price, ATP
+- people_say: [watch online videos, watch online video, watch videos online, online video viewers, watch ott, use ott]
+  reports_say: OTT audience universe, digital video audience
+- people_say: [stop paying, keep paying, cancel their subscription, cancel subscriptions, cancel a subscription, unsubscribe]
+  reports_say: retention, churn, renewal
+- people_say: [sequel, sequels, part 2, second part, next part, continued]
+  reports_say: franchise, franchise films
+- people_say: [biggest hits, few hits, few big films, top films earn]
+  reports_say: share of the top 10 films, long tail, concentration of box office
+- people_say: [come to ott, comes to ott, comes on ott, release on ott, on ott after, weeks after, wait for ott]
+  reports_say: theatrical window, OTT window, eight weeks
+- people_say: [most liked, best liked, liked the most, loved the most, best loved, well-loved]
+  reports_say: Ormax Power Rating, likeability
+- people_say: [snacks, popcorn, food in theatres, food and drinks]
+  reports_say: F&B, spend per head
+- people_say: [earn the most, earned the most, highest earning, biggest earner]
+  reports_say: gross box office, highest grossing
+- people_say: [short vertical, vertical shows, vertical series, one-minute episodes, reel shows]
+  reports_say: micro dramas

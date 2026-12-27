@@ -22,6 +22,13 @@ def settings() -> dict:
         return yaml.safe_load(f)
 
 
+@lru_cache(maxsize=1)
+def word_list() -> list[dict]:
+    """Everyday phrases and the words that reports use for them (config/word_list.yaml)."""
+    with open(ROOT / "config" / "word_list.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
 def canonical_json(obj) -> str:
     """Same data -> same string, always (sorted keys, no whitespace)."""
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))

@@ -1,9 +1,9 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.7.0"
-prompt_version: "answer-v8"
-search_prompt_version: "search-v2"      # English version of a question, and the words a report would use
+workflow_version: "0.8.0"
+prompt_version: "answer-v9"
+search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
 # Meaning search: an open-source multilingual model that runs inside the app (no API key).
@@ -58,8 +58,7 @@ retrieval:
   dense_weight_not_english: 2.0   # meaning search counts double for Hindi and Hinglish questions
   max_newer_editions: 2   # add the newest edition of a yearly report when an older one is kept (0 = off)
   search_in_english: true   # also search with an English version of Hindi and Hinglish questions
-  search_report_words: true   # also search with the words that a report would use for the same thing
-  report_words_weight: 0.5    # how much those words count, compared with the question itself
+  word_list_weight: 0.5     # how much the words from config/word_list.yaml count, compared with the question
   use_rerank: false   # the online reranker is optional; meaning search alone ranks well enough
   use_dense: true
 

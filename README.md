@@ -91,11 +91,11 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 2. **Look for a saved answer.** If the same question was already answered with the same library and settings, the saved answer is shown word for word.
 3. **Find passages.** The agent searches the library and keeps the best twenty passages, labelled `E1`, `E2` and so on. The newest report comes first.
    - Word search finds passages that share words with the question, also when the word ending differs ("film" and "films"). Meaning search finds passages that say the same thing in other words. The two result lists are merged by rank.
-   - People ask in everyday words, but reports use the words of the industry. Before searching, the language model lists a few words that a report would use for the same thing, such as "accompaniment" for "who they go with". The agent searches with those too.
-   - For a Hindi or Hinglish question, the model also writes a short English version, and the agent searches with both. These helpers are used only for searching. The answer is written in the user's language, but some facts in a Hinglish answer can stay in English.
+   - People ask in everyday words, but reports use the words of the industry. A fixed [word list](config/word_list.yaml) links the two, for example "who they go with" and "accompaniment". When a question has such a phrase, the agent searches with the report words too.
+   - For a Hindi or Hinglish question, the language model also writes a short English version, and the agent searches with both. The report words and the English version are used only for searching. The answer is written in the user's language, but some facts in a Hinglish answer can stay in English.
    - At most five passages can come from one report, and at most six from articles, so the reports come first. If an older edition of a yearly report is found, the best passage from the newest edition is added on top, so the latest figures are used.
 4. **Pick the evidence.** The code cuts the passages into small numbered sentences. The language model picks the few sentences that directly answer the question, at most six. It does this up to three times, and the code keeps only the sentences picked at least twice. This makes the choice steadier than asking once.
-5. **Write the answer.** The model writes one sentence for each chosen one, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model. If the answer comes back in a different language from the question, it is written once more.
+5. **Write the answer.** The model writes one sentence for each chosen one, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model. A fact that only repeats another one is left out. If the answer comes back in a different language from the question, it is written once more.
 6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
 
 ### Why the answers can be trusted
@@ -164,7 +164,7 @@ One answer shows where the agent can still improve. For **who people watch Hindi
 
 The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
 
-The code also has 83 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
+The code also has 87 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -224,6 +224,7 @@ The live app runs on Streamlit Community Cloud and updates after every push to `
 ```
 streamlit_app.py          The web page
 config/settings.yaml      Models and settings
+config/word_list.yaml     Everyday phrases and the words reports use for them
 data/catalogue.csv        The approved report list
 data/transcripts/         Written-out picture pages and facts noted from articles
 data/snapshots/v1/        The report library
