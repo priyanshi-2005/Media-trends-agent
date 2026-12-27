@@ -3,10 +3,13 @@ import csv
 
 import openpyxl
 
-from media_agent.corpus import CATALOGUE, TRANSCRIPT_DIR, chunk_report, clean_web_text, find_source_file, load_catalogue, parse_pages
+from media_agent.config import settings
+from media_agent.corpus import (CATALOGUE, TRANSCRIPT_DIR, chunk_report, clean_web_text, find_source_file, join_short_pages,
+                                load_catalogue, parse_pages)
 from media_agent.index import Snapshot, build_snapshot
-from media_agent.retrieve import retrieve
-from media_agent.schemas import Brief, Report
+from media_agent.pieces import PIECE_CHARS, search_pieces, split_pieces
+from media_agent.retrieve import bm25, retrieve, top_of_list_first
+from media_agent.schemas import Brief, Chunk, Report
 
 from conftest import FIX, FakeEmbedder
 
@@ -96,21 +99,64 @@ def library(tmp_path, rows):
 
 
 def test_short_page_and_full_file_of_a_report_count_as_one(tmp_path):
-    text = "Horror films in Hindi cinema and their audience, part {}."
+    text = "Horror films in Hindi cinema and their audience, part {}. " + "More about the films. " * 8
     snap = library(tmp_path, [("horror-2026", "public_highlights", [text.format(n) for n in (1, 2)]),
-                              ("horror-2026-full", "full_pdf", [text.format(n) for n in (3, 4)])])
+                              ("horror-2026-full", "full_pdf", [text.format(n) for n in (3, 4, 5)])])
     ev, _ = retrieve(snap, Brief(question="horror films audience in Hindi cinema"), None, FakeEmbedder())
-    assert len(ev) == 2                                          # max_per_report counts both files together
+    assert len(ev) == settings()["retrieval"]["max_per_report"] < 5      # both files are counted together
 
 
 def test_articles_do_not_crowd_out_reports(tmp_path):
     line = "Horror films audience in Hindi cinema."
-    rows = [(f"article-{n}", "article", [line + f" Article number {n} has more to say here."]) for n in range(6)]
+    rows = [(f"article-{n}", "article", [line + f" Article number {n} has more to say here."]) for n in range(9)]
     rows += [(f"report-{n}", "full_pdf", [line + f" This longer report, number {n}, also looks at other kinds of films."])
              for n in range(3)]
     ev, _ = retrieve(library(tmp_path, rows), Brief(question="horror films audience in Hindi cinema"), None, FakeEmbedder())
     kinds = [e.kind for e in ev]
-    assert kinds.count("article") == 3 and kinds.count("full_pdf") == 3
+    assert kinds.count("article") == settings()["retrieval"]["max_articles"] and kinds.count("full_pdf") == 3
+
+
+def test_one_title_per_page_becomes_one_list(tmp_path):
+    titles = [f"{n}\n\nSHOW NUMBER {n}\n\n{30 - n}.5 Mn\n\nHindi Fiction Series | SomeApp" for n in range(1, 15)]
+    pages = ["Foreword. " + "This report lists the most watched shows. " * 8, *titles, "Thank you. " + "Contact us for more. " * 12]
+    snap = library(tmp_path, [("top-shows-2026", "full_pdf", pages)])
+    assert [(c.page, c.page_to) for c in snap.chunks] == [(1, 0), (2, 13), (14, 15), (16, 0)]
+    lines = snap.by_id["top-shows-2026:p2:0"].text.split("\n\n")
+    assert lines[0] == "top-shows-2026: list on pages 2 to 13"
+    assert lines[1] == "1, SHOW NUMBER 1, 29.5 Mn, Hindi Fiction Series | SomeApp" and len(lines) == 13
+    assert join_short_pages(snap.chunks, "top-shows-2026") == snap.chunks       # doing it twice changes nothing
+    ev, _ = retrieve(snap, Brief(question="Which show was the most watched, show number 1?"), None, FakeEmbedder())
+    assert "pages 2 to 13" in {e.pages for e in ev} and "page 1" in {e.pages for e in ev}
+
+
+def test_a_few_short_pages_stay_apart():
+    short = [Chunk(chunk_id=f"r:p{p}:0", report_id="r", page=p, text="A picture with a short caption") for p in (1, 2, 3, 7, 8)]
+    assert join_short_pages(short, "R") == short
+
+
+def test_pieces_carry_the_report_and_page_heading():
+    rep = report()
+    text = "\n".join(f"Line {n} says something about the audience of Hindi films in small towns." for n in range(20))
+    chunks = [Chunk(chunk_id="r-2026:p3:0", report_id="r-2026", page=3, text="Small towns\n" + text),
+              Chunk(chunk_id="r-2026:p3:1", report_id="r-2026", page=3, text="Tickets cost 173 rupees.")]
+    rows, texts = search_pieces(chunks, {"r-2026": rep})
+    top = f"{rep.title} ({rep.publisher}, {rep.year})"
+    assert rows == sorted(rows) and set(rows) == {0, 1} and rows.count(0) >= 2
+    assert all(t.startswith(top) and len(t) < PIECE_CHARS + 300 for t in texts)
+    assert texts[-1] == f"{top} | Small towns\nTickets cost 173 rupees."
+    assert "".join(split_pieces(text)).replace("\n", "") == text.replace("\n", "")     # nothing is lost
+
+
+def test_word_search_ignores_word_endings_and_lists_start_at_the_top(tmp_path):
+    heading = "Most watched Hindi films on SomeApp, by number of views."
+    part = [heading + "\n" + "\n".join(f"Number {n}, Film {n}: {90 - n} million views." for n in range(a, a + 50)) for a in (1, 51)]
+    snap = library(tmp_path, [("someapp-2026", "full_pdf", ["\n".join(part)]),
+                              ("other-2026", "full_pdf", ["Ticket prices went up in the big cities again, says the study."])])
+    assert bm25(snap, "price of tickets", 5, {c.chunk_id for c in snap.chunks}) == ["other-2026:p1:0"]
+    first, last = "someapp-2026:p1:0", snap.parts_of_page[("someapp-2026", 1)][-1]
+    snap.by_id[last].text = heading + "\n" + snap.by_id[last].text      # each part repeats the heading, as in the real library
+    ranked = [(last, 0.9), ("other-2026:p1:0", 0.5), (first, 0.4)]
+    assert top_of_list_first(snap, ranked, {c.chunk_id for c in snap.chunks}) == [(first, 0.9), ("other-2026:p1:0", 0.5), (last, 0.4)]
 
 
 def test_every_report_in_the_list_is_complete():

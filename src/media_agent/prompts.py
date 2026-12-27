@@ -80,6 +80,16 @@ def answer_language(question: str) -> str:
     return "English"
 
 
+def in_language(text: str, wanted: str) -> bool:
+    """Whether a text is written in the answer language (one of the values of answer_language)."""
+    if wanted.startswith("Hinglish"):
+        words = re.findall(r"[a-z]+", text.lower())
+        return not re.search(r"[\u0900-\u097F]", text) and len([w for w in words if w in _HINGLISH]) >= 2
+    if wanted.startswith("Hindi"):
+        return bool(re.search(r"[\u0900-\u097F]", text))
+    return answer_language(text) == "English"
+
+
 SELECT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -133,7 +143,7 @@ def _request(brief: Brief) -> list[str]:
 
 
 def _source(e: Evidence) -> str:
-    return f"[{e.evidence_id}] {e.title} ({e.publisher}, {e.year}), page {e.page}:"
+    return f"[{e.evidence_id}] {e.title} ({e.publisher}, {e.year}), {e.pages}:"
 
 
 def select_prompt(brief: Brief, evidence: list[Evidence], snippets: list[Snippet]) -> str:

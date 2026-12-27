@@ -1,12 +1,14 @@
 """Finding evidence: hybrid search with a fixed, explainable order.
 
 1. Keyword search (BM25 via SQLite FTS5) finds pages that share words with the question.
+   Word endings do not matter: "film" also finds "films".
 2. Meaning search finds pages that say the same thing in other words, including
    Hindi and Hinglish questions against English reports. It uses an open-source
    embedding model that runs inside the app (see embedder.py), so no online
-   service is needed.
+   service is needed. Whole passages and shorter pieces are compared (see pieces.py).
 3. Reciprocal Rank Fusion merges the two lists using only rank positions.
-4. Optional: an online reranker re-scores the top candidates (off by default).
+4. When a long ranking list is split into parts, the top of the list comes first.
+5. Optional: an online reranker re-scores the top candidates (off by default).
 Every sort ends with chunk_id as a tie-breaker, so equal scores never swap places.
 """
 from __future__ import annotations
@@ -17,6 +19,7 @@ import numpy as np
 
 from .config import settings
 from .index import Snapshot
+from .pieces import heading_of
 from .prompts import answer_language
 from .schemas import Brief, Evidence
 
@@ -76,11 +79,10 @@ def bm25(snap: Snapshot, query: str, k: int, allowed: set[str]) -> list[str]:
 
 
 def dense(snap: Snapshot, qvec: np.ndarray, k: int, allowed: set[str]) -> list[str]:
-    if snap.embeddings is None:
+    if snap.embeddings is None or snap.pieces is None:
         return []
-    q = qvec / max(float(np.linalg.norm(qvec)), 1e-12)
-    sims = snap.embeddings @ q
-    order = sorted(range(len(sims)), key=lambda i: (-round(float(sims[i]), 3), snap.chunks[i].chunk_id))
+    sims = snap.similarity(qvec)
+    order = sorted(range(len(sims)), key=lambda i: (-float(sims[i]), snap.chunks[i].chunk_id))
     return [snap.chunks[i].chunk_id for i in order if snap.chunks[i].chunk_id in allowed][:k]
 
 
@@ -91,7 +93,8 @@ def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, al
                         trace: dict) -> list[tuple[str, float]]:
     """When a kept passage comes from a yearly report and a newer edition of that report is in the
     library (and allowed by the filters) but not in the list, add the newer edition's best passage
-    by meaning, right after the older one. Plain code, so the latest figures can reach the model."""
+    by meaning, right after the older one. It comes on top of the kept passages, so it pushes none
+    out. Plain code, so the latest figures can reach the model."""
     rows_of: dict[str, list[int]] = {}
     for i, ch in enumerate(snap.chunks):
         if ch.chunk_id in allowed:
@@ -101,6 +104,8 @@ def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, al
         m = _EDITION.match(rep.study)
         if m:
             editions.setdefault(m.group(1), []).append((int(m.group(2)), rid))
+    sims = np.max(np.stack([snap.similarity(q) for q in qvecs]), axis=0)
+
     def study(chunk_id: str) -> str:
         return snap.reports[snap.by_id[chunk_id].report_id].study
 
@@ -119,16 +124,36 @@ def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, al
         rid = max(newer)[1]
         if snap.reports[rid].study in in_list:
             continue
-        rows = rows_of[rid]
-        sims = np.max(np.stack([snap.embeddings[rows] @ (q / max(float(np.linalg.norm(q)), 1e-12)) for q in qvecs]), axis=0)
-        best = min(range(len(rows)), key=lambda i: (-round(float(sims[i]), 3), snap.chunks[rows[i]].chunk_id))
-        new_id = snap.chunks[rows[best]].chunk_id
+        best = min(rows_of[rid], key=lambda i: (-float(sims[i]), snap.chunks[i].chunk_id))
+        new_id = snap.chunks[best].chunk_id
         out.insert(out.index((cid, score)) + 1, (new_id, score))
         in_list.add(snap.reports[rid].study)
         added.append(new_id)
     if added:
         trace["newer_editions"] = added
-    return out[: cfg["final_k"]]
+    return out
+
+
+def top_of_list_first(snap: Snapshot, ranked: list[tuple[str, float]], allowed: set[str]) -> list[tuple[str, float]]:
+    """A long ranking ("Most watched Hindi films on Netflix, January to June 2026") is stored in
+    parts that repeat the same heading, and their scores are almost equal. The question is nearly
+    always about the top of the list, so the parts take their places in list order."""
+    heading = {c: heading_of(snap.by_id[c].text) for c, _ in ranked}
+    out = list(ranked)
+    done = set()
+    for cid, _ in ranked:
+        ch = snap.by_id[cid]
+        key = (ch.report_id, ch.page, heading[cid])
+        if key in done:
+            continue
+        done.add(key)
+        places = [i for i, (c, _) in enumerate(ranked) if
+                  (snap.by_id[c].report_id, snap.by_id[c].page, heading[c]) == key]
+        parts = [c for c in snap.parts_of_page[(ch.report_id, ch.page)]
+                 if c in allowed and heading_of(snap.by_id[c].text) == key[2]]
+        for place, part in zip(places, parts):
+            out[place] = (part, ranked[place][1])
+    return out
 
 
 def rrf(lists: list[list[str]], k: int, weights: list[float] | None = None) -> list[tuple[str, float]]:
@@ -141,7 +166,7 @@ def rrf(lists: list[list[str]], k: int, weights: list[float] | None = None) -> l
 
 def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
     """Why meaning search cannot run for this library, or None if it can."""
-    if snap.embeddings is None:
+    if snap.embeddings is None or snap.pieces is None:
         return "meaning search skipped (the report library was built without it)"
     built_with = (snap.embedding_model or {}).get("model"), (snap.embedding_model or {}).get("revision")
     if built_with != (embedder.id["model"], embedder.id["revision"]):
@@ -188,7 +213,7 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
             except Exception as e:   # keep going with keyword search only
                 trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
 
-    fused = rrf(lists, cfg["rrf_k"], weights)[: cfg["fused_k"]]
+    fused = top_of_list_first(snap, rrf(lists, cfg["rrf_k"], weights)[: cfg["fused_k"]], allowed)
     scores = None
     if cfg["use_rerank"] and llm is not None and fused:
         try:
@@ -219,6 +244,7 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
         ch = snap.by_id[cid]
         rep = snap.reports[ch.report_id]
         evidence.append(Evidence(evidence_id=f"E{n}", chunk_id=cid, report_id=rep.report_id, title=rep.title,
-                                 publisher=rep.publisher, year=rep.year, page=ch.page, url=rep.url,
+                                 publisher=rep.publisher, year=rep.year, page=ch.page, page_to=ch.page_to,
+                                 url=rep.url,
                                  text=ch.text, score=score, kind=rep.kind))
     return evidence, trace

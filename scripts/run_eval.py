@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from media_agent.graph import Agent, render_markdown  # noqa: E402
 from media_agent.nvidia import NvidiaClient, _DiskCache  # noqa: E402
-from media_agent.schemas import Brief  # noqa: E402
+from media_agent.schemas import Brief, study_of  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 questions = yaml.safe_load(open(os.path.join(ROOT, "eval", "questions.yaml"), encoding="utf-8"))
@@ -74,7 +74,7 @@ for q in questions:
     cited = {e.report_id for e in a1.evidence}
     answered = a1.status in ("answered", "partial")
     status_ok = answered if q["expect"] == "answer" else not answered
-    hit = bool(cited & set(q["should_cite"])) if q["should_cite"] else None
+    hit = bool({study_of(c) for c in cited} & {study_of(r) for r in q["should_cite"]}) if q["should_cite"] else None
     same = key(a1) == key(a2)
     row = {"id": q["id"], "status": a1.status, "status_ok": status_ok, "retrieval_hit": hit,
            "same_facts": a1.status == a2.status and facts(a1) == facts(a2),

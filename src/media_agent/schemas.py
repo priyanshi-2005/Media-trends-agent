@@ -36,7 +36,12 @@ class Chunk(BaseModel):
     chunk_id: str            # "<report_id>:p<page>:<n>" - stable across rebuilds
     report_id: str
     page: int                # 1-based PDF page
+    page_to: int = 0         # last page, only when a passage joins the short pages of one ranking list
     text: str
+
+
+def study_of(report_id: str) -> str:
+    return report_id.removesuffix("-full")
 
 
 class Report(BaseModel):
@@ -56,7 +61,7 @@ class Report(BaseModel):
     @property
     def study(self) -> str:
         """The short web page and the complete file (-full) of one study count as one report."""
-        return self.report_id.removesuffix("-full")
+        return study_of(self.report_id)
 
 
 class Evidence(BaseModel):
@@ -67,10 +72,16 @@ class Evidence(BaseModel):
     publisher: str
     year: int
     page: int
+    page_to: int = 0
     url: str
     text: str
     score: float
     kind: str = "full_pdf"
+
+    @property
+    def pages(self) -> str:
+        """"page 4", or "pages 4 to 15" for a joined ranking list."""
+        return f"pages {self.page} to {self.page_to}" if self.page_to > self.page else f"page {self.page}"
 
 
 class Claim(BaseModel):

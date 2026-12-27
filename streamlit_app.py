@@ -126,7 +126,7 @@ def show_answer(ans: FinalAnswer) -> None:
     if ans.evidence:
         st.subheader("Sources")
         st.markdown("\n".join(
-            f"- **[{e.evidence_id}]** {esc(e.title)}, {e.publisher}, {e.year}, page {e.page}"
+            f"- **[{e.evidence_id}]** {esc(e.title)}, {e.publisher}, {e.year}, {e.pages}"
             + KIND_NOTE.get(e.kind, "")
             + f" · [open]({link(e)})" for e in ans.evidence))
     if ans.withheld:
@@ -246,7 +246,7 @@ with how_tab:
     st.markdown("""
 **1. A fixed library.** The reports are downloaded once, read page by page and cut into short passages.
 Each passage keeps its report name and page number. Articles are used only for topics that the reports
-do not cover, and at most 3 of the 8 passages behind an answer can come from articles.
+do not cover, and at most 4 of the 12 passages behind an answer can come from articles.
 
 **2. Finding passages.** For each question the agent runs two searches and combines them:
 *word search* finds passages that share words with the question, and *meaning search* finds passages

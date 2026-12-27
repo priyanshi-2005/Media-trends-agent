@@ -5,7 +5,8 @@ import pytest
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
-from media_agent.prompts import answer_language
+from media_agent.config import settings
+from media_agent.prompts import answer_language, in_language
 from media_agent.retrieve import retrieve
 from media_agent.schemas import Brief, Claim
 from media_agent.validate import validate
@@ -33,7 +34,7 @@ def test_retrieval_is_stable_and_filtered(snap):
     assert ev1[0].chunk_id == "fx-ott-2025:p2:0"
     assert all(e.year >= 2022 for e in ev1)                  # 2019 report filtered out
     assert all(e.report_id == "fx-ott-2025" for e in ev1)    # format filter
-    assert len(ev1) <= 2                                      # at most 2 passages from one report
+    assert len(ev1) <= settings()["retrieval"]["max_per_report"]
 
 
 def test_validator_blocks_invented_numbers_and_ids(snap):
@@ -270,6 +271,27 @@ def test_hindi_question_is_also_searched_in_english(snap, tmp_path):
     assert ans.brief.question == HINDI_Q.question            # the page still shows the user's own words
 
 
+def test_answer_in_the_wrong_language_is_written_again(snap, tmp_path):
+    q = Brief(question="Tier 2 shehron mein log kaunsi OTT series dekhna pasand karte hain?", format="series_ott")
+    hinglish = {**write_up({"E1.1": "x"}), "summary": "Tier 2 mein log crime thriller sabse zyada dekhte hain."}
+    prompts = []
+
+    class Writer(FakeLLM):
+        def chat_json(self, system, user, schema):
+            if "facts" in schema["properties"]:
+                prompts.append(user)
+            return super().chat_json(system, user, schema)
+
+    def second_time_right(chosen):
+        return {**write_up(chosen), **({"summary": hinglish["summary"]} if len(prompts) > 1 else {})}
+
+    ans = make_agent(snap, tmp_path / "1", Writer(pick=[("direct", [CRIME])], write=second_time_right)).ask(q)
+    assert ans.summary == hinglish["summary"] and len(prompts) == 2 and "in Hinglish" in prompts[1]
+    never = Writer(pick=[("direct", [CRIME])], write=write_up)
+    ans = make_agent(snap, tmp_path / "2", never).ask(q)
+    assert ans.status == "answered" and never.write_calls == 2        # asked once more, never in a loop
+
+
 def test_english_question_needs_no_english_version(snap, tmp_path):
     llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
     ans = make_agent(snap, tmp_path, llm).ask(Q)
@@ -310,3 +332,6 @@ def test_number_check_accepts_the_cited_reports_year_only():
 ])
 def test_answer_language(question, language):
     assert answer_language(question).startswith(language)
+    assert in_language(question, answer_language(question))
+    assert not in_language("Going to the cinema is costly.", "Hindi (Devanagari script)")
+    assert not in_language("Going to the cinema is costly.", "Hinglish (Hindi written in English letters)")

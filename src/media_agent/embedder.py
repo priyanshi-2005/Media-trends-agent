@@ -65,10 +65,12 @@ class LocalEmbedder:
         prefix = self.cfg["query_prefix"] if input_type == "query" else self.cfg["passage_prefix"]
         texts = [prefix + t for t in texts]
         batch = self.cfg.get("batch_size", 16)
-        out = []
+        out = np.zeros((len(texts), self.cfg["dimensions"]), np.float32)
+        order = sorted(range(len(texts)), key=lambda i: (len(texts[i]), i))      # texts of similar length together
         for start in range(0, len(texts), batch):
-            out.append(self._run(texts[start:start + batch]))
-        return np.vstack(out) if out else np.zeros((0, self.cfg["dimensions"]), np.float32)
+            rows = order[start:start + batch]
+            out[rows] = self._run([texts[i] for i in rows])
+        return out
 
     def _run(self, texts: list[str]) -> np.ndarray:
         enc = self.tokenizer.encode_batch(texts)

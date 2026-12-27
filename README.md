@@ -62,8 +62,8 @@ flowchart LR
    - *Netflix spreadsheets* list every title in the world. The code keeps the 120 most watched Hindi titles of each list.
    - *Reports that are only pictures* have no text to read. Their tables and key pages are written out in `data/transcripts/`.
    - *News and company articles* are not copied. `data/transcripts/` lists their facts in our own words, with a link to the article.
-4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible.
-5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns each passage into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages.
+4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible. Some reports show a ranking with one title on each page. Those pages are joined into one passage, so the agent can read the list as a list.
+5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns text into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages. This is done for each whole passage, and again for shorter pieces of about 600 characters that start with the report title, year and page heading. The whole passage shows the topic, and the short pieces make one number in the middle of a page easy to find.
 
 The library then stays fixed until it is built again. The agent never searches the open web, so every answer can be traced to a known set of reports.
 
@@ -89,12 +89,12 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 
 1. **Check the question.** The code tidies the wording. If the question has fewer than three words, the agent asks for more detail.
 2. **Look for a saved answer.** If the same question was already answered with the same library and settings, the saved answer is shown word for word.
-3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`.
-   - Word search finds passages that share words with the question. Meaning search finds passages that say the same thing in other words. The two result lists are merged by rank.
+3. **Find passages.** The agent searches the library and keeps the best twelve passages, labelled `E1`, `E2` and so on.
+   - Word search finds passages that share words with the question, also when the word ending differs ("film" and "films"). Meaning search finds passages that say the same thing in other words. The two result lists are merged by rank.
    - For a Hindi or Hinglish question, the language model also writes a short English version, and the agent searches with both. The answer is written in the user's language, but some facts in a Hinglish answer can stay in English.
-   - At most two passages can come from one report, and at most three from articles, so the reports come first. If an older edition of a yearly report is found, the best passage from the newest edition is added, so the latest figures are used.
-4. **Pick the evidence.** The code cuts the passages into small numbered pieces. The language model picks the pieces that answer the question. It does this up to three times, and the code keeps only the pieces picked at least twice. This makes the choice steadier than asking once.
-5. **Write the answer.** The model writes one sentence for each chosen piece, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model.
+   - At most three passages can come from one report, and at most four from articles, so the reports come first. If an older edition of a yearly report is found, the best passage from the newest edition is added on top, so the latest figures are used.
+4. **Pick the evidence.** The code cuts the passages into small numbered sentences. The language model picks the sentences that answer the question. It does this up to three times, and the code keeps only the sentences picked at least twice. This makes the choice steadier than asking once.
+5. **Write the answer.** The model writes one sentence for each chosen one, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model. If the answer comes back in a different language from the question, it is written once more.
 6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
 
 ### Why the answers can be trusted
@@ -107,7 +107,7 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 
 ## Report library
 
-The library has 200 sources, split into 5,017 passages:
+The library has 200 sources, split into 4,853 passages:
 
 - **68 full reports**
 - **56 free highlight pages**, mostly of longer paid reports
@@ -115,13 +115,13 @@ The library has 200 sources, split into 5,017 passages:
 
 | Publisher | Sources | Passages | What they cover |
 |---|---:|---:|---|
-| Ormax Media, some with partners | 144 | 1,443 | Box office, theatre audiences, OTT, micro-dramas, women in film, and analysis of Hindi films and series |
+| Ormax Media, some with partners | 144 | 1,301 | Box office, theatre audiences, OTT, micro-dramas, women in film, and analysis of Hindi films and series |
 | FICCI and EY | 4 | 1,989 | Yearly reports on India's media and entertainment sector, 2023 to 2026 |
 | Ministry of Information and Broadcasting | 3 | 256 | Yearly statistics on film and TV, and a study of Indian studios |
 | Deloitte | 2 | 186 | Money and jobs from film, TV and streaming, video podcasts, micro-dramas |
 | EY, one of them with IAMAI | 3 | 155 | Film exhibition, cable TV, piracy |
-| PVR INOX | 4 | 143 | Cinema visits, occupancy and ticket prices |
 | PwC India | 3 | 133 | Sector forecasts up to 2030 |
+| PVR INOX | 4 | 121 | Cinema visits, occupancy and ticket prices |
 | Primus Partners | 1 | 97 | The streaming industry |
 | Netflix | 6 | 90 | Views and hours of Hindi titles, July 2023 to June 2026 |
 | IAMAI and Kantar | 3 | 87 | Internet and OTT use in cities and villages |
@@ -163,7 +163,7 @@ One answer shows where the agent can still improve. For **who people watch Hindi
 
 The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
 
-The code also has 65 automated tests for reading reports, searching, picking evidence, checking facts, handling failures and the web page.
+The code also has 82 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -231,9 +231,10 @@ scripts/                  Report download, tests of search and answers, key chec
 tests/                    Automated tests
 src/media_agent/
   graph.py                Runs the steps and formats the answer
+  pieces.py               Cuts passages into shorter pieces for meaning search
   retrieve.py             Finds the passages
   embedder.py             Runs the open-source search model
-  snippets.py             Cuts passages into pieces and counts the votes
+  snippets.py             Cuts passages into sentences and counts the votes
   prompts.py              Instructions and answer forms for the model
   validate.py             Checks sources and numbers
   layout.py               Reads PDF pages in the right order

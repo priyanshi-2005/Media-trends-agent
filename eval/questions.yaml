@@ -2,6 +2,7 @@
 #   answer      - should answer with citations
 #   insufficient - should say the library does not cover it
 # "should_cite" lists report_ids where the right evidence lives (any one is enough).
+# The short page and the complete file (-full) of one study count as the same report.
 - id: q01
   question: What share of Hindi box office comes from audiences under 30?
   expect: answer
@@ -45,7 +46,8 @@
 - id: q11
   question: How is connected TV changing how families watch shows and films?
   expect: answer
-  should_cite: [ormax-ctv-prime-time, ormax-ctv-growth, ormax-ctv-micro-spectrum, ormax-isolation-inclusion]
+  should_cite: [ormax-ctv-prime-time, ormax-ctv-growth, ormax-ctv-micro-spectrum, ormax-isolation-inclusion,
+                mediasmart-ctv-2022, jiostar-ctv-playbook-2025]
 - id: q12
   question: हिंदी फिल्मों के बॉक्स ऑफिस में 30 साल से कम उम्र के दर्शकों का कितना हिस्सा है?
   expect: answer

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import re
+from collections import Counter
 from itertools import groupby
 from pathlib import Path
 
@@ -180,7 +181,44 @@ def chunk_report(report: Report, path: Path) -> list[Chunk]:
         n = counts.get(page, 0)
         counts[page] = n + 1
         chunks.append(Chunk(chunk_id=f"{report.report_id}:p{page}:{n}", report_id=report.report_id, page=page, text=text))
-    return chunks
+    return join_short_pages(chunks, report.title)
+
+
+# Some reports show a ranking with one title on each page ("1, SPECIAL OPS S2, 29.6 Mn").
+# One title alone does not say what the list is, so such pages are joined into one passage,
+# with the title of the report as its heading.
+SHORT_PAGE = 200         # letters
+MIN_SHORT_PAGES = 4      # this many short pages in a row are one list
+MAX_JOINED_PAGES = 12    # the length of one joined passage
+
+
+def join_short_pages(chunks: list[Chunk], title: str) -> list[Chunk]:
+    """Joins runs of very short pages. The passage records its first and last page."""
+    parts_of = Counter(c.page for c in chunks)
+    out: list[Chunk] = []
+    run: list[Chunk] = []
+
+    def close_run() -> None:
+        if len(run) < MIN_SHORT_PAGES:
+            out.extend(run)
+        else:
+            for start in range(0, len(run), MAX_JOINED_PAGES):
+                part = run[start:start + MAX_JOINED_PAGES]
+                lines = [", ".join(ln.strip() for ln in c.text.splitlines() if ln.strip()) for c in part]
+                heading = f"{title}: list on pages {part[0].page} to {part[-1].page}"
+                out.append(part[0].model_copy(update={"page_to": part[-1].page, "text": "\n\n".join([heading, *lines])}))
+        run.clear()
+
+    for c in chunks:
+        short = parts_of[c.page] == 1 and len(c.text) < SHORT_PAGE
+        if run and not (short and c.page == run[-1].page + 1):
+            close_run()
+        if short:
+            run.append(c)
+        else:
+            out.append(c)
+    close_run()
+    return out
 
 
 def _parts(raw: str) -> list[str]:

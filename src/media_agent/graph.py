@@ -7,7 +7,8 @@
 
 Every arrow is decided by ordinary Python in the route_* functions below.
 The model only picks snippets in `select` (several times, code counts the votes) and
-phrases them in `write`. Code attaches the citations and `validate` checks the numbers.
+phrases them in `write`. Code attaches the citations, and `validate` checks the numbers and
+the answer language (Hindi, Hinglish or English, the same as the question).
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ from .embedder import model_id, shared_embedder
 from .index import Snapshot
 from .nvidia import _DiskCache
 from .prompts import (SEARCH_SCHEMA, SEARCH_SYSTEM, SELECT_SCHEMA, SELECT_SYSTEM, WRITE_SYSTEM, answer_language,
-                      search_prompt, select_prompt, write_prompt, write_schema)
+                      in_language, search_prompt, select_prompt, write_prompt, write_schema)
 from .retrieve import retrieve
 from .schemas import Brief, Claim, Evidence, FinalAnswer, ModelAnswer
 from .snippets import Snippet, split_evidence, tally
@@ -49,6 +50,7 @@ class State(TypedDict, total=False):
     draft: ModelAnswer
     claims: list[Claim]
     withheld: list[dict]
+    wrong_language: bool
     attempts: int
     english: str | None
     english_failed: bool
@@ -135,6 +137,8 @@ class Agent:
         feedback = ""
         if state.get("withheld"):
             feedback = "\n".join(f"- {w['claim']}: {w['reason']}" for w in state["withheld"])
+        if state.get("wrong_language"):
+            feedback += f"\n- Write the summary, facts, ideas and gaps in {answer_language(state['brief'].question)}, not in English."
         chosen = state["selected"]
         raw = self.llm.chat_json(WRITE_SYSTEM, write_prompt(state["brief"], state["evidence"], chosen, feedback),
                                  write_schema(chosen))
@@ -148,7 +152,8 @@ class Agent:
 
     def do_validate(self, state: State) -> State:
         kept, withheld = validate(state["draft"].claims, state["evidence"])
-        return {"claims": kept, "withheld": withheld}
+        wrong = not in_language(state["draft"].summary, answer_language(state["brief"].question))
+        return {"claims": kept, "withheld": withheld, "wrong_language": wrong}
 
     def finish(self, state: State) -> State:
         if state.get("answer"):            # clarification or cache hit already set it
@@ -207,7 +212,8 @@ class Agent:
     @staticmethod
     def route_validate(state: State) -> str:
         no_facts = not any(c.type == "fact" for c in state["claims"])
-        return "write" if (no_facts and state["withheld"] and state["attempts"] < 2) else "finish"
+        write_again = (no_facts and state["withheld"]) or state["wrong_language"]
+        return "write" if write_again and state["attempts"] < 2 else "finish"
 
     def _build(self):
         g = StateGraph(State)
@@ -273,7 +279,7 @@ def render_markdown(ans: FinalAnswer) -> str:
         out += ["", "### Gaps in the evidence"] + [f"- {g}" for g in ans.gaps]
     if ans.evidence:
         out += ["", "### Sources"]
-        out += [f"- **[{e.evidence_id}]** {e.title}, {e.publisher} ({e.year}), page {e.page}"
+        out += [f"- **[{e.evidence_id}]** {e.title}, {e.publisher} ({e.year}), {e.pages}"
                 + {"public_highlights": " (public highlights)", "article": " (article)"}.get(e.kind, "")
                 + (f". [link]({e.url}#page={e.page})" if e.url.endswith(".pdf") else f". [link]({e.url})")
                 for e in ans.evidence]

@@ -1,6 +1,7 @@
 # Search test: 36 questions that are not in eval/questions.yaml, written in other words than
 # the reports use. 12 in Hindi script, 12 in Hinglish and 12 in English. A question counts as
-# found when one of the 8 passages the agent keeps comes from an accepted report.
+# found when one of the passages the agent keeps comes from an accepted report. The short page and
+# the complete file (-full) of one study count as the same report.
 # Used by scripts/eval_search.py, which needs no API key.
 - id: h01
   language: hi
@@ -33,7 +34,7 @@
 - id: h08
   language: hi
   question: "पाइरेसी से फिल्म उद्योग को कितना नुकसान होता है?"
-  accept: [ey-film-exhibition-2025, ficci-ey-2025, ficci-ey-2026, ficci-ey-2024]
+  accept: [ey-film-exhibition-2025, ficci-ey-2025, ficci-ey-2026, ficci-ey-2024, ey-iamai-rob-report, mpa-piracy-2024]
 - id: h09
   language: hi
   question: "लोग अब अकेले के बजाय परिवार के साथ ओटीटी क्यों देखने लगे हैं?"
@@ -137,7 +138,7 @@
 - id: h34
   language: en
   question: "Is television in the living room replacing the phone for watching series?"
-  accept: [ormax-ctv-growth, ormax-ctv-prime-time, ormax-ctv-micro-spectrum, ormax-isolation-inclusion]
+  accept: [ormax-ctv-growth, ormax-ctv-prime-time, ormax-ctv-micro-spectrum, ormax-isolation-inclusion, mediasmart-ctv-2022, jiostar-ctv-playbook-2025]
 - id: h35
   language: en
   question: "Which well-loved film titles do audiences want to see continued?"

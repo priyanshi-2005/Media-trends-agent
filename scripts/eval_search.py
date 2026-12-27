@@ -24,7 +24,7 @@ from media_agent.embedder import LocalEmbedder  # noqa: E402
 from media_agent.graph import english_version  # noqa: E402
 from media_agent.index import Snapshot  # noqa: E402
 from media_agent.retrieve import retrieve  # noqa: E402
-from media_agent.schemas import Brief  # noqa: E402
+from media_agent.schemas import Brief, study_of  # noqa: E402
 
 LANGS = {"hi": "Hindi script", "hing": "Hinglish", "en": "English"}
 
@@ -59,14 +59,15 @@ def main() -> None:
     totals = {k: 0 for k in [*LANGS, "all"]}
     rows, times = [], []
     for q in questions:
-        brief, accept = Brief(question=q["question"]), set(q["accept"])
+        brief, accept = Brief(question=q["question"]), {study_of(r) for r in q["accept"]}
         word, _ = retrieve(snap, brief, None, None)
         t = time.time()
         full, trace = retrieve(snap, brief, None, embedder)
         times.append(time.time() - t)
         if trace["degraded"]:
             raise SystemExit(f"meaning search did not run: {trace['degraded']}")
-        found = {"word": any(e.report_id in accept for e in word), "full": any(e.report_id in accept for e in full)}
+        found = {"word": any(study_of(e.report_id) in accept for e in word),
+                 "full": any(study_of(e.report_id) in accept for e in full)}
         english = None
         if llm:
             try:
@@ -74,7 +75,7 @@ def main() -> None:
             except Exception as e:   # counted as a search without the English version
                 print(f"WARNING {q['id']}: no English version ({type(e).__name__})", file=sys.stderr)
             withen, _ = retrieve(snap, brief, None, embedder, english or None)
-            found["english"] = any(e.report_id in accept for e in withen)
+            found["english"] = any(study_of(e.report_id) in accept for e in withen)
         for k in (q["language"], "all"):
             totals[k] += 1
             for mode in found:

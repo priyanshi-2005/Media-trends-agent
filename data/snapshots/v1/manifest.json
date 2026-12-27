@@ -1,7 +1,7 @@
 {
  "snapshot": "v1",
  "reports": 200,
- "chunks": 5017,
+ "chunks": 4853,
  "missing_sources": [],
  "kept_from_last_build": [
   "bcg-meta-big-picture",
@@ -155,10 +155,13 @@
   "file": "onnx/model_qint8_avx512_vnni.onnx",
   "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
   "dimensions": 384,
-  "embeddings.npy": "07772f746c945df3aba04409c837a158ed1a2e48a7caf2dfea8c41ccd07c278e"
+  "pieces": 10388,
+  "embeddings.npy": "2c43755051418a5879708b143a850849c1359ec9f77ea27bc05c824dea106e95",
+  "pieces.npy": "b990e6907710476a67160895ca25eb71e3b8b1d23ab90bcba7f4affb77cfbaf5",
+  "piece_rows.npy": "e102d7e0ddd7ffece299d67a64165f8c672ac396840c68bc833f4d39fec80a40"
  },
  "hashes": {
   "reports.json": "c396ace706506de8f407b938c0eef3082cb53df3c1757068133e35f33c101904",
-  "chunks.jsonl": "a2b615e29c69b2b632e7f9a3ce66921bacdc7df7fb88c3ef086c27b36718258d"
+  "chunks.jsonl": "58669cd2a00fdee42b77baedd60b15f9fe49c4448db0da8361374d2a367313e9"
  }
 }
