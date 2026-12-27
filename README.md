@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/priyanshi-2005/Media-trends-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshi-2005/Media-trends-agent/actions/workflows/ci.yml)
 
-Media Trends Agent answers questions about Hindi film and series audiences in India. It uses only a fixed library of 55 public media reports from 2022 to 2026, and shows the report and page behind every fact. If the reports do not answer a question, it says "Not enough evidence" instead of guessing.
+Media Trends Agent answers questions about Hindi film and series audiences in India. It uses only a fixed library of 124 public media reports and 76 short articles from 2022 to 2026, and shows the source and page behind every fact. If the reports do not answer a question, it says "Not enough evidence" instead of guessing.
 
 **Live app:** https://priyanshi-2005-media-trends-agent-streamlit-app-h2smva.streamlit.app/ (no account needed)
 
@@ -49,16 +49,19 @@ The project has two parts. The first builds the report library ahead of time. Th
 
 ```mermaid
 flowchart LR
-  A[Approved report list] --> B[Download PDFs and web pages]
+  A[Approved report list] --> B[Download PDFs, web pages and spreadsheets]
   B --> C[Read the text page by page]
   C --> D[Split it into short passages]
   D --> E[Make the passages searchable]
   E --> F[(Report library)]
 ```
 
-1. **Report list.** `data/catalogue.csv` lists the approved reports. Nothing else can enter the library.
-2. **Download.** A script gets each PDF or web page from its publisher.
-3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This lowers the risk of a number being linked to the wrong topic.
+1. **Report list.** `data/catalogue.csv` lists the approved reports and articles. Nothing else can enter the library.
+2. **Download.** A script gets each PDF, web page or spreadsheet from its publisher. If a site refuses the download, the build keeps the text it read from the same file the last time. If a report is missing, the build stops.
+3. **Read.** PyMuPDF reads the text. Many reports have two columns, charts and tables, so the code reads one column at a time and keeps each chart label next to its number. This lowers the risk of a number being linked to the wrong topic. Three kinds of sources are read in another way:
+   - *Netflix spreadsheets* list every title in the world. The code keeps the 120 most watched Hindi titles of each list.
+   - *Reports that are only pictures* have no text to read. Their tables and key pages are written out in `data/transcripts/`.
+   - *News and company articles* are not copied. `data/transcripts/` lists their facts in our own words, with a link to the article.
 4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible.
 5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns each passage into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages.
 
@@ -89,7 +92,7 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 3. **Find passages.** The agent searches the library and keeps up to eight passages, labelled `E1` to `E8`.
    - Word search finds passages that share words with the question. Meaning search finds passages that say the same thing in other words. The two result lists are merged by rank.
    - For a Hindi or Hinglish question, the language model also writes a short English version, and the agent searches with both. The answer is written in the user's language, but some facts in a Hinglish answer can stay in English.
-   - At most two passages can come from one report. If an older edition of a yearly report is found, the best passage from the newest edition is added, so the latest figures are used.
+   - At most two passages can come from one report, and at most three from articles, so the reports come first. If an older edition of a yearly report is found, the best passage from the newest edition is added, so the latest figures are used.
 4. **Pick the evidence.** The code cuts the passages into small numbered pieces. The language model picks the pieces that answer the question. It does this up to three times, and the code keeps only the pieces picked at least twice. This makes the choice steadier than asking once.
 5. **Write the answer.** The model writes one sentence for each chosen piece, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model.
 6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
@@ -104,17 +107,29 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 
 ## Report library
 
-The library has 55 reports, split into 2,375 passages.
+The library has 200 sources, split into 5,017 passages:
 
-| Publisher | Reports | Passages | What they cover |
+- **68 full reports**
+- **56 free highlight pages**, mostly of longer paid reports
+- **76 short articles**, only on topics that the reports do not cover, such as horror films, romcoms, small-town stories and TV heroines
+
+| Publisher | Sources | Passages | What they cover |
 |---|---:|---:|---|
-| Ormax Media | 48 | 262 | Box office, theatre audiences and OTT (free public articles and PDFs) |
+| Ormax Media, some with partners | 144 | 1,443 | Box office, theatre audiences, OTT, micro-dramas, women in film, and analysis of Hindi films and series |
 | FICCI and EY | 4 | 1,989 | Yearly reports on India's media and entertainment sector, 2023 to 2026 |
+| Ministry of Information and Broadcasting | 3 | 256 | Yearly statistics on film and TV, and a study of Indian studios |
+| Deloitte | 2 | 186 | Money and jobs from film, TV and streaming, video podcasts, micro-dramas |
+| EY, one of them with IAMAI | 3 | 155 | Film exhibition, cable TV, piracy |
+| PVR INOX | 4 | 143 | Cinema visits, occupancy and ticket prices |
+| PwC India | 3 | 133 | Sector forecasts up to 2030 |
+| Primus Partners | 1 | 97 | The streaming industry |
+| Netflix | 6 | 90 | Views and hours of Hindi titles, July 2023 to June 2026 |
+| IAMAI and Kantar | 3 | 87 | Internet and OTT use in cities and villages |
 | KPMG India | 1 | 73 | Film cities |
-| EY | 1 | 43 | Film exhibition in India |
-| Ipsos India | 1 | 8 | How viewers choose what to watch on OTT |
+| Research papers | 2 | 69 | Patterns in 70 years of Bollywood films, and content-driven cinema |
+| 24 other sources | 24 | 296 | BCG, GroupM, Media Partners Asia, YouGov, IMDb, Geena Davis Institute and others |
 
-The [report list](data/catalogue.csv) has the link to every report. It has 61 approved reports, and six are not in the library because their files could not be downloaded. The repository stores the extracted passages, not the original files. All rights remain with the publishers.
+The [report list](data/catalogue.csv) has the link to every source. Seven more reports on it are marked `unavailable`, because their files cannot be downloaded. The repository stores the extracted passages, not the original files. All rights remain with the publishers.
 
 ## Test results
 
@@ -148,7 +163,7 @@ One answer shows where the agent can still improve. For **who people watch Hindi
 
 The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
 
-The code also has 55 automated tests for reading PDFs, searching, picking evidence, checking facts, handling failures and the web page.
+The code also has 65 automated tests for reading reports, searching, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -209,6 +224,7 @@ The live app runs on Streamlit Community Cloud and updates after every push to `
 streamlit_app.py          The web page
 config/settings.yaml      Models and settings
 data/catalogue.csv        The approved report list
+data/transcripts/         Written-out picture pages and facts noted from articles
 data/snapshots/v1/        The report library
 eval/                     Test questions and results
 scripts/                  Report download, tests of search and answers, key check
@@ -232,6 +248,7 @@ src/media_agent/
 - **Search can miss a report when the question uses very different words.** In the search test this happened most with reworded English, where it found the right report for half of the questions. If an answer misses the point, try simpler words or the words a report would use.
 - **Older reports can say "now".** A fact from a 2022 report may describe 2022 as today. Check the year shown with the source.
 - **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
-- **Most Ormax Media sources are free highlights** of longer paid reports.
-- **Charts are only partly read.** The text in a chart is read, but a number can lose its label. Charts saved as pictures are not read.
+- **Many Ormax Media sources are free highlights** of longer paid reports.
+- **Company figures are not checked by others.** Some articles report a company's own numbers. The passage says so.
+- **Charts are only partly read.** The text in a chart is read, but a number can lose its label. Most charts saved as pictures are not read.
 - **The free NVIDIA plan has a speed limit,** so answers are slower when many people ask at once.
