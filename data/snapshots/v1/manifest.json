@@ -4,6 +4,7 @@
  "chunks": 5017,
  "missing_sources": [],
  "kept_from_last_build": [
+  "bcg-meta-big-picture",
   "ormax-accompaniment-2024",
   "ormax-art-ageing-stars",
   "ormax-art-angry-young-man",
@@ -143,9 +144,19 @@
   "ormax-top50-h1-2025",
   "ormax-top50-h1-2025-full",
   "ormax-watchlist-h1-2026",
-  "ormax-watchlist-h1-2026-full"
+  "ormax-watchlist-h1-2026-full",
+  "pwc-outlook-india-2023",
+  "pwc-outlook-india-2025",
+  "pwc-outlook-india-2026"
  ],
- "embeddings": null,
+ "embeddings": {
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "file": "onnx/model_qint8_avx512_vnni.onnx",
+  "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+  "dimensions": 384,
+  "embeddings.npy": "07772f746c945df3aba04409c837a158ed1a2e48a7caf2dfea8c41ccd07c278e"
+ },
  "hashes": {
   "reports.json": "c396ace706506de8f407b938c0eef3082cb53df3c1757068133e35f33c101904",
   "chunks.jsonl": "a2b615e29c69b2b632e7f9a3ce66921bacdc7df7fb88c3ef086c27b36718258d"
