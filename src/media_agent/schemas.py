@@ -47,9 +47,16 @@ class Report(BaseModel):
     url: str
     formats: list[str] = []
     language: str = "en"
-    kind: str = "full_pdf"      # full_pdf | public_highlights (summary page of a paid report)
+    kind: str = "full_pdf"      # full_pdf | public_highlights (summary page of a paid report) | article
     status: str = "candidate"   # candidate | approved | excluded
     notes: str = ""
+    file_url: str = ""          # where the file itself is, when url is a web page about the report
+    pages: str = ""             # the pages to use, such as "69-95,135-143" (empty = all pages)
+
+    @property
+    def study(self) -> str:
+        """The short web page and the complete file (-full) of one study count as one report."""
+        return self.report_id.removesuffix("-full")
 
 
 class Evidence(BaseModel):

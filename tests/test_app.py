@@ -13,7 +13,7 @@ APP = str(Path(__file__).resolve().parents[1] / "streamlit_app.py")
 
 def answer_for(brief: Brief) -> FinalAnswer:
     ev = Evidence(evidence_id="E1", chunk_id="r:p2:0", report_id="r", title="Test report", publisher="Ormax Media",
-                  year=2025, page=2, url="https://example.org/r.pdf", text="57 percent.", score=1.0)
+                  year=2025, page=2, url="https://example.org/r.pdf", text="57 percent.", score=1.0, kind="article")
     return FinalAnswer(status="answered", brief=brief, summary=f"Summary for: {brief.question}",
                        claims=[Claim(text="57 percent are under 30.", type="fact", evidence_ids=["E1"])],
                        evidence=[ev], fingerprint={"snapshot": "v1@test", "workflow_version": "test"})
@@ -73,6 +73,8 @@ def test_new_answer_replaces_the_old_one(app):
     app.text_area(key="question").input("How big is India's OTT audience?")
     app.button(key="ask").click().run()
     text = page_text(app)
+    assert not app.exception
+    assert "Test report, Ormax Media, 2025, page 2 (article)" in text
     assert "Summary for: How big" in text and "Summary for: What share" not in text
     assert "Your question:** How big is India's OTT audience?" in text      # the question stays above its answer
     assert any("Answered" in s.value for s in app.success)

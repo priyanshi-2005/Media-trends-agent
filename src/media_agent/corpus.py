@@ -3,11 +3,16 @@
 The catalogue (data/catalogue.csv) is the human-approved list of reports.
 Only rows with status=approved enter a snapshot. Each PDF page keeps its page
 number, which is what makes every citation checkable.
+
+Some sources are not downloaded. Their text is in data/transcripts/ instead:
+  - a few reports are pictures without readable text; their pages were written out by hand
+  - news and company articles are not copied; the file lists their facts in our own words
 """
 from __future__ import annotations
 
 import csv
 import re
+from itertools import groupby
 from pathlib import Path
 
 from .config import DATA_DIR
@@ -16,6 +21,7 @@ from .schemas import Chunk, Report
 
 CATALOGUE = DATA_DIR / "catalogue.csv"
 RAW_DIR = DATA_DIR / "raw"
+TRANSCRIPT_DIR = DATA_DIR / "transcripts"
 MAX_CHARS = 1800      # long pages are split so one chunk stays focused
 
 
@@ -31,6 +37,7 @@ def load_catalogue(path: Path = CATALOGUE, only_approved: bool = True) -> list[R
             language=r.get("language", "en").strip() or "en",
             kind=(r.get("kind") or "full_pdf").strip(),
             status=r.get("status", "candidate").strip(), notes=r.get("notes", "").strip(),
+            file_url=(r.get("file_url") or "").strip(), pages=(r.get("pages") or "").strip(),
         )
         if not only_approved or rep.status == "approved":
             reports.append(rep)
@@ -55,7 +62,19 @@ def clean_web_text(text: str) -> str:
     lines = [ln for ln in text.splitlines() if not ln.startswith("Source: http")]
     text = "\n".join(ln for ln in lines if ln.strip() not in WEB_NOISE_LINES)
     cut = min((i for i in (text.find(m) for m in WEB_FOOTER_MARKERS) if i > 0), default=len(text))
-    return text[:cut].strip()
+    lines = [ln for ln, _ in groupby(text[:cut].strip().split("\n"))]     # the title is often repeated
+    return "\n".join(_without_author_box(lines)).strip()
+
+
+def _without_author_box(lines: list[str]) -> list[str]:
+    """Leaves out the writers' biographies under an article: they start at the first line that
+    is only the name of a writer from the "By ..." line at the top."""
+    by = next((i for i, ln in enumerate(lines[:15]) if ln.startswith("By ")), None)
+    if by is None:
+        return lines
+    writers = {name.strip() for name in lines[by][3:].split(",")}
+    end = next((i for i in range(by + 1, len(lines)) if lines[i].strip() in writers), len(lines))
+    return lines[:end]
 
 
 def _split(text: str) -> list[str]:
@@ -79,29 +98,91 @@ def _split(text: str) -> list[str]:
     return [p[i:i + MAX_CHARS] for p in parts for i in range(0, len(p), MAX_CHARS)]
 
 
-def find_source_file(report_id: str, raw_dir: Path = RAW_DIR) -> Path | None:
-    for ext in (".pdf", ".txt", ".md"):
+def find_source_file(report_id: str, raw_dir: Path = RAW_DIR, transcript_dir: Path = TRANSCRIPT_DIR) -> Path | None:
+    written_out = transcript_dir / f"{report_id}.md"
+    if written_out.exists():
+        return written_out
+    for ext in (".pdf", ".xlsx", ".txt", ".md"):
         p = raw_dir / f"{report_id}{ext}"
         if p.exists():
             return p
     return None
 
 
-def chunk_report(report: Report, path: Path) -> list[Chunk]:
-    """PDF -> one or more chunks per page. .txt/.md files use '\\f' as a page break."""
+def parse_pages(spec: str) -> set[int]:
+    """"3-5,9" -> {3, 4, 5, 9}. An empty text means every page, returned as an empty set."""
+    out: set[int] = set()
+    for part in filter(None, (p.strip() for p in spec.split(","))):
+        first, _, last = part.partition("-")
+        out.update(range(int(first), int(last or first) + 1))
+    return out
+
+
+_PAGE_MARK = re.compile(r"^=== page (\d+) ===$", flags=re.M)     # used in data/transcripts/
+
+
+def _read_pages(path: Path) -> list[tuple[int, str]]:
+    """(page number, text) for each page of a downloaded report."""
     if path.suffix == ".pdf":
         import pymupdf
         with pymupdf.open(path) as doc:
-            pages = [page_text(page) for page in doc]
+            return [(n, page_text(page)) for n, page in enumerate(doc, start=1)]
+    raw = path.read_text(encoding="utf-8")
+    marked = _PAGE_MARK.split(raw)
+    if len(marked) > 1:
+        return [(int(n), text) for n, text in zip(marked[1::2], marked[2::2])]
+    parts = raw.split("\f")
+    if raw.startswith("Source: http"):
+        parts = [clean_web_text(p) for p in parts]
+    return list(enumerate(parts, start=1))
+
+
+# Netflix lists every title in the world in one spreadsheet, without a language column.
+# Hindi titles are recognised by their Hindi (Devanagari) name or by "(Hindi)" after the name.
+_HINDI_TITLE = re.compile(r"[\u0900-\u097f]|\(Hindi\)")
+_TITLES_PER_PASSAGE = 12
+_MAX_TITLES = 120        # per sheet; the titles below that have very few views
+
+
+def _netflix_passages(path: Path) -> list[tuple[int, str]]:
+    """(sheet number, passage) with the Hindi titles of a Netflix "What We Watched" spreadsheet."""
+    import openpyxl
+    out = []
+    for sheet_no, sheet in enumerate(openpyxl.load_workbook(path, read_only=True), start=1):
+        rows = [[c for c in row if c is not None] for row in sheet.iter_rows(values_only=True)]
+        rows = [r for r in rows if r]
+        period = re.search(r"from (\w+ to \w+ \d{4})", " ".join(str(r[0]) for r in rows[:5])).group(1)
+        kind = "films" if sheet.title.lower().startswith(("film", "movie")) else "series and shows"
+        titles = [r for r in rows if len(r) >= 5 and _HINDI_TITLE.search(str(r[0])) and isinstance(r[-1], int)]
+        titles.sort(key=lambda r: (-r[-1], str(r[0])))
+        titles = titles[:_MAX_TITLES]
+        for start in range(0, len(titles), _TITLES_PER_PASSAGE):
+            lines = [f"Most watched Hindi {kind} on Netflix worldwide, {period}, by number of views."]
+            for rank, r in enumerate(titles[start:start + _TITLES_PER_PASSAGE], start=start + 1):
+                name = str(r[0]).split(" // ")[0].strip()
+                lines.append(f"Number {rank}, {name}: {r[-1] / 1e6:.1f} million views, "
+                             f"{r[-3] / 1e6:.1f} million hours viewed.")
+            out.append((sheet_no, "\n".join(lines)))
+    return out
+
+
+def chunk_report(report: Report, path: Path) -> list[Chunk]:
+    """One or more passages per page. Pages keep their number, so every fact can be checked."""
+    if path.suffix == ".xlsx":
+        passages = _netflix_passages(path)
     else:
-        raw = path.read_text(encoding="utf-8")
-        pages = [clean_web_text(p) for p in raw.split("\f")] if raw.startswith("Source: http") else raw.split("\f")
+        wanted = parse_pages(report.pages)
+        passages = [(page, part) for page, raw in _read_pages(path) if not wanted or page in wanted
+                    for part in _parts(raw)]
+    counts: dict[int, int] = {}
     chunks = []
-    for pno, raw in enumerate(pages, start=1):
-        text = _clean(raw)
-        if len(text) < 40:          # blank, cover or image-only page
-            continue
-        for n, part in enumerate(_split(text)):
-            chunks.append(Chunk(chunk_id=f"{report.report_id}:p{pno}:{n}",
-                                report_id=report.report_id, page=pno, text=part))
+    for page, text in passages:
+        n = counts.get(page, 0)
+        counts[page] = n + 1
+        chunks.append(Chunk(chunk_id=f"{report.report_id}:p{page}:{n}", report_id=report.report_id, page=page, text=text))
     return chunks
+
+
+def _parts(raw: str) -> list[str]:
+    text = _clean(raw)
+    return _split(text) if len(text) >= 40 else []       # skip blank, cover and picture-only pages

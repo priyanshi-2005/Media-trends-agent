@@ -1,7 +1,7 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.4.0"
+workflow_version: "0.5.0"
 prompt_version: "answer-v7"
 search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
@@ -54,6 +54,7 @@ retrieval:
   final_k: 8          # evidence passages given to the writer model
   min_evidence: 2     # fewer than this -> "insufficient evidence"
   max_per_report: 2   # at most this many of the final passages from one report
+  max_articles: 3     # at most this many of the final passages from articles, so reports come first
   dense_weight_not_english: 2.0   # meaning search counts double for Hindi and Hinglish questions
   max_newer_editions: 2   # add the newest edition of a yearly report when an older one is kept (0 = off)
   search_in_english: true   # also search with an English version of Hindi and Hinglish questions

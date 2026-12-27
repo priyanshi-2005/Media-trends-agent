@@ -1,6 +1,7 @@
 """Downloads approved reports listed in data/catalogue.csv into data/raw/.
 
   * PDF links  -> data/raw/<report_id>.pdf
+  * Netflix spreadsheets -> data/raw/<report_id>.xlsx
   * Web pages  -> data/raw/<report_id>.md  (visible text only, scripts/menus removed)
 
 Pages that need a login must be saved by hand into data/raw/ with the same file name.
@@ -59,7 +60,7 @@ def main():
             print("have   ", r.report_id)
             continue
         try:
-            resp = requests.get(r.url, timeout=60, headers={"User-Agent": "media-trends-agent/0.1 (research)"})
+            resp = requests.get(r.file_url or r.url, timeout=60, headers={"User-Agent": "media-trends-agent/0.1 (research)"})
             resp.raise_for_status()
         except requests.RequestException as e:
             print("FAILED ", r.report_id, e)
@@ -67,6 +68,9 @@ def main():
         if resp.content[:4] == b"%PDF":
             (RAW_DIR / f"{r.report_id}.pdf").write_bytes(resp.content)
             print("pdf    ", r.report_id, len(resp.content) // 1024, "KB")
+        elif resp.content[:2] == b"PK" and (r.file_url or r.url).lower().endswith(".xlsx"):
+            (RAW_DIR / f"{r.report_id}.xlsx").write_bytes(resp.content)
+            print("sheet  ", r.report_id, len(resp.content) // 1024, "KB")
         elif "html" in resp.headers.get("content-type", ""):
             text = html_to_text(resp.text)
             if any(sign in text.lower() for sign in BLOCKED_PAGE):

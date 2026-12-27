@@ -28,23 +28,46 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _file_key(rep: Report) -> tuple[str, str, str, str]:
+    return rep.report_id, rep.url, rep.file_url, rep.pages
+
+
+def _passages_of_last_build(folder: Path) -> dict[tuple, list[Chunk]]:
+    """Passages of the library that this build replaces, by report file. Some sites refuse
+    automated downloads on some days, and a report must not disappear because of that."""
+    if not (folder / "reports.json").exists() or not (folder / "chunks.jsonl").exists():
+        return {}
+    reports = {r["report_id"]: Report(**r) for r in json.loads((folder / "reports.json").read_text(encoding="utf-8"))}
+    out: dict[tuple, list[Chunk]] = {}
+    with open(folder / "chunks.jsonl", encoding="utf-8") as f:
+        for line in f:
+            c = Chunk(**json.loads(line))
+            out.setdefault(_file_key(reports[c.report_id]), []).append(c)
+    return out
+
+
 def build_snapshot(name: str, embedder=None, catalogue_path: Path | None = None,
                    raw_dir: Path | None = None, out_root: Path | None = None) -> dict:
     from . import corpus
 
-    reports = load_catalogue(catalogue_path or corpus.CATALOGUE)
-    chunks: list[Chunk] = []
-    missing = []
-    for rep in reports:
-        src = find_source_file(rep.report_id, raw_dir or corpus.RAW_DIR)
-        if not src:
-            missing.append(rep.report_id)
-            continue
-        chunks.extend(chunk_report(rep, src))
-    chunks.sort(key=lambda c: (c.report_id, c.page, c.chunk_id))
-
     out = (out_root / name) if out_root else snapshot_dir(name)
     out.mkdir(parents=True, exist_ok=True)
+    before = _passages_of_last_build(out)
+
+    reports = load_catalogue(catalogue_path or corpus.CATALOGUE)
+    chunks: list[Chunk] = []
+    missing, kept = [], []
+    for rep in reports:
+        src = find_source_file(rep.report_id, raw_dir or corpus.RAW_DIR)
+        if src:
+            chunks.extend(chunk_report(rep, src))
+        elif _file_key(rep) in before:     # the site refused the download today: the same file was read before
+            chunks.extend(before[_file_key(rep)])
+            kept.append(rep.report_id)
+        else:
+            missing.append(rep.report_id)
+    chunks.sort(key=lambda c: (c.report_id, c.page, c.chunk_id))
+
     (out / "reports.json").write_text(
         json.dumps([r.model_dump() for r in reports], ensure_ascii=False, indent=1), encoding="utf-8")
     with open(out / "chunks.jsonl", "w", encoding="utf-8") as f:
@@ -78,6 +101,7 @@ def build_snapshot(name: str, embedder=None, catalogue_path: Path | None = None,
         "reports": len(reports),
         "chunks": len(chunks),
         "missing_sources": missing,
+        "kept_from_last_build": kept,
         "embeddings": emb_info,
         "hashes": {
             "reports.json": sha256((out / "reports.json").read_text(encoding="utf-8")),

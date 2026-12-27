@@ -97,31 +97,34 @@ def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, al
         if ch.chunk_id in allowed:
             rows_of.setdefault(ch.report_id, []).append(i)
     editions: dict[str, list[tuple[int, str]]] = {}
-    for rid in snap.reports:
-        m = _EDITION.match(rid)
+    for rid, rep in snap.reports.items():
+        m = _EDITION.match(rep.study)
         if m:
             editions.setdefault(m.group(1), []).append((int(m.group(2)), rid))
-    in_list = {snap.by_id[c].report_id for c, _ in kept}
+    def study(chunk_id: str) -> str:
+        return snap.reports[snap.by_id[chunk_id].report_id].study
+
+    in_list = {study(c) for c, _ in kept}
     added: list[str] = []
     out = list(kept)
     for cid, score in kept:
         if len(added) >= cfg.get("max_newer_editions", 2):
             break
-        m = _EDITION.match(snap.by_id[cid].report_id)
+        m = _EDITION.match(study(cid))
         if not m:
             continue
         newer = [(y, r) for y, r in editions[m.group(1)] if y > int(m.group(2)) and r in rows_of]
         if not newer:
             continue
         rid = max(newer)[1]
-        if rid in in_list:
+        if snap.reports[rid].study in in_list:
             continue
         rows = rows_of[rid]
         sims = np.max(np.stack([snap.embeddings[rows] @ (q / max(float(np.linalg.norm(q)), 1e-12)) for q in qvecs]), axis=0)
         best = min(range(len(rows)), key=lambda i: (-round(float(sims[i]), 3), snap.chunks[rows[i]].chunk_id))
         new_id = snap.chunks[rows[best]].chunk_id
         out.insert(out.index((cid, score)) + 1, (new_id, score))
-        in_list.add(rid)
+        in_list.add(snap.reports[rid].study)
         added.append(new_id)
     if added:
         trace["newer_editions"] = added
@@ -197,12 +200,17 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
         fused = sorted(((c, round(s, 2)) for (c, _), s in zip(fused, scores)), key=lambda x: (-x[1], x[0]))
     trace["ranked"] = [c for c, _ in fused]
 
-    kept, per_report = [], {}
+    kept, per_report, articles = [], {}, 0
     for cid, score in fused:        # at most a few passages per report, so one long report cannot fill the list
-        rid = snap.by_id[cid].report_id
-        if per_report.get(rid, 0) < cfg["max_per_report"]:
-            per_report[rid] = per_report.get(rid, 0) + 1
-            kept.append((cid, score))
+        rep = snap.reports[snap.by_id[cid].report_id]
+        if per_report.get(rep.study, 0) >= cfg["max_per_report"]:
+            continue
+        if rep.kind == "article":   # articles add to the reports, they do not replace them
+            if articles >= cfg.get("max_articles", 3):
+                continue
+            articles += 1
+        per_report[rep.study] = per_report.get(rep.study, 0) + 1
+        kept.append((cid, score))
     kept = kept[: cfg["final_k"]]
     if qvecs:
         kept = _add_newer_editions(snap, kept, qvecs, allowed, cfg, trace)

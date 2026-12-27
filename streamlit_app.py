@@ -51,6 +51,9 @@ STATUS = {
                               "The reports in the library do not answer this question, so the agent does not guess."),
 }
 
+KIND_NOTE = {"public_highlights": " (free highlights of a paid report)", "article": " (article)"}
+KIND_TYPE = {"public_highlights": "Highlights", "article": "Article"}
+
 
 # ---------- data and agent, loaded once ----------
 def manifest() -> dict:
@@ -124,7 +127,7 @@ def show_answer(ans: FinalAnswer) -> None:
         st.subheader("Sources")
         st.markdown("\n".join(
             f"- **[{e.evidence_id}]** {esc(e.title)}, {e.publisher}, {e.year}, page {e.page}"
-            + (" (free highlights of a paid report)" if e.kind == "public_highlights" else "")
+            + KIND_NOTE.get(e.kind, "")
             + f" · [open]({link(e)})" for e in ans.evidence))
     if ans.withheld:
         with st.expander(f"{len(ans.withheld)} statement(s) held back because they failed the fact check"):
@@ -157,7 +160,9 @@ rows = library_rows()
 years = sorted({r["year"] for r in rows}) or [2022, 2026]
 st.title("🎬 Media Trends Agent")
 st.markdown("Answers about Hindi film and series audiences in India, taken only from published media reports.")
-st.caption(f"{len(rows)} reports · {years[0]} to {years[-1]} · every fact linked to its report page")
+articles = sum(r["kind"] == "article" for r in rows)
+library_size = f"{len(rows) - articles} reports" + (f" and {articles} articles" if articles else "")
+st.caption(f"{library_size} · {years[0]} to {years[-1]} · every fact linked to its source page")
 
 ask_tab, library_tab, how_tab = st.tabs(["Ask a question", "Report library", "How it works"])
 
@@ -218,10 +223,10 @@ with ask_tab:
             show_answer(shown)
 
 with library_tab:
-    st.markdown(f"The agent answers only from these **{len(rows)} reports**. It never searches the open web.")
+    st.markdown(f"The agent answers only from these **{library_size}**. It never searches the open web.")
     search = st.text_input("Search the reports", key="lib_search", placeholder="e.g. OTT, box office, Ormax, 2025")
     table = [{"Report": r["title"], "Link": r["url"], "Publisher": r["publisher"], "Year": r["year"],
-              "Type": "Highlights" if r["kind"] == "public_highlights" else "Full"}
+              "Type": KIND_TYPE.get(r["kind"], "Full")}
              for r in sorted(rows, key=lambda r: (-r["year"], r["publisher"], r["title"]))]
     if search.strip():
         words = search.lower().split()
@@ -233,13 +238,15 @@ with library_tab:
                                 "Publisher": st.column_config.TextColumn("Publisher", width=120),
                                 "Year": st.column_config.NumberColumn("Year", format="%d", width=60),
                                 "Type": st.column_config.TextColumn("Type", width=90)})
-    st.caption("Highlights: the free public summary of a longer paid report. Full: the complete report.")
-    st.caption(f"{len(table)} report(s) shown. All rights remain with the publishers.")
+    st.caption("Full: the complete report. Highlights: the free public summary of a longer paid report. "
+               "Article: a short article on a topic that the reports do not cover.")
+    st.caption(f"{len(table)} shown. All rights remain with the publishers.")
 
 with how_tab:
     st.markdown("""
 **1. A fixed library.** The reports are downloaded once, read page by page and cut into short passages.
-Each passage keeps its report name and page number.
+Each passage keeps its report name and page number. Articles are used only for topics that the reports
+do not cover, and at most 3 of the 8 passages behind an answer can come from articles.
 
 **2. Finding passages.** For each question the agent runs two searches and combines them:
 *word search* finds passages that share words with the question, and *meaning search* finds passages
