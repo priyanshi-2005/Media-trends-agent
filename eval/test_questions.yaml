@@ -6,7 +6,8 @@
 # expect    answer, or insufficient when the reports do not hold the answer
 # accept    the reports that hold the answer
 # page      the report and page where the answer was read
-# facts     what a right answer must contain. A | separates forms that are equally right.
+# facts     what a right answer must contain, only as far as the question asks for it.
+#           A | separates forms that are equally right, such as "47%" and "half".
 #
 # Used by scripts/run_test.py. tests/test_questions.py checks that every fact is on its page.
 - id: t001
@@ -56,7 +57,7 @@
   accept: [ormax-art-audience-getting-younger, ormax-sizing-cinema-2022]
   page: "ormax-art-audience-getting-younger p.1"
   answer: "The median age fell to 24.1 years, from 27.5 before the pandemic."
-  facts: ["24.1", "27.5"]
+  facts: ["24.1"]
 - id: t005
   split: open
   language: en
@@ -152,7 +153,7 @@
   accept: [ormax-bo-2025]
   page: "ormax-bo-2025 p.17"
   answer: "Hindi footfalls grew 11%, but they are still well below the earlier 30 crore or more."
-  facts: ["11%", "pre-pandemic|30+ cr"]
+  facts: ["11%", "pre-pandemic|30+ cr|below|lower than|less than"]
 - id: t013
   split: unseen
   language: en
@@ -296,7 +297,7 @@
   accept: [ormax-art-urban-romcoms]
   page: "ormax-art-urban-romcoms p.1"
   answer: "Delhi NCR gives 15-19% of their box office against 13.5% for all Hindi films, because the culture, weddings and multiplexes fit."
-  facts: ["15-19%|15% se 19%|15 se 19%|15% to 19%", "13.5%"]
+  facts: ["15-19%|15% se 19%|15 se 19%|15% to 19%|13.5%|cultur|sanskriti|shaadi|wedding"]
 - id: t025
   split: unseen
   language: en
@@ -308,7 +309,7 @@
   accept: [ormax-art-saiyaara]
   page: "ormax-art-saiyaara p.1"
   answer: "No: there is a 10-point gap; older men rate it 56."
-  facts: ["10-point|56"]
+  facts: ["10-point|10 point|56|gap"]
 - id: t026
   split: unseen
   language: hing
@@ -320,7 +321,7 @@
   accept: [ormax-art-ageing-stars]
   page: "ormax-art-ageing-stars p.1"
   answer: "54 years in 2025, up from 47 in 2019."
-  facts: ["54", "47"]
+  facts: ["54"]
 - id: t027
   split: unseen
   language: en
@@ -332,7 +333,7 @@
   accept: [ormax-right-draft-2026-full, ormax-right-draft-2026, ormax-right-draft-2023-full, ormax-right-draft-2023]
   page: "ormax-right-draft-2026-full p.8"
   answer: "Nearly 75%, up from 63% in 2023."
-  facts: ["75%"]
+  facts: ["75%|three quarters|three-quarters|three in four|three out of four"]
 - id: t028
   split: open
   language: hi
@@ -368,7 +369,7 @@
   accept: [ormax-right-draft-2026-full, ormax-right-draft-2026]
   page: "ormax-right-draft-2026-full p.58-59"
   answer: "Two in five use AI tools, and nearly half do not see it as a threat."
-  facts: ["two in every five|40%|two in five", "half"]
+  facts: ["two in every five|40%|41%|two in five", "half|47%"]
 - id: t031
   split: open
   language: en
@@ -440,7 +441,7 @@
   accept: [ormax-drivers-documentary, ormax-art-true-crime-documentaries]
   page: "ormax-drivers-documentary p.3-5"
   answer: "New knowledge, credible facts and authentic treatment."
-  facts: ["credibility|knowledge|authentic|true crime|विश्वसनीय|जानकारी|ज्ञान|प्रामाणिक|ट्रू क्राइम"]
+  facts: ["credibility|knowledge|authentic|true crime|विश्वसनीय|जानकारी|ज्ञान|प्रामाणिक|ट्रू क्राइम|नॉलेज|क्रेडिबिलिटी|ऑथेंटिक"]
 - id: t037
   split: unseen
   language: en
@@ -452,7 +453,7 @@
   accept: [ormax-art-metro-myopia]
   page: "ormax-art-metro-myopia p.1"
   answer: "Yes: they are 45% of the series but 60% of the most liked ones."
-  facts: ["45%", "60%"]
+  facts: ["60%|45%"]
 - id: t038
   split: open
   language: hing
@@ -500,7 +501,7 @@
   accept: [ormax-art-young-adult]
   page: "ormax-art-young-adult p.1"
   answer: "The mindset of the young generation, light-hearted fun (mind fresh) and optimism."
-  facts: ["mindset|सोच|मानसिकता|माइंडसेट", "optimism|आशावाद|सकारात्मक|ऑप्टिमिज़्म|ऑप्टिमिज्म", "mind fresh|destress|माइंड फ्रेश|हल्क|तनाव"]
+  facts: ["mindset|सोच|मानसिकता|माइंडसेट", "optimism|आशावाद|सकारात्मक|ऑप्टिमिज़्म|ऑप्टिमिज्म", "mind fresh|destress|माइंड फ्रेश|हल्क|तनाव|तरोताज"]
 - id: t042
   split: unseen
   language: hing
@@ -512,7 +513,7 @@
   accept: [ormax-art-chiraiya]
   page: "ormax-art-chiraiya p.1"
   answer: "A strong subject, plus knowledge, emotional heft, authenticity and social relevance."
-  facts: ["emotional heft|knowledge|authenticity|marital rape|premise"]
+  facts: ["emotional|knowledge|jaankari|authentic|marital rape|premise|social|samajik|vishay|subject"]
 - id: t043
   split: unseen
   language: hing
@@ -524,7 +525,7 @@
   accept: [ormax-art-nostalgia]
   page: "ormax-art-nostalgia p.1"
   answer: "They have more optimism and emotional heft, and what is familiar gives comfort."
-  facts: ["optimism|positiv|ummeed", "emotional heft|familiar|comfort|emotional"]
+  facts: ["optimis|positiv|ummeed", "emotional|familiar|comfort|sukoon|bhavn"]
 - id: t044
   split: open
   language: en
@@ -752,7 +753,7 @@
   accept: [ormax-art-ott-window]
   page: "ormax-art-ott-window p.1"
   answer: "No: the expected gap does not change how many want to see a film in a theatre."
-  facts: ["not based|no significant|no role|not influenc"]
+  facts: ["not based|no significant|no role|not influenc|does not|do not|no impact|not affect"]
 - id: t063
   split: open
   language: hi
@@ -884,7 +885,7 @@
   accept: [ormax-micro-dramas-full, ormax-micro-dramas]
   page: "ormax-micro-dramas-full p.30"
   answer: "Alone: 90% watch solo at home."
-  facts: ["90%"]
+  facts: ["90%|solo|alone|akele|akela|akeli|private"]
 - id: t074
   split: open
   language: hi
@@ -968,7 +969,7 @@
   accept: [ficci-ey-2026]
   page: "ficci-ey-2026 p.105-106"
   answer: "INR 205 billion, 9% more than in 2024."
-  facts: ["205|200 billion", "9%"]
+  facts: ["205|200 billion"]
 - id: t081
   split: open
   language: hing

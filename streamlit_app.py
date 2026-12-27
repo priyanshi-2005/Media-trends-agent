@@ -246,15 +246,15 @@ with how_tab:
     st.markdown("""
 **1. A fixed library.** The reports are downloaded once, read page by page and cut into short passages.
 Each passage keeps its report name and page number. Articles are used only for topics that the reports
-do not cover, and at most 4 of the 12 passages behind an answer can come from articles.
+do not cover, and at most 5 of the 16 passages behind an answer can come from articles.
 
 **2. Finding passages.** For each question the agent runs two searches and combines them:
 *word search* finds passages that share words with the question, and *meaning search* finds passages
 that say the same thing in other words, also when the question is in Hindi or Hinglish and the report
 is in English. Meaning search uses a free, open-source model that runs inside this app.
-For a question in Hindi or Hinglish, the agent also writes a short English version of it and searches
-with both. This English version is only for searching. The answer is written in your language, but some facts
-in a Hinglish answer can stay in English.
+Before searching, the agent also lists a few words that a report would use for the same thing. For a
+question in Hindi or Hinglish it writes a short English version too. Both are only for searching.
+The answer is written in your language, but some facts in a Hinglish answer can stay in English.
 
 **3. Picking the evidence.** An AI model picks the sentences that answer the question, three times.
 Only sentences picked at least twice are used, so the choice is steady.

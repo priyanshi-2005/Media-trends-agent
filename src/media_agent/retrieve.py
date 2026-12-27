@@ -19,7 +19,6 @@ import numpy as np
 
 from .config import settings
 from .index import Snapshot
-from .pieces import heading_of
 from .prompts import answer_language
 from .schemas import Brief, Evidence
 
@@ -137,21 +136,15 @@ def _add_newer_editions(snap: Snapshot, kept: list[tuple[str, float]], qvecs, al
 def top_of_list_first(snap: Snapshot, ranked: list[tuple[str, float]], allowed: set[str]) -> list[tuple[str, float]]:
     """A long ranking ("Most watched Hindi films on Netflix, January to June 2026") is stored in
     parts that repeat the same heading, and their scores are almost equal. The question is nearly
-    always about the top of the list, so the parts take their places in list order."""
-    heading = {c: heading_of(snap.by_id[c].text) for c, _ in ranked}
+    always about the top of the list, so the parts take their places in list order. The same goes
+    for a ranking that was joined from pages with one title each."""
     out = list(ranked)
-    done = set()
-    for cid, _ in ranked:
-        ch = snap.by_id[cid]
-        key = (ch.report_id, ch.page, heading[cid])
-        if key in done:
-            continue
-        done.add(key)
-        places = [i for i, (c, _) in enumerate(ranked) if
-                  (snap.by_id[c].report_id, snap.by_id[c].page, heading[c]) == key]
-        parts = [c for c in snap.parts_of_page[(ch.report_id, ch.page)]
-                 if c in allowed and heading_of(snap.by_id[c].text) == key[2]]
-        for place, part in zip(places, parts):
+    places: dict[tuple, list[int]] = {}
+    for i, (cid, _) in enumerate(ranked):
+        places.setdefault(snap.list_of[cid], []).append(i)
+    for key, spots in places.items():
+        parts = [c for c in snap.parts_of_list[key] if c in allowed]
+        for place, part in zip(spots, parts):
             out[place] = (part, ranked[place][1])
     return out
 
@@ -175,12 +168,14 @@ def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
     return None
 
 
-def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
-             english: str | None = None) -> tuple[list[Evidence], dict]:
+def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None, english: str | None = None,
+             report_words: str | None = None) -> tuple[list[Evidence], dict]:
     """llm is only needed for the optional online reranker; embedder runs meaning search.
 
     english is an optional plain English version of a Hindi or Hinglish question. When given,
-    both searches also run with it, so English reports can be matched word for word."""
+    both searches also run with it, so English reports can be matched word for word.
+    report_words are terms that a report would use for what the person asks ("accompaniment" for
+    "who do they go with"). Both searches run with them too, with a lower weight."""
     cfg = settings()["retrieval"]
     allowed = _allowed(snap, brief)
     query = search_text(brief)
@@ -188,14 +183,19 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
     trace: dict = {"query": query, "allowed_chunks": len(allowed)}
     if english:
         trace["english_query"] = queries[1]
+    factor = [1.0] * len(queries)
+    if report_words:
+        trace["report_words"] = report_words
+        queries.append(report_words)
+        factor.append(cfg["report_words_weight"])
 
     # Word search cannot match a Hindi or Hinglish question against English reports,
     # so meaning search counts more for those questions.
     dense_weight = 1.0 if answer_language(brief.question) == "English" else cfg["dense_weight_not_english"]
     lists, weights, qvecs = [], [], []
-    for q in queries:
+    for q, f in zip(queries, factor):
         lists.append(bm25(snap, q, cfg["bm25_k"], allowed))
-        weights.append(1.0)
+        weights.append(f)
     trace["bm25"] = lists[0][:10]
     trace["degraded"] = []
     if cfg["use_dense"]:
@@ -205,10 +205,10 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
             trace["degraded"].append(problem)
         else:
             try:
-                for qvec in embedder.embed(queries, input_type="query"):
+                for qvec, f in zip(embedder.embed(queries, input_type="query"), factor):
                     qvecs.append(qvec)
                     lists.append(dense(snap, qvec, cfg["dense_k"], allowed))
-                    weights.append(dense_weight)
+                    weights.append(dense_weight * f)
                 trace["dense"] = lists[len(queries)][:10]
             except Exception as e:   # keep going with keyword search only
                 trace["degraded"].append(f"meaning search skipped ({describe_error(e)})")
@@ -239,6 +239,8 @@ def retrieve(snap: Snapshot, brief: Brief, llm=None, embedder=None,
     kept = kept[: cfg["final_k"]]
     if qvecs:
         kept = _add_newer_editions(snap, kept, qvecs, allowed, cfg, trace)
+    # The model reads the newest report first, so the latest figure wins when several reports give the same one.
+    kept.sort(key=lambda x: -snap.reports[snap.by_id[x[0]].report_id].year)      # keeps the ranking within a year
     evidence = []
     for n, (cid, score) in enumerate(kept, start=1):
         ch = snap.by_id[cid]

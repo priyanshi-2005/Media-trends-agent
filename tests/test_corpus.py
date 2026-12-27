@@ -100,10 +100,11 @@ def library(tmp_path, rows):
 
 def test_short_page_and_full_file_of_a_report_count_as_one(tmp_path):
     text = "Horror films in Hindi cinema and their audience, part {}. " + "More about the films. " * 8
-    snap = library(tmp_path, [("horror-2026", "public_highlights", [text.format(n) for n in (1, 2)]),
-                              ("horror-2026-full", "full_pdf", [text.format(n) for n in (3, 4, 5)])])
+    limit = settings()["retrieval"]["max_per_report"]
+    snap = library(tmp_path, [("horror-2026", "public_highlights", [text.format(n) for n in range(4)]),
+                              ("horror-2026-full", "full_pdf", [text.format(n) for n in range(4, 8)])])
     ev, _ = retrieve(snap, Brief(question="horror films audience in Hindi cinema"), None, FakeEmbedder())
-    assert len(ev) == settings()["retrieval"]["max_per_report"] < 5      # both files are counted together
+    assert len(ev) == limit < 8                                   # both files are counted together
 
 
 def test_articles_do_not_crowd_out_reports(tmp_path):
@@ -153,8 +154,10 @@ def test_word_search_ignores_word_endings_and_lists_start_at_the_top(tmp_path):
     snap = library(tmp_path, [("someapp-2026", "full_pdf", ["\n".join(part)]),
                               ("other-2026", "full_pdf", ["Ticket prices went up in the big cities again, says the study."])])
     assert bm25(snap, "price of tickets", 5, {c.chunk_id for c in snap.chunks}) == ["other-2026:p1:0"]
-    first, last = "someapp-2026:p1:0", snap.parts_of_page[("someapp-2026", 1)][-1]
-    snap.by_id[last].text = heading + "\n" + snap.by_id[last].text      # each part repeats the heading, as in the real library
+    first, last = "someapp-2026:p1:0", snap.chunks[-1].chunk_id
+    assert first != last
+    key = snap.list_of[first]                 # each part repeats the heading in the real library, so they are one list
+    snap.list_of[last], snap.parts_of_list[key] = key, [first, last]
     ranked = [(last, 0.9), ("other-2026:p1:0", 0.5), (first, 0.4)]
     assert top_of_list_first(snap, ranked, {c.chunk_id for c in snap.chunks}) == [(first, 0.9), ("other-2026:p1:0", 0.5), (last, 0.4)]
 

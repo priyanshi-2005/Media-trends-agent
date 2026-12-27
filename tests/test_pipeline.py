@@ -292,10 +292,26 @@ def test_answer_in_the_wrong_language_is_written_again(snap, tmp_path):
     assert ans.status == "answered" and never.write_calls == 2        # asked once more, never in a loop
 
 
-def test_english_question_needs_no_english_version(snap, tmp_path):
+def test_search_also_uses_the_words_of_a_report(snap, tmp_path):
     llm = FakeLLM(pick=[("direct", [CRIME])], write=write_up)
     ans = make_agent(snap, tmp_path, llm).ask(Q)
-    assert llm.search_calls == 0 and ans.search_question is None
+    assert llm.search_calls == 1 and ans.search_question is None       # no English version of an English question
+    assert ans.search_words == "genre preference, content choice of streaming viewers"
+    plain, _ = retrieve(snap, Brief(question="Where do people buy a cup of tea?"), None, FakeEmbedder())
+    helped, trace = retrieve(snap, Brief(question="Where do people buy a cup of tea?"), None, FakeEmbedder(),
+                             report_words="crime thrillers, series viewers")
+    assert trace["report_words"] and len(helped) > 0
+    assert any("crime" in e.text.lower() for e in helped) >= any("crime" in e.text.lower() for e in plain)
+
+
+def test_newest_report_is_read_first(tmp_path):
+    from test_corpus import library
+    text = "India has {} million online video viewers in total, says this report about the audience."
+    rows = [("viewers-2026", "full_pdf", [text.format(601)]), ("viewing-old", "full_pdf", [text.format(423) + " Online video viewers."])]
+    snap = library(tmp_path, rows)
+    snap.reports["viewing-old"].year = 2022
+    ev, _ = retrieve(snap, Brief(question="How many online video viewers are there in total?"), None, FakeEmbedder())
+    assert [(e.evidence_id, e.year) for e in ev] == [("E1", 2026), ("E2", 2022)]
 
 
 def test_failed_english_version_falls_back_to_the_original_question(snap, tmp_path):

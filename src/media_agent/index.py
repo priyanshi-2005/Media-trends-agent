@@ -23,7 +23,7 @@ import numpy as np
 
 from .config import canonical_json, sha256, snapshot_dir
 from .corpus import chunk_report, find_source_file, join_short_pages, load_catalogue
-from .pieces import search_pieces
+from .pieces import heading_of, search_pieces
 from .schemas import Chunk, Report
 
 
@@ -135,9 +135,14 @@ class Snapshot:
         with open(path / "chunks.jsonl", encoding="utf-8") as f:
             self.chunks = [Chunk(**json.loads(line)) for line in f if line.strip()]
         self.by_id = {c.chunk_id: c for c in self.chunks}
-        self.parts_of_page: dict[tuple[str, int], list[str]] = {}     # parts of a page, in page order
-        for c in sorted(self.chunks, key=lambda c: int(c.chunk_id.rsplit(":", 1)[1])):
-            self.parts_of_page.setdefault((c.report_id, c.page), []).append(c.chunk_id)
+        # Which list a passage is a part of, and the parts of each list in order. Parts of one list are on the
+        # same page under the same heading, or were joined from pages with one title each.
+        self.list_of: dict[str, tuple] = {}
+        self.parts_of_list: dict[tuple, list[str]] = {}
+        for c in sorted(self.chunks, key=lambda c: (c.report_id, c.page, int(c.chunk_id.rsplit(":", 1)[1]))):
+            key = (c.report_id, "joined") if c.page_to else (c.report_id, c.page, heading_of(c.text))
+            self.list_of[c.chunk_id] = key
+            self.parts_of_list.setdefault(key, []).append(c.chunk_id)
         self.row_of = {c.chunk_id: i for i, c in enumerate(self.chunks)}
         emb = path / "embeddings.npy"
         self.embeddings = np.load(emb).astype(np.float32) if emb.exists() else None

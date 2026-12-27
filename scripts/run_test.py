@@ -4,9 +4,9 @@
     python scripts/run_test.py unseen            # 30 questions, asked only for the final score
     python scripts/run_test.py open --search     # only the search step, works without an API key
 
-Each question in eval/test_questions.yaml has the facts that a right answer must contain and
-the page they are on. The script looks for those facts first in the passages the search found
-and then in the answer, so every failure gets a reason:
+Each question in eval/test_questions.yaml has the facts that a right answer must contain and the
+reports that hold them. The script looks for those facts first in the passages that the search found
+in these reports and then in the answer, so every failure gets a reason:
   no passage       the search did not find a page with the fact
   left out         the passage was there, but the answer does not contain the fact
   refused          the agent said "Not enough evidence" although the passage was there
@@ -28,7 +28,7 @@ import yaml
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from media_agent.config import ROOT, settings, snapshot_dir  # noqa: E402
-from media_agent.schemas import Brief  # noqa: E402
+from media_agent.schemas import Brief, study_of  # noqa: E402
 
 QUESTIONS = ROOT / "eval" / "test_questions.yaml"
 LANGUAGES = {"en": "English", "hing": "Hinglish", "hi": "Hindi script"}
@@ -78,7 +78,7 @@ def mark(q: dict, passages: list[str], answer=None) -> dict:
 
 
 def ask_all(questions: list[dict], search_only: bool) -> list[dict]:
-    from media_agent.graph import Agent, english_version
+    from media_agent.graph import Agent, search_help
     from media_agent.index import Snapshot
     from media_agent.nvidia import NvidiaClient, _DiskCache
     from media_agent.retrieve import retrieve
@@ -96,18 +96,20 @@ def ask_all(questions: list[dict], search_only: bool) -> list[dict]:
         row = {k: q[k] for k in ("id", "language", "user_type", "level", "topic", "question", "expect", "page", "answer")}
         try:
             if search_only:
-                found = [e.chunk_id for e in retrieve(snap, brief, None, embedder, english_version(llm, brief.question) if llm else None)[0]]
+                found = [e.chunk_id for e in retrieve(snap, brief, None, embedder, *(search_help(llm, brief.question) if llm else ()))[0]]
             else:
                 answer = agent.ask(brief)
                 found = answer.retrieved
-            row |= mark(q, [snap.by_id[c].text for c in found], answer)
-            row["reports_found"] = list(dict.fromkeys(snap.by_id[c].report_id for c in found))
+            right = {study_of(r) for r in q["accept"]}      # a number in another report can be there by chance
+            row |= mark(q, [snap.by_id[c].text for c in found if study_of(snap.by_id[c].report_id) in right], answer)
+            row["passages"] = found
             if answer is not None:
                 row |= {"status": answer.status, "summary": answer.summary,
                         "said": [c.text for c in answer.claims if c.type == "fact"],
                         "cited": sorted({e.report_id for e in answer.evidence}),
-                        "right_source": bool({e.report_id for e in answer.evidence} & set(q["accept"])) if q["accept"] else None,
-                        "notes": answer.notes, "search_question": answer.search_question}
+                        "right_source": bool({study_of(e.report_id) for e in answer.evidence} & right) if q["accept"] else None,
+                        "notes": answer.notes, "search_question": answer.search_question,
+                        "search_words": answer.search_words, "selected": answer.selected}
         except Exception as e:   # one failed call must not lose the other results
             row |= {"result": "wrong", "reason": "error", "error": f"{type(e).__name__}: {e}"[:300]}
         rows.append(row | {"seconds": round(time.time() - started, 1)})

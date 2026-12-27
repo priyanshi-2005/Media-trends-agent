@@ -37,6 +37,7 @@ class FakeLLM:
         return [float(len(q & set(re.findall(r"\w+", p.lower())))) for p in passages]
 
     english = "Which genres do Hindi OTT series viewers prefer?"   # English version of a Hindi question
+    report_words = ["genre preference", " content  choice of streaming viewers "]
     search_calls = 0
 
     def chat_json(self, system, user, schema):
@@ -44,7 +45,7 @@ class FakeLLM:
             self.search_calls += 1
             if isinstance(self.english, Exception):
                 raise self.english
-            return {"english": self.english}
+            return {"english": self.english, "report_words": self.report_words}
         if "snippet_ids" in schema["properties"]:
             coverage, words = self.pick[self.pick_calls % len(self.pick)]
             self.pick_calls += 1
