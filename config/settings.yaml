@@ -51,10 +51,10 @@ retrieval:
   dense_k: 60         # meaning-based hits to consider
   rrf_k: 60           # reciprocal-rank-fusion constant
   fused_k: 40         # merged candidates considered
-  final_k: 16         # evidence passages given to the writer model
+  final_k: 20         # evidence passages given to the writer model
   min_evidence: 2     # fewer than this -> "insufficient evidence"
   max_per_report: 5   # at most this many of the final passages from one report
-  max_articles: 5     # at most this many of the final passages from articles, so reports come first
+  max_articles: 6     # at most this many of the final passages from articles, so reports come first
   dense_weight_not_english: 2.0   # meaning search counts double for Hindi and Hinglish questions
   max_newer_editions: 2   # add the newest edition of a yearly report when an older one is kept (0 = off)
   search_in_english: true   # also search with an English version of Hindi and Hinglish questions

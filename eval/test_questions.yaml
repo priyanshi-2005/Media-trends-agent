@@ -57,7 +57,7 @@
   accept: [ormax-art-audience-getting-younger, ormax-sizing-cinema-2022]
   page: "ormax-art-audience-getting-younger p.1"
   answer: "The median age fell to 24.1 years, from 27.5 before the pandemic."
-  facts: ["24.1"]
+  facts: ["24.1", "27.5"]
 - id: t005
   split: open
   language: en
@@ -153,7 +153,7 @@
   accept: [ormax-bo-2025]
   page: "ormax-bo-2025 p.17"
   answer: "Hindi footfalls grew 11%, but they are still well below the earlier 30 crore or more."
-  facts: ["11%", "pre-pandemic|30+ cr|below|lower than|less than"]
+  facts: ["11%", "pre-pandemic|30+ cr"]
 - id: t013
   split: unseen
   language: en
@@ -309,7 +309,7 @@
   accept: [ormax-art-saiyaara]
   page: "ormax-art-saiyaara p.1"
   answer: "No: there is a 10-point gap; older men rate it 56."
-  facts: ["10-point|10 point|56|gap"]
+  facts: ["10-point|56"]
 - id: t026
   split: unseen
   language: hing
@@ -321,7 +321,7 @@
   accept: [ormax-art-ageing-stars]
   page: "ormax-art-ageing-stars p.1"
   answer: "54 years in 2025, up from 47 in 2019."
-  facts: ["54"]
+  facts: ["54", "47"]
 - id: t027
   split: unseen
   language: en
@@ -333,7 +333,7 @@
   accept: [ormax-right-draft-2026-full, ormax-right-draft-2026, ormax-right-draft-2023-full, ormax-right-draft-2023]
   page: "ormax-right-draft-2026-full p.8"
   answer: "Nearly 75%, up from 63% in 2023."
-  facts: ["75%|three quarters|three-quarters|three in four|three out of four"]
+  facts: ["75%"]
 - id: t028
   split: open
   language: hi
@@ -453,7 +453,7 @@
   accept: [ormax-art-metro-myopia]
   page: "ormax-art-metro-myopia p.1"
   answer: "Yes: they are 45% of the series but 60% of the most liked ones."
-  facts: ["60%|45%"]
+  facts: ["45%", "60%"]
 - id: t038
   split: open
   language: hing
@@ -513,7 +513,7 @@
   accept: [ormax-art-chiraiya]
   page: "ormax-art-chiraiya p.1"
   answer: "A strong subject, plus knowledge, emotional heft, authenticity and social relevance."
-  facts: ["emotional|knowledge|jaankari|authentic|marital rape|premise|social|samajik|vishay|subject"]
+  facts: ["emotional heft|knowledge|authenticity|marital rape|premise"]
 - id: t043
   split: unseen
   language: hing
@@ -525,7 +525,7 @@
   accept: [ormax-art-nostalgia]
   page: "ormax-art-nostalgia p.1"
   answer: "They have more optimism and emotional heft, and what is familiar gives comfort."
-  facts: ["optimis|positiv|ummeed", "emotional|familiar|comfort|sukoon|bhavn"]
+  facts: ["optimism|positiv|ummeed", "emotional heft|familiar|comfort|emotional"]
 - id: t044
   split: open
   language: en
@@ -753,7 +753,7 @@
   accept: [ormax-art-ott-window]
   page: "ormax-art-ott-window p.1"
   answer: "No: the expected gap does not change how many want to see a film in a theatre."
-  facts: ["not based|no significant|no role|not influenc|does not|do not|no impact|not affect"]
+  facts: ["not based|no significant|no role|not influenc"]
 - id: t063
   split: open
   language: hi
@@ -969,7 +969,7 @@
   accept: [ficci-ey-2026]
   page: "ficci-ey-2026 p.105-106"
   answer: "INR 205 billion, 9% more than in 2024."
-  facts: ["205|200 billion"]
+  facts: ["205|200 billion", "9%"]
 - id: t081
   split: open
   language: hing

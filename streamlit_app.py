@@ -246,7 +246,7 @@ with how_tab:
     st.markdown("""
 **1. A fixed library.** The reports are downloaded once, read page by page and cut into short passages.
 Each passage keeps its report name and page number. Articles are used only for topics that the reports
-do not cover, and at most 5 of the 16 passages behind an answer can come from articles.
+do not cover, and at most 6 of the 20 passages behind an answer can come from articles.
 
 **2. Finding passages.** For each question the agent runs two searches and combines them:
 *word search* finds passages that share words with the question, and *meaning search* finds passages
