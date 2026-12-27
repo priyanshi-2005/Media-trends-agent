@@ -123,3 +123,27 @@ def test_every_report_in_the_list_is_complete():
     listed = {r.report_id for r in load_catalogue()}
     assert {p.stem for p in TRANSCRIPT_DIR.glob("*.md")} <= listed
     assert CATALOGUE.exists()
+
+
+def test_download_does_not_wait_again_and_again_for_a_site_that_is_down(tmp_path, monkeypatch, capsys):
+    import sys
+    sys.path.insert(0, str(FIX.parents[1] / "scripts"))
+    import download_reports as d
+    asked = []
+
+    def get(url, **kw):
+        asked.append(url)
+        if "down.example" in url:
+            raise d.requests.ConnectionError("no answer")
+        page = d.requests.Response()
+        page.status_code, page._content, page.headers["content-type"] = 200, b"<p>A page with text.</p>", "text/html"
+        return page
+
+    rows = [report(report_id=f"a{n}", url=f"https://down.example/{n}") for n in range(9)]
+    rows.append(report(report_id="b", url="https://up.example/b"))
+    monkeypatch.setattr(d, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(d, "load_catalogue", lambda: rows)
+    monkeypatch.setattr(d.requests, "get", get)
+    d.main()
+    assert len(asked) == d.MAX_FAILURES + 1 and (tmp_path / "b.md").exists()
+    assert "SKIPPED a8" in capsys.readouterr().out
