@@ -134,7 +134,7 @@ The [report list](data/catalogue.csv) has the link to every source. Seven more r
 
 ## Test results
 
-There are two tests. The first checks only the search. The second checks complete answers.
+There are three tests. The first checks only the search, the second checks complete answers, and the third checks whether an answer stays the same.
 
 ### Search test
 
@@ -151,22 +151,25 @@ All three columns also use the word list.
 
 ### Answer test
 
-This test asks [70 questions](eval/test_questions.yaml) that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
+This test asks [100 questions](eval/test_questions.yaml) that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
 
-| Questions | Right answers |
-|---|---:|
-| English | 35 of 36 |
-| Hinglish | 18 of 20 |
-| Hindi script | 14 of 14 |
-| **Total** | **67 of 70** |
+70 of the questions were also used to improve the agent. The other 30 were kept apart and asked only once, to the version that is live. Their score is the fairer one.
 
-These questions were also used to improve the agent, so new questions can give a lower score. A typical answer took 14 seconds.
+| Questions | 30 new questions | 70 questions used to improve the agent |
+|---|---:|---:|
+| English | 13 of 15 | 35 of 36 |
+| Hinglish | 8 of 8 | 18 of 20 |
+| Hindi script | 6 of 7 | 14 of 14 |
+| **Total** | **27 of 30** | **67 of 70** |
 
-The three wrong answers show where the agent can fail:
+Ten of the 100 questions have no answer in the reports. The agent said "Not enough evidence" for nine of them. A typical answer took 12 to 14 seconds.
 
-- **Too general:** for who goes to romantic comedies, it gave the figures for other films.
-- **Too careful:** for why people start a micro-drama, it said "Not enough evidence", although a report has the answer.
+The wrong answers show where the agent can fail:
+
+- **Too broad:** asked how many Hindi films crossed ₹100 crore, it gave the number for films in all languages. For who goes to romantic comedies, it gave the figures for other films.
+- **Too careful:** twice it said "Not enough evidence", although a report has the answer.
 - **Too old:** for this week's TV rating of a show, it gave a figure from 2024 instead of saying that the reports do not have it.
+- **Marked too strictly:** one answer said 74% where the key asks for "nearly 75%". The answer is right, but the script counted it as wrong.
 
 ### Repeat test
 
@@ -177,10 +180,11 @@ This test asks [16 questions](eval/questions.yaml) twice, with no saved answers,
 | Found the same passages both times | 16 of 16 |
 | Gave the same facts both times | 14 of 16 |
 | Answered when the reports cover the question, and said "Not enough evidence" when they do not | 16 of 16 |
+| Used the expected report | 13 of 15 |
 
-In the two pairs that differed, the main figures stayed the same.
+In the two pairs that differed, the main figures stayed the same. The two answers that did not use the expected report used another report from the library.
 
-The results are from 29 December 2026. All answers are saved in the repository: [answer test](eval/test_open.md), [repeat test](eval/results.md) and [search test](eval/search_results.md).
+The results are from 29 December 2026. All answers are saved in the repository: answer test with the [30 new questions](eval/test_unseen.md) and the [70 other questions](eval/test_open.md), [repeat test](eval/results.md) and [search test](eval/search_results.md).
 
 The code also has 90 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
