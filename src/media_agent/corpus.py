@@ -16,7 +16,7 @@ from collections import Counter
 from itertools import groupby
 from pathlib import Path
 
-from .config import DATA_DIR
+from .config import DATA_DIR, corrections
 from .layout import page_text
 from .schemas import Chunk, Report
 
@@ -182,6 +182,18 @@ def chunk_report(report: Report, path: Path) -> list[Chunk]:
         counts[page] = n + 1
         chunks.append(Chunk(chunk_id=f"{report.report_id}:p{page}:{n}", report_id=report.report_id, page=page, text=text))
     return join_short_pages(chunks, report.title)
+
+
+def corrected(chunks: list[Chunk]) -> list[Chunk]:
+    """Puts right the text that a report file gives wrongly, such as a hidden number under the visible one."""
+    out = []
+    for c in chunks:
+        text = c.text
+        for fix in corrections():
+            if (fix["report_id"], fix["page"]) == (c.report_id, c.page):
+                text = text.replace(fix["wrong"], fix["right"])
+        out.append(c if text == c.text else c.model_copy(update={"text": text}))
+    return out
 
 
 # Some reports show a ranking with one title on each page ("1, SPECIAL OPS S2, 29.6 Mn").

@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from .config import canonical_json, sha256, snapshot_dir
-from .corpus import chunk_report, find_source_file, join_short_pages, load_catalogue
+from .corpus import chunk_report, corrected, find_source_file, join_short_pages, load_catalogue
 from .pieces import heading_of, search_pieces
 from .schemas import Chunk, Report
 
@@ -73,7 +73,7 @@ def build_snapshot(name: str, embedder=None, catalogue_path: Path | None = None,
             kept.append(rep.report_id)
         else:
             missing.append(rep.report_id)
-    chunks.sort(key=lambda c: (c.report_id, c.page, c.chunk_id))
+    chunks = sorted(corrected(chunks), key=lambda c: (c.report_id, c.page, c.chunk_id))
 
     (out / "reports.json").write_text(
         json.dumps([r.model_dump() for r in reports], ensure_ascii=False, indent=1), encoding="utf-8")

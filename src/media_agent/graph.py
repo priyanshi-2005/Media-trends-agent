@@ -27,7 +27,7 @@ from .prompts import (SEARCH_SCHEMA, SEARCH_SYSTEM, SELECT_SCHEMA, SELECT_SYSTEM
 from .retrieve import retrieve
 from .schemas import Brief, Claim, Evidence, FinalAnswer, ModelAnswer
 from .snippets import Snippet, split_evidence, tally
-from .validate import validate, without_repeats
+from .validate import unbacked_numbers, validate, without_repeats
 
 
 def english_version(llm, question: str) -> str | None:
@@ -51,6 +51,7 @@ class State(TypedDict, total=False):
     claims: list[Claim]
     withheld: list[dict]
     wrong_language: bool
+    wrong_numbers: list[str]      # numbers in the summary that no cited passage has
     attempts: int
     english: str | None
     english_failed: bool
@@ -138,6 +139,8 @@ class Agent:
         feedback = ""
         if state.get("withheld"):
             feedback = "\n".join(f"- {w['claim']}: {w['reason']}" for w in state["withheld"])
+        if state.get("wrong_numbers"):
+            feedback += f"\n- The summary has numbers that are not in the facts: {', '.join(state['wrong_numbers'])}. Use only numbers from the facts."
         if state.get("wrong_language"):
             feedback += f"\n- Write the summary, facts, ideas and gaps in {answer_language(state['brief'].question)}, not in English."
         chosen = state["selected"]
@@ -155,7 +158,9 @@ class Agent:
         kept, withheld = validate(state["draft"].claims, state["evidence"])
         kept = without_repeats(kept)
         wrong = not in_language(state["draft"].summary, answer_language(state["brief"].question))
-        return {"claims": kept, "withheld": withheld, "wrong_language": wrong}
+        facts = [c for c in kept if c.type == "fact"]
+        numbers = unbacked_numbers(state["draft"].summary, state["brief"].question, facts, state["evidence"]) if facts else []
+        return {"claims": kept, "withheld": withheld, "wrong_language": wrong, "wrong_numbers": numbers}
 
     def finish(self, state: State) -> State:
         if state.get("answer"):            # clarification or cache hit already set it
@@ -172,6 +177,8 @@ class Agent:
             status, summary = "partial", state["draft"].summary
         else:
             status, summary = "answered", state["draft"].summary
+        if state.get("wrong_numbers") and status in ("answered", "partial"):
+            summary = facts[0].text        # still wrong after one rewrite: show a checked fact instead
         used = sorted({e for c in state.get("claims", []) for e in c.evidence_ids}, key=lambda x: int(x[1:]))
         ans = FinalAnswer(
             status=status, brief=state["brief"], summary=summary, claims=state.get("claims", []),
@@ -214,7 +221,7 @@ class Agent:
     @staticmethod
     def route_validate(state: State) -> str:
         no_facts = not any(c.type == "fact" for c in state["claims"])
-        write_again = (no_facts and state["withheld"]) or state["wrong_language"]
+        write_again = (no_facts and state["withheld"]) or state["wrong_language"] or state["wrong_numbers"]
         return "write" if write_again and state["attempts"] < 2 else "finish"
 
     def _build(self):

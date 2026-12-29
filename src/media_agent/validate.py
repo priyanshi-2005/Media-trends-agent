@@ -46,6 +46,14 @@ def check_claim(claim: Claim, evidence: dict[str, Evidence]) -> str | None:
     return None
 
 
+def unbacked_numbers(summary: str, question: str, facts: list[Claim], evidence: list[Evidence]) -> list[str]:
+    """Numbers in the summary that are neither in a fact, a cited passage nor the question."""
+    cited = {e for c in facts for e in c.evidence_ids}
+    known = _numbers(question).union(*(_numbers(c.text) for c in facts),
+                                     *(_numbers(e.text) | _report_years(e) for e in evidence if e.evidence_id in cited))
+    return sorted(_numbers(summary) - known)
+
+
 # Words that carry no finding of their own. "not", "fell" and the like are not here on purpose.
 _FILLER = set("""a an the of in on at to for from by with and or as is are was were be been being has have had it its
 this that these those which who their there due more most higher also than via i e according report reports per show

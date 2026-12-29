@@ -9,7 +9,7 @@ from media_agent.config import settings, word_list
 from media_agent.prompts import answer_language, in_language
 from media_agent.retrieve import report_words, retrieve
 from media_agent.schemas import Brief, Claim
-from media_agent.validate import validate, without_repeats
+from media_agent.validate import unbacked_numbers, validate, without_repeats
 
 from conftest import FIX, FakeEmbedder, FakeLLM
 
@@ -318,6 +318,27 @@ def test_word_list_is_well_formed():
     said = [p for w in word_list() for p in w["people_say"]]
     assert len(said) == len(set(said)) and all(p == p.lower().strip() for p in said)
     assert all(w["reports_say"] for w in word_list())
+
+
+def test_wrong_number_in_the_summary_is_never_shown(snap, tmp_path):
+    class Writer(FakeLLM):
+        drafts = 0
+        always_wrong = False
+
+        def chat_json(self, system, user, schema):
+            out = super().chat_json(system, user, schema)
+            if "summary" in schema["properties"]:
+                self.drafts += 1
+                if self.drafts == 1 or self.always_wrong:
+                    out = {**out, "summary": "Exactly 987654 people like crime thrillers."}
+            return out
+    fixed = Writer(pick=[("direct", [CRIME])], write=write_up)
+    ans = make_agent(snap, tmp_path / "1", fixed).ask(Q)
+    assert ans.status == "answered" and "987654" not in ans.summary and fixed.drafts == 2
+    never = Writer(pick=[("direct", [CRIME])], write=write_up)
+    never.always_wrong = True
+    ans = make_agent(snap, tmp_path / "2", never).ask(Q)
+    assert never.drafts == 2 and ans.summary == next(c.text for c in ans.claims if c.type == "fact")
 
 
 def test_a_fact_that_repeats_another_one_is_left_out():

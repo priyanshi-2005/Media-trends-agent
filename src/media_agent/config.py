@@ -29,6 +29,13 @@ def word_list() -> list[dict]:
         return yaml.safe_load(f)
 
 
+@lru_cache(maxsize=1)
+def corrections() -> list[dict]:
+    """Report text that came out wrong when the file was read (config/corrections.yaml)."""
+    with open(ROOT / "config" / "corrections.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
 def canonical_json(obj) -> str:
     """Same data -> same string, always (sorted keys, no whitespace)."""
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))

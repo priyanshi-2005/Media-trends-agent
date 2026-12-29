@@ -1,0 +1,18 @@
+# Text that came out wrong when a report file was read. Each entry was checked against the page itself.
+# The library build replaces "wrong" with "right". Nothing else in a report is ever changed.
+
+- report_id: ficci-ey-2026
+  page: 120
+  why: The file has a hidden "75%" under the visible "55%".
+  wrong: "75% Cinemagoers indicated that the key\n55% concern about going to cinema is\nquality of content"
+  right: "55% Cinemagoers indicated that the key concern about going to cinema is quality of content"
+- report_id: ficci-ey-2026
+  page: 120
+  why: The file has a hidden "75%" next to the visible "51%".
+  wrong: "75%\n51% media consumers access\ncontent from pirated sources"
+  right: "51% media consumers access content from pirated sources"
+- report_id: ormax-accompaniment-2024
+  page: 21
+  why: The 0 is the start of the chart axis, not a result for the film Animal.
+  wrong: "Animal 0\nFriends/Siblings Spouse/Partner Entire Family Alone"
+  right: "Animal\nFriends/Siblings Spouse/Partner Entire Family Alone"

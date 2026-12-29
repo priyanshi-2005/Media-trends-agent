@@ -96,7 +96,7 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
    - At most five passages can come from one report, and at most six from articles, so the reports come first. If an older edition of a yearly report is found, the best passage from the newest edition is added on top, so the latest figures are used.
 4. **Pick the evidence.** The code cuts the passages into small numbered sentences. The language model picks the few sentences that directly answer the question, at most six. It does this up to three times, and the code keeps only the sentences picked at least twice. This makes the choice steadier than asking once.
 5. **Write the answer.** The model writes one sentence for each chosen one, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model. A fact that only repeats another one is left out. If the answer comes back in a different language from the question, it is written once more.
-6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
+6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. The numbers in the summary are checked in the same way. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
 
 ### Why the answers can be trusted
 
@@ -138,33 +138,51 @@ There are two tests. The first checks only the search. The second checks complet
 
 ### Search test
 
-This test has [36 questions](eval/search_questions.yaml) that use different words from the reports. It counts how often a right report is among the eight passages the agent keeps. The same questions were used to choose the search model and settings.
+This test has [36 questions](eval/search_questions.yaml) that use different words from the reports. It counts how often a right report is among the 20 passages the agent keeps. The same questions were used to choose the search model and settings.
 
 | Language | Word search alone | With meaning search | With the English version too |
 |---|---:|---:|---:|
 | Hindi script | 2 of 12 | 12 of 12 | 12 of 12 |
-| Hinglish | 4 of 12 | 6 of 12 | 9 of 12 |
-| English in other words | 6 of 12 | 6 of 12 | 6 of 12 |
-| **Total** | **12 of 36** | **24 of 36** | **27 of 36** |
+| Hinglish | 7 of 12 | 8 of 12 | 11 of 12 |
+| English in other words | 7 of 12 | 11 of 12 | 11 of 12 |
+| **Total** | **16 of 36** | **31 of 36** | **34 of 36** |
+
+All three columns also use the word list.
 
 ### Answer test
 
-This test has [16 questions](eval/questions.yaml): 15 that the reports cover and one that they do not. Each question was asked twice, with no saved answers, to see whether the result stays the same.
+This test asks [70 questions](eval/test_questions.yaml) that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
+
+| Questions | Right answers |
+|---|---:|
+| English | 35 of 36 |
+| Hinglish | 18 of 20 |
+| Hindi script | 14 of 14 |
+| **Total** | **67 of 70** |
+
+These questions were also used to improve the agent, so new questions can give a lower score. A typical answer took 14 seconds.
+
+The three wrong answers show where the agent can fail:
+
+- **Too general:** for who goes to romantic comedies, it gave the figures for other films.
+- **Too careful:** for why people start a micro-drama, it said "Not enough evidence", although a report has the answer.
+- **Too old:** for this week's TV rating of a show, it gave a figure from 2024 instead of saying that the reports do not have it.
+
+### Repeat test
+
+This test asks [16 questions](eval/questions.yaml) twice, with no saved answers, to see whether the result stays the same. One of the 16 is a question that the reports do not cover.
 
 | What was checked | Result |
 |---|---:|
+| Found the same passages both times | 16 of 16 |
+| Gave the same facts both times | 14 of 16 |
 | Answered when the reports cover the question, and said "Not enough evidence" when they do not | 16 of 16 |
-| Used the expected report | 15 of 15 |
-| Gave the same facts both times | 13 of 16 |
-| Finished without an error | 16 of 16 |
 
-Both runs found the same passages for all 16 questions. In the three pairs that differed, the main figures stayed the same.
+In the two pairs that differed, the main figures stayed the same.
 
-One answer shows where the agent can still improve. For **who people watch Hindi films with**, it used the right report but missed the main figure, that 49% go with friends or siblings.
+The results are from 29 December 2026. All answers are saved in the repository: [answer test](eval/test_open.md), [repeat test](eval/results.md) and [search test](eval/search_results.md).
 
-The results are from 23 December 2026. All answers are in [`eval/results.md`](eval/results.md), and the search results are in [`eval/search_results.md`](eval/search_results.md).
-
-The code also has 87 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
+The code also has 90 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -214,7 +232,7 @@ All settings that can change an answer, such as the model names and the number o
 | `tests` | On every push | Runs the automated tests |
 | `keep app awake` | Every 30 minutes | Opens the live app, and wakes it if it is asleep |
 | `build snapshot` | By hand | Downloads the reports and builds the library again |
-| `evaluate` | By hand | Runs the search test and the full answer test, and saves the results |
+| `evaluate` | By hand | Runs the search test, the answer test and the repeat test, and saves the results |
 | `nvidia smoke test` | By hand | Checks that the NVIDIA key and the writing model work |
 
 The live app runs on Streamlit Community Cloud and updates after every push to `main`. The NVIDIA key is stored as a private secret in Streamlit and GitHub. It is never in the code.
@@ -225,6 +243,7 @@ The live app runs on Streamlit Community Cloud and updates after every push to `
 streamlit_app.py          The web page
 config/settings.yaml      Models and settings
 config/word_list.yaml     Everyday phrases and the words reports use for them
+config/corrections.yaml   Text that a report file gives wrongly, put right by hand
 data/catalogue.csv        The approved report list
 data/transcripts/         Written-out picture pages and facts noted from articles
 data/snapshots/v1/        The report library
@@ -248,10 +267,10 @@ src/media_agent/
 
 ## Current limits
 
-- **Search can miss a report when the question uses very different words.** In the search test this happened most with reworded English, where it found the right report for half of the questions. If an answer misses the point, try simpler words or the words a report would use.
+- **Search can miss a report when the question uses very different words.** In the search test it missed 2 of 36 reports. If an answer misses the point, try simpler words or the words a report would use.
 - **Older reports can say "now".** A fact from a 2022 report may describe 2022 as today. Check the year shown with the source.
 - **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
 - **Many Ormax Media sources are free highlights** of longer paid reports.
 - **Company figures are not checked by others.** Some articles report a company's own numbers. The passage says so.
-- **Charts are only partly read.** The text in a chart is read, but a number can lose its label. Most charts saved as pictures are not read.
+- **Charts are only partly read.** The text in a chart is read, but a number can lose its label. Three such mistakes were found and [put right by hand](config/corrections.yaml). Most charts saved as pictures are not read.
 - **The free NVIDIA plan has a speed limit,** so answers are slower when many people ask at once.

@@ -3,8 +3,8 @@ import csv
 
 import openpyxl
 
-from media_agent.config import settings
-from media_agent.corpus import (CATALOGUE, TRANSCRIPT_DIR, chunk_report, clean_web_text, find_source_file, join_short_pages,
+from media_agent.config import corrections, settings, snapshot_dir
+from media_agent.corpus import (CATALOGUE, TRANSCRIPT_DIR, chunk_report, clean_web_text, corrected, find_source_file, join_short_pages,
                                 load_catalogue, parse_pages)
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.pieces import PIECE_CHARS, search_pieces, split_pieces
@@ -196,3 +196,17 @@ def test_download_does_not_wait_again_and_again_for_a_site_that_is_down(tmp_path
     d.main()
     assert len(asked) == d.MAX_FAILURES + 1 and (tmp_path / "b.md").exists()
     assert "SKIPPED a8" in capsys.readouterr().out
+
+
+def test_wrongly_read_text_is_put_right():
+    fix = corrections()[0]
+    page = Chunk(chunk_id="x:p1:0", report_id=fix["report_id"], page=fix["page"], text=f"Before. {fix['wrong']} After.")
+    other = page.model_copy(update={"page": fix["page"] + 1})
+    assert corrected([page, other]) == [page.model_copy(update={"text": f"Before. {fix['right']} After."}), other]
+
+
+def test_library_has_every_correction():
+    snap = Snapshot(snapshot_dir())
+    for fix in corrections():
+        text = "\n".join(c.text for c in snap.chunks if (c.report_id, c.page) == (fix["report_id"], fix["page"]))
+        assert fix["right"] in text and fix["wrong"] not in text, fix["why"]

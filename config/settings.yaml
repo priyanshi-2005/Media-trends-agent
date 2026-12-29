@@ -1,7 +1,7 @@
 # Every setting that can change an answer lives here and is versioned in git.
 # Changing any of them changes the "run fingerprint", so old cached answers are not reused.
 
-workflow_version: "0.8.0"
+workflow_version: "0.9.0"
 prompt_version: "answer-v9"
 search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
