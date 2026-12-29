@@ -6,56 +6,56 @@
   "scores": {
    "All": {
     "questions": 70,
-    "right": 64,
+    "right": 67,
     "partly": 0,
-    "wrong": 6
+    "wrong": 3
    },
    "English": {
     "questions": 36,
-    "right": 34,
-    "partly": 0,
-    "wrong": 2
-   },
-   "Hinglish": {
-    "questions": 20,
-    "right": 17,
-    "partly": 0,
-    "wrong": 3
-   },
-   "Hindi script": {
-    "questions": 14,
-    "right": 13,
+    "right": 35,
     "partly": 0,
     "wrong": 1
    },
+   "Hinglish": {
+    "questions": 20,
+    "right": 18,
+    "partly": 0,
+    "wrong": 2
+   },
+   "Hindi script": {
+    "questions": 14,
+    "right": 14,
+    "partly": 0,
+    "wrong": 0
+   },
    "Story writer": {
     "questions": 43,
-    "right": 40,
+    "right": 41,
     "partly": 0,
-    "wrong": 3
+    "wrong": 2
    },
    "Agency": {
     "questions": 27,
-    "right": 24,
+    "right": 26,
     "partly": 0,
-    "wrong": 3
+    "wrong": 1
    },
    "Answer is in the reports": {
     "questions": 63,
-    "right": 57,
+    "right": 61,
     "partly": 0,
-    "wrong": 6
+    "wrong": 2
    },
    "No answer in the reports": {
     "questions": 7,
-    "right": 7,
+    "right": 6,
     "partly": 0,
-    "wrong": 0
+    "wrong": 1
    }
   },
   "reasons": {
-   "no passage": 5,
-   "left out": 1
+   "no passage": 2,
+   "should refuse": 1
   }
  },
  "rows": [
@@ -76,31 +76,34 @@
    "reason": "no passage",
    "passages": [
     "ormax-art-urban-romcoms:p1:0",
+    "ormax-micro-dramas-full:p30:0",
     "ormax-tobar-2026-types:p1:1",
-    "ormax-tobar-2026:p1:1",
-    "ormax-tobar-2026-types:p1:0",
-    "ficci-ey-2026:p120:0",
+    "ficci-ey-2026:p216:1",
+    "ormax-micro-dramas-full:p31:0",
+    "ormax-ott-2026:p1:1",
+    "ormax-micro-dramas-full:p59:0",
+    "ormax-originals-2024-full:p5:0",
     "ormax-accompaniment-2024:p2:0",
-    "ormax-accompaniment-2024:p4:0",
-    "ormax-art-cultural-crossover:p1:2",
-    "ormax-art-chennai-express:p1:3",
-    "ormax-sizing-cinema-2023:p1:1",
     "ormax-accompaniment-2024:p12:0",
+    "ormax-accompaniment-2024:p4:0",
     "ormax-accompaniment-2024:p15:0",
-    "ormax-accompaniment-2024:p13:0",
-    "ficci-ey-2024:p115:0",
+    "ormax-art-cultural-crossover:p1:2",
+    "ormax-accompaniment-2024:p21:0",
+    "ormax-art-chennai-express:p1:3",
     "yougov-cinema-going-2023:p1:0",
-    "ormax-cinema-luxury:p1:2",
-    "ormax-cinema-luxury:p1:1",
-    "ormax-cine-sense-2023:p1:1",
     "ficci-ey-2023:p104:0",
+    "ormax-ott-2023-full:p12:0",
+    "ormax-ott-2023:p12:0",
+    "ormax-art-moment-of-reckoning:p1:2",
     "ormax-art-kashmir-files:p1:2",
-    "ormax-art-moment-of-reckoning:p1:2"
+    "mediasmart-ctv-2022:p17:0"
    ],
-   "status": "partial",
-   "summary": "Friends or siblings are the most common companions for theatre-goers, followed by spouses or partners, while entire families are the least common group.",
+   "status": "answered",
+   "summary": "Theatre-goers most commonly go with friends or siblings, followed by spouses or partners, with entire families and solo viewers being much smaller groups.",
    "said": [
-    "According to the 2024 report, the average accompaniment across 24 films was Spouse/Partner 24%, Friends/Siblings 49%, Entire Family 18%, and Alone 9%."
+    "In the Bollywood Accompaniment Report 2024, 60% of theatre-goers went with friends or siblings, while 23% went with a spouse or partner.",
+    "In the Bollywood Accompaniment Report 2024, 54% went with friends or siblings, while 14% went with their entire family.",
+    "In the Bollywood Accompaniment Report 2024, 9% of theatre-goers went alone."
    ],
    "cited": [
     "ormax-accompaniment-2024"
@@ -108,11 +111,12 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "audience demographics, theatre audience, couples, friends, families, Hindi romantic comedy, box office audience",
    "selected": [
-    "E7.1"
+    "E10.1",
+    "E10.2",
+    "E10.3"
    ],
-   "seconds": 10.4
+   "seconds": 18.1
   },
   {
    "id": "t002",
@@ -130,45 +134,44 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p165:1",
+    "ficci-ey-2026:p171:0",
     "ormax-micro-dramas-full:p31:0",
-    "ormax-dhurandhar-venn:p1:1",
+    "ficci-ey-2026:p165:1",
+    "ficci-ey-2026:p316:0",
     "ormax-micro-dramas-full:p28:0",
     "ficci-ey-2026:p167:1",
+    "ormax-art-devotional-cinema:p1:2",
     "ormax-micro-dramas-full:p72:0",
     "ormax-art-mahavatar-narsimha:p1:4",
-    "ey-film-exhibition-2025:p15:0",
-    "deloitte-mpa-economic-impact:p11:0",
-    "ormax-art-cultural-crossover:p1:1",
-    "ormax-art-cultural-crossover:p1:2",
-    "ormax-accompaniment-2024:p21:0",
-    "ormax-accompaniment-2024:p15:0",
+    "mib-ey-studio-india:p38:0",
     "ormax-accompaniment-2024:p2:0",
-    "ormax-art-chennai-express:p1:3",
-    "ormax-art-film-titles:p1:2",
+    "ormax-art-cultural-crossover:p1:2",
+    "ormax-art-cultural-crossover:p1:1",
+    "ormax-accompaniment-2024:p21:0",
     "ormax-accompaniment-2024:p4:0",
-    "ormax-accompaniment-2024:p7:0",
-    "ormax-art-trailer-impact:p1:1",
-    "patterns-70-years-bollywood:p3:0"
+    "ormax-art-chennai-express:p1:3",
+    "ficci-ey-2024:p286:0",
+    "ormax-art-cultural-crossover:p1:0",
+    "patterns-70-years-bollywood:p3:0",
+    "patterns-70-years-bollywood:p14:1"
    ],
    "status": "answered",
-   "summary": "Animal film ke saath bahut kam log apne poore parivar ke saath gaye, kyunki isme hinsa, ashleel bhasha aur sexual themes the.",
+   "summary": "Animal film ke saath 0 logon ne poore parivar ke saath dekha, aur iska 'Entire Family' accompaniment sirf 7% tha kyunki isme hinsa, vulgar bhasha aur sexual themes the.",
    "said": [
-    "Film Animal ke saath 0 logon ne 'Entire Family' ke saath dekha, jaisa ki 2024 ke report mein diya gaya hai.",
-    "Film Animal ka 'Entire Family' ke saath accompaniment sabse kam 7% hai, kyunki isme overt violence, vulgar language, aur sexual themes hain, jo ise ek outlier banata hai, jaisa ki 2024 ke report mein kaha gaya hai."
+    "Film Animal ke saath 0 logon ne 'Entire Family' ke saath dekha.",
+    "Film Animal ka 'Entire Family' accompaniment sabse kam 7% hai, kyunki isme overt violence, vulgar language aur sexual themes hain."
    ],
    "cited": [
     "ormax-accompaniment-2024"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "Why did people not watch the Animal film with their family?",
-   "search_words": "Animal film, box office, family audience, viewership, content rating, theatrical release",
+   "search_question": "Why did the family not go to watch the Animal film together?",
    "selected": [
-    "E12.1",
-    "E12.2"
+    "E14.1",
+    "E14.2"
    ],
-   "seconds": 19.6
+   "seconds": 13.5
   },
   {
    "id": "t003",
@@ -186,32 +189,33 @@
    "result": "right",
    "reason": "",
    "passages": [
+    "ormax-micro-dramas-full:p31:0",
     "ormax-art-devotional-cinema:p1:2",
-    "ficci-ey-2026:p107:0",
+    "ficci-ey-2026:p104:0",
+    "ormax-micro-dramas-full:p30:0",
     "ormax-art-devotional-cinema:p1:6",
-    "ormax-tobar-2026:p1:1",
     "ultra-old-hindi-films-2025:p1:0",
     "ficci-ey-2025:p143:0",
-    "content-driven-cinema-bollywood:p2:1",
-    "ey-film-exhibition-2025:p11:0",
+    "mib-ey-studio-india:p41:0",
+    "jiostar-ctv-playbook-2025:p1:0",
+    "ormax-accompaniment-2024:p4:0",
     "ormax-accompaniment-2024:p2:0",
+    "ormax-accompaniment-2024:p12:0",
     "ormax-accompaniment-2024:p7:0",
     "ormax-accompaniment-2024:p13:0",
-    "ormax-accompaniment-2024:p12:0",
-    "ormax-accompaniment-2024:p23:0",
-    "ormax-art-horror-potential:p1:2",
-    "ormax-cinema-habit:p1:3",
-    "ormax-sizing-cinema-2023:p1:1",
-    "ficci-ey-2024:p115:0",
-    "ormax-cine-sense-2023:p1:0",
+    "ormax-isolation-inclusion:p1:1",
+    "groupm-tv-2024:p20:0",
     "yougov-cinema-going-2023:p1:0",
-    "ormax-bo-10k-2022:p1:1",
-    "ormax-art-moment-of-reckoning:p1:11"
+    "ormax-cine-sense-2023:p1:0",
+    "bcg-meta-big-picture:p37:0",
+    "mediasmart-ctv-2022:p17:0",
+    "yougov-cinema-frequency-2022:p1:0"
    ],
    "status": "answered",
-   "summary": "Groups of friends go to theatres together to watch Hindi films that have friendship as an undercurrent or subtext and generally feature ensemble casts.",
+   "summary": "Groups of friends go to watch Hindi films that feature camaraderie among peers, team players, humour and banter, ensemble casts, and an undercurrent of friendship as a theme.",
    "said": [
-    "The Bollywood Accompaniment Report 2024 states that films with an undercurrent or subtext of friendship as a theme and generally ensemble casts drive more friends' groups to the theatres as a unit."
+    "Bhool Bhulaiyaa 2, Fukrey 3, and Salaar Part 1: Ceasefire share camaraderie among peers, team players, humour & banter, and ensemble casts.",
+    "These films have an undercurrent or subtext of friendship as a theme and generally have ensemble casts, driving more friends' groups to theatres as a unit."
    ],
    "cited": [
     "ormax-accompaniment-2024"
@@ -219,11 +223,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Hindi films, group viewing, social viewing, peer groups, box office, audience demographics, film genre",
    "selected": [
-    "E11.5"
+    "E14.3",
+    "E14.5"
    ],
-   "seconds": 13.4
+   "seconds": 10.6
   },
   {
    "id": "t005",
@@ -242,31 +246,31 @@
    "reason": "",
    "passages": [
     "ficci-ey-2026:p107:1",
-    "ficci-ey-2026:p115:1",
     "ficci-ey-2026:p119:0",
-    "ormax-bo-2025:p3:0",
     "deloitte-mpa-economic-impact:p40:0",
     "ficci-ey-2025:p141:0",
+    "ey-film-exhibition-2025:p9:0",
+    "ey-film-exhibition-2025:p29:0",
     "ormax-art-cinema-day:p1:0",
+    "ormax-art-cinema-day:p1:3",
     "ormax-art-cinema-day:p1:2",
     "ormax-art-cinema-day:p1:1",
-    "ormax-art-cinema-day:p1:3",
-    "ficci-ey-2024:p111:0",
     "ficci-ey-2024:p112:0",
-    "ficci-ey-2023:p141:0",
-    "ormax-art-ticket-price:p1:3",
-    "ormax-cinema-luxury:p1:1",
-    "ormax-bo-size-matters:p1:3",
+    "ficci-ey-2024:p111:0",
     "ormax-cinema-luxury:p1:3",
+    "ormax-art-ticket-price:p1:0",
     "ormax-cinema-luxury:p1:0",
     "ficci-ey-2023:p147:0",
+    "ficci-ey-2023:p141:0",
+    "ormax-cinema-luxury:p1:1",
+    "ormax-bo-size-matters:p1:3",
     "ormax-art-moment-of-reckoning:p1:8"
    ],
    "status": "answered",
    "summary": "Capping ticket prices at ₹99 on Cinema Day results in a three to four fold increase in footfalls, and Hindi films releasing on Cinema Day get a boost of 3-4 times in their footfalls.",
    "said": [
     "Capping ticket prices at ₹99 on Cinema Day has resulted in a three to four fold increase in footfalls.",
-    "Hindi films releasing on Cinema Day get a boost of 3-4 times in their footfalls"
+    "Hindi films releasing on Cinema Day get a boost of 3-4 times in their footfalls."
    ],
    "cited": [
     "ormax-art-cinema-day"
@@ -274,12 +278,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Cinema Day, footfall, ticket price, Hindi films, occupancy, box office collections",
    "selected": [
     "E7.2",
     "E7.7"
    ],
-   "seconds": 16.9
+   "seconds": 15.6
   },
   {
    "id": "t006",
@@ -297,30 +300,29 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p119:0",
     "ormax-bo-2025:p3:0",
-    "pwc-outlook-india-2026:p14:0",
-    "ormax-bo-long-tail:p1:1",
-    "ormax-tobar-2026:p1:1",
+    "ficci-ey-2026:p119:0",
+    "ormax-bo-2025:p12:0",
+    "ormax-bo-2025:p13:0",
     "deloitte-mpa-economic-impact:p40:0",
     "ficci-ey-2025:p141:0",
+    "ey-film-exhibition-2025:p25:0",
     "ey-film-exhibition-2025:p32:1",
-    "pwc-outlook-india-2025:p5:3",
-    "ormax-art-cinema-day:p1:0",
-    "ormax-art-cinema-day:p1:1",
     "ficci-ey-2024:p112:0",
-    "ficci-ey-2024:p111:0",
+    "ormax-art-cinema-day:p1:1",
     "ormax-bo-12k-2023:p1:1",
+    "ficci-ey-2024:p111:0",
+    "ormax-art-cinema-day:p1:0",
     "ormax-art-ticket-price:p1:0",
-    "ormax-art-ticket-price:p1:3",
     "ormax-art-ticket-price:p1:2",
+    "ormax-art-ticket-price:p1:3",
     "ficci-ey-2023:p147:0",
     "ormax-cinema-luxury:p1:3",
-    "ormax-cinema-luxury:p1:1",
-    "ormax-art-moment-of-reckoning:p1:8"
+    "ormax-art-moment-of-reckoning:p1:8",
+    "ormax-bo-2020-21-full:p9:0"
    ],
    "status": "answered",
-   "summary": "Interest in a Hindi film becomes a problem at ₹400, which emerges as a prohibitive price point.",
+   "summary": "Interest in a Hindi film becomes a problem at ₹400, which is identified as a prohibitive price point.",
    "said": [
     "₹400 emerges as a prohibitive price point."
    ],
@@ -330,11 +332,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "ticket price, pricing threshold, demand elasticity, box office, Hindi film, pricing strategy",
    "selected": [
     "E16.4"
    ],
-   "seconds": 8.9
+   "seconds": 11.4
   },
   {
    "id": "t007",
@@ -352,26 +353,26 @@
    "result": "right",
    "reason": "",
    "passages": [
+    "ficci-ey-2026:p120:0",
     "ormax-tobar-2026:p1:1",
     "ormax-tobar-2026-types:p1:0",
-    "ormax-tobar-2026-types:p1:1",
-    "ficci-ey-2026:p120:0",
-    "ormax-micro-dramas-full:p31:0",
     "netflix-watched-h2-2025:p2:0",
+    "ormax-micro-dramas-full:p31:0",
     "ormax-micro-dramas-full:p72:0",
     "ormax-micro-dramas-full:p28:0",
+    "ormax-tobar-2026-types:p1:1",
     "ormax-micro-dramas-full:p54:0",
-    "ormax-art-regional-pride:p1:1",
     "ormax-sizing-cinema-2023:p1:1",
     "ormax-sizing-cinema-2023:p1:0",
-    "ormax-art-cinema-day:p1:3",
     "ficci-ey-2024:p104:0",
+    "ormax-art-cinema-day:p1:3",
     "ormax-cinema-luxury:p1:1",
-    "ormax-cine-sense-2023:p1:1",
     "yougov-cinema-going-2023:p1:0",
+    "ormax-cine-sense-2023:p1:1",
     "ormax-sizing-cinema-2022:p1:1",
+    "ormax-cinema-luxury:p1:0",
     "ormax-art-kashmir-files:p1:2",
-    "patterns-70-years-bollywood:p14:1"
+    "yougov-why-theatre-2022:p1:0"
    ],
    "status": "answered",
    "summary": "2023 mein theatre mein kam se kam ek Hindi film dekhne wale 92 Million logon mein se sirf 32% (29 Million) ne teen ya usse zyada Hindi filmai dekhi.",
@@ -383,12 +384,11 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "What percentage of people watch three or more Hindi films in theatres per year?",
-   "search_words": "theatre admissions, cinema attendance, Hindi films, frequency of visits, annual moviegoers, box office, penetration",
+   "search_question": "What percentage of people watch three or more Hindi films in theaters per year?",
    "selected": [
     "E13.2"
    ],
-   "seconds": 16.8
+   "seconds": 15.4
   },
   {
    "id": "t008",
@@ -406,28 +406,28 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-bo-2025:p17:0",
-    "ficci-ey-2026:p118:0",
+    "ficci-ey-2026:p119:0",
+    "ormax-bo-2025:p15:0",
     "ormax-tobar-2026:p1:1",
-    "ficci-ey-2025:p131:0",
     "ormax-bo-divide:p1:1",
+    "ficci-ey-2025:p131:0",
     "ormax-sizing-cinema-2023:p1:1",
     "ormax-sizing-cinema-2023:p1:0",
-    "ormax-bo-2023-full:p3:0",
-    "ficci-ey-2024:p104:0",
-    "ficci-ey-2024:p105:0",
-    "ormax-bo-2023-full:p2:0",
-    "ormax-bo-12k-2023:p1:1",
     "ficci-ey-2024:p115:0",
+    "ormax-art-cinema-day:p1:3",
+    "ficci-ey-2024:p105:0",
+    "ormax-bo-2023-full:p3:0",
+    "ficci-ey-2024:p112:0",
     "ormax-sizing-cinema-2022:p1:1",
-    "ormax-groupm-bo-2022-full:p2:0",
-    "ormax-bo-10k-2022:p1:0",
-    "ormax-bo-size-matters:p1:0",
-    "ormax-franchise-power-list:p1:0",
     "ormax-sizing-cinema-2022:p1:0",
+    "ormax-groupm-bo-2022-full:p2:0",
+    "ormax-cinema-luxury:p1:0",
     "ormax-cinema-luxury:p1:1",
-    "ormax-art-size-matters-2023:p1:1",
-    "ormax-art-moment-of-reckoning:p1:2"
+    "yougov-cinema-going-2023:p1:0",
+    "ormax-bo-10k-2022:p1:0",
+    "ormax-franchise-power-list:p1:0",
+    "ormax-bo-size-matters:p1:0",
+    "ormax-art-ticket-price:p1:0"
    ],
    "status": "answered",
    "summary": "The audience for Hindi films in theatres grew by 58% in 2023 compared with 2022, reaching 92.2 Million (9.2 Crore).",
@@ -440,11 +440,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Hindi film audience, theatrical footfall, year-on-year growth, 2023 vs 2022, box office admissions",
    "selected": [
     "E6.4"
    ],
-   "seconds": 9.5
+   "seconds": 15.5
   },
   {
    "id": "t009",
@@ -462,25 +461,25 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-bo-2025:p2:0",
     "ormax-bo-2025:p15:0",
+    "ormax-bo-jan-nov-2026:p1:0",
+    "ormax-bo-2025:p2:0",
+    "ormax-bo-h1-2026:p1:0",
+    "ormax-bo-h1-2026:p1:2",
     "ficci-ey-2026:p121:0",
     "ormax-bo-jan-nov-2026:p1:1",
     "ormax-bo-2025:p16:0",
-    "ormax-bo-h1-2026:p1:2",
-    "ormax-bo-jan-nov-2026:p1:0",
-    "ormax-bo-2025:p18:0",
-    "ficci-ey-2026:p119:0",
     "ormax-bo-2025:p3:0",
-    "ficci-ey-2026:p107:1",
-    "ormax-bo-h1-2026:p1:0",
-    "ormax-bo-2024:p2:0",
+    "ormax-bo-2025:p5:0",
     "ormax-bo-h1-2025:p1:1",
-    "ficci-ey-2025:p131:0",
+    "ormax-bo-2024:p2:0",
     "ormax-bo-h1-2025:p1:0",
     "ormax-art-mahavatar-narsimha:p1:0",
+    "ormax-bo-2024:p15:0",
+    "deloitte-mpa-economic-impact:p33:0",
     "ormax-bo-12k-2023:p1:0",
     "ormax-bo-2023-full:p2:0",
+    "ormax-bo-h1-2024:p1:0",
     "ormax-bo-10k-2022:p1:0"
    ],
    "status": "answered",
@@ -494,11 +493,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Hindi film, box office, gross collection, net collection, highest grossing, top grossing film, 2025 box office",
    "selected": [
-    "E1.6"
+    "E3.6"
    ],
-   "seconds": 12.1
+   "seconds": 10.5
   },
   {
    "id": "t010",
@@ -518,41 +516,41 @@
    "passages": [
     "ormax-bo-jan-nov-2026:p1:0",
     "ormax-bo-jan-nov-2026:p1:1",
-    "ormax-bo-h1-2026:p1:0",
     "ormax-bo-h1-2026:p1:2",
     "ormax-bo-h1-2026:p1:1",
+    "ormax-bo-h1-2026:p1:0",
     "ormax-bo-jan-nov-2026:p1:2",
-    "ormax-bo-long-tail:p1:0",
     "ormax-bo-2025:p2:0",
-    "ormax-bo-2025:p5:0",
+    "ormax-bo-h1-2026:p1:3",
     "ficci-ey-2026:p105:0",
+    "ormax-bo-long-tail:p1:0",
+    "ormax-bo-2025:p5:0",
+    "ormax-bo-2025:p15:0",
     "deloitte-mpa-economic-impact:p32:0",
     "ormax-bo-2024:p2:0",
     "ormax-bo-h1-2025:p1:1",
     "deloitte-mpa-economic-impact:p33:0",
     "deloitte-mpa-economic-impact:p33:1",
-    "ormax-bo-divide:p1:0",
+    "ficci-ey-2025:p131:0",
     "ey-iamai-rob-report:p5:1",
     "ormax-bo-12k-2023:p1:0",
-    "ormax-bo-h1-2024:p1:0",
-    "ormax-bo-2023-full:p2:0"
+    "ormax-bo-h1-2024:p1:0"
    ],
    "status": "answered",
    "summary": "2026 mein November tak India ka total box office ₹14,471 Cr raha, jo 2025 ke same period se 24% zyada hai.",
    "said": [
-    "2026 mein January se November tak ka cumulative box office ₹14,471 Cr hai, jo 2025 ke same period se 24% zyada hai."
+    "The cumulative box office for Jan-Nov releases in 2026 stands at ₹14,471 Cr, which is 24% higher compared to the same period in 2025."
    ],
    "cited": [
     "ormax-bo-jan-nov-2026"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "What was India's total box office until November 2026?",
-   "search_words": "total box office, gross box office, box office collection, cumulative box office, India box office, 2026 box office",
+   "search_question": "What was India's total box office collection until November 2026?",
    "selected": [
     "E1.5"
    ],
-   "seconds": 15.4
+   "seconds": 17.0
   },
   {
    "id": "t011",
@@ -575,27 +573,28 @@
     "ormax-bo-2025:p9:0",
     "ormax-bo-2025:p36:0",
     "ormax-bo-2025:p18:0",
-    "ficci-ey-2026:p107:0",
     "ormax-bo-2025:p38:0",
     "ormax-bo-2025:p30:0",
+    "ficci-ey-2026:p121:0",
+    "ormax-bo-h1-2026:p1:1",
     "deloitte-mpa-economic-impact:p33:0",
-    "ormax-bo-2024:p24:0",
-    "ormax-bo-2024:p9:0",
     "ormax-art-mahavatar-narsimha:p1:1",
-    "ormax-bo-2024:p2:0",
-    "ormax-bo-2024:p28:0",
+    "ormax-bo-2024:p9:0",
+    "ormax-bo-2024:p24:0",
     "ormax-bo-12k-2023:p1:0",
     "ormax-bo-2023-full:p9:0",
-    "ficci-ey-2024:p111:0",
     "ormax-bo-2023-full:p15:0",
+    "ormax-bo-h1-2024:p1:1",
     "ficci-ey-2023:p381:0",
-    "ficci-ey-2023:p149:0",
-    "ormax-bo-2020-21-full:p21:0"
+    "ormax-groupm-bo-2022-full:p8:0",
+    "ormax-bo-2020-21-full:p21:0",
+    "ormax-bo-2020-21-full:p13:0"
    ],
    "status": "answered",
-   "summary": "रामायण: राइज़ ऑफ़ अ लेजेंड ने बॉक्स ऑफिस पर ₹1,278 Cr की कमाई की।",
+   "summary": "रामायण: राइज़ ऑफ़ अ लेजेंड ने ₹1,278 Cr की कमाई की और यह भारतीय बॉक्स ऑफिस पर दूसरी सबसे अधिक कमाई करने वाली हिंदी फिल्म बन गई।",
    "said": [
-    "रामायण: राइज़ ऑफ़ अ लेजेंड ने ₹1,278 Cr की कमाई की।"
+    "रामायण: राइज़ ऑफ़ अ लेजेंड ने ₹1,278 Cr की कमाई की, जिससे नवंबर 2026 महामारी के बाद का सबसे बड़ा महीना ₹1,929 Cr के साथ बन गया, और 2026 भारत बॉक्स ऑफिस पर ₹14,471 Cr के साथ सर्वश्रेष्ठ वर्ष बन गया, जिसमें एक महीना अभी बाकी है।",
+    "रामायण: राइज़ ऑफ़ अ लेजेंड महीने की शीर्ष फिल्म बनकर उभरी, जिसने ₹1278 Cr की कमाई की, और भारतीय बॉक्स ऑफिस पर दूसरी सबसे अधिक कमाई करने वाली हिंदी फिल्म बन गई, जो धुरंधर: द रिवेंज के पीछे है।"
    ],
    "cited": [
     "ormax-bo-jan-nov-2026"
@@ -603,11 +602,11 @@
    "right_source": true,
    "notes": [],
    "search_question": "How much did Ramayan: Rise of a Legend earn at the box office?",
-   "search_words": "box office collection, gross revenue, domestic earnings, theatrical revenue, box office performance",
    "selected": [
-    "E1.2"
+    "E1.2",
+    "E2.4"
    ],
-   "seconds": 11.1
+   "seconds": 16.4
   },
   {
    "id": "t014",
@@ -631,24 +630,23 @@
     "ormax-bo-long-tail:p1:1",
     "ficci-ey-2026:p121:0",
     "ficci-ey-2026:p109:0",
-    "pwc-outlook-india-2026:p14:0",
-    "deloitte-mpa-economic-impact:p40:0",
+    "ficci-ey-2026:p109:1",
     "ey-film-exhibition-2025:p26:0",
+    "deloitte-mpa-economic-impact:p40:0",
+    "ey-film-exhibition-2025:p25:0",
     "ey-film-exhibition-2025:p32:1",
     "ficci-ey-2025:p139:0",
     "ficci-ey-2025:p141:0",
-    "pwc-outlook-india-2025:p5:3",
-    "ey-film-exhibition-2025:p25:0",
+    "ormax-bo-2024:p12:0",
     "ormax-bo-2024:p3:0",
     "ficci-ey-2024:p111:0",
     "ficci-ey-2024:p112:0",
     "ormax-art-cinema-day:p1:1",
-    "ficci-ey-2023:p147:0",
     "ormax-art-ticket-price:p1:0",
-    "ormax-art-size-matters-2023:p1:1"
+    "ficci-ey-2023:p147:0"
    ],
    "status": "answered",
-   "summary": "2025 mein average movie ticket ki price ₹161 thi, jo pichle saal ₹134 thi aur ismein 20% ka izafa hua.",
+   "summary": "2025 mein average movie ticket ka price ₹161 tha, jo pichle saal ₹134 se 20% badha tha.",
    "said": [
     "2025 mein average ticket price 20% badhkar ₹134 se ₹161 ho gaya."
    ],
@@ -658,11 +656,10 @@
    "right_source": true,
    "notes": [],
    "search_question": "What was the average movie ticket price in 2025 and how much did it increase?",
-   "search_words": "average ticket price, ticket price increase, price hike, box office revenue, average ticket rate, ticket pricing, year-on-year increase",
    "selected": [
     "E2.3"
    ],
-   "seconds": 10.4
+   "seconds": 10.5
   },
   {
    "id": "t015",
@@ -681,26 +678,26 @@
    "reason": "",
    "passages": [
     "ormax-franchise-reality:p1:0",
+    "ormax-bo-2025:p18:0",
     "ormax-bo-jan-nov-2026:p1:1",
-    "ormax-bo-2025:p7:0",
-    "ormax-bo-h1-2026:p1:2",
     "ormax-franchise-reality:p1:2",
-    "ficci-ey-2026:p121:0",
+    "ormax-bo-h1-2026:p1:2",
+    "ormax-bo-2024:p15:0",
     "ormax-bo-divide:p1:2",
-    "ormax-bo-h1-2025:p1:2",
+    "deloitte-mpa-economic-impact:p33:0",
+    "ormax-bo-2024:p2:0",
     "ormax-art-horror-potential:p1:3",
     "ormax-bo-12k-2023:p1:0",
     "ormax-bo-2023-full:p2:0",
-    "ficci-ey-2024:p112:0",
+    "ormax-art-horror-potential:p1:1",
     "ormax-franchise-power-list:p1:0",
     "ormax-art-size-matters-2023:p1:2",
-    "ormax-franchise-power-list:p1:1",
     "ormax-bo-size-matters:p1:2",
+    "ormax-franchise-power-list:p1:1",
     "ormax-bo-10k-2022:p1:0",
     "ormax-bo-h1-2023:p1:2",
-    "ormax-art-size-matters-2023:p1:0",
-    "ormax-bo-size-matters:p1:0",
-    "ormax-groupm-bo-2022-full:p2:0"
+    "ormax-groupm-bo-2022-full:p2:0",
+    "ormax-art-size-matters-2023:p1:0"
    ],
    "status": "answered",
    "summary": "The share of franchise films in the Hindi box office fell from 50% in 2024 to 33% in 2025.",
@@ -713,11 +710,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "franchise films, market share, Hindi box office, box office share, franchise contribution",
    "selected": [
     "E1.3"
    ],
-   "seconds": 12.5
+   "seconds": 13.2
   },
   {
    "id": "t016",
@@ -737,24 +733,24 @@
    "passages": [
     "ficci-ey-2026:p121:0",
     "ormax-bo-2025:p2:0",
-    "ormax-bo-jan-nov-2026:p1:1",
     "ormax-bo-h1-2026:p1:2",
     "ficci-ey-2026:p107:0",
+    "ormax-bo-jan-nov-2026:p1:1",
     "ficci-ey-2026:p119:0",
     "ormax-bo-2025:p8:0",
-    "ficci-ey-2026:p105:0",
-    "ormax-bo-2025:p3:0",
+    "ficci-ey-2026:p107:1",
     "ficci-ey-2026:p106:0",
     "ormax-bo-h1-2025:p1:1",
     "deloitte-mpa-economic-impact:p33:1",
-    "ficci-ey-2025:p140:0",
     "ficci-ey-2025:p131:0",
+    "ficci-ey-2025:p140:0",
     "ormax-bo-h1-2025:p1:2",
-    "ormax-bo-12k-2023:p1:0",
-    "ficci-ey-2024:p104:0",
-    "ormax-bo-2023-full:p3:0",
+    "deloitte-mpa-economic-impact:p33:0",
+    "deloitte-mpa-economic-impact:p32:0",
     "ficci-ey-2024:p112:0",
-    "ormax-bo-12k-2023:p1:1"
+    "ormax-bo-2023-full:p3:0",
+    "ormax-bo-12k-2023:p1:1",
+    "ormax-bo-10k-2022:p1:0"
    ],
    "status": "answered",
    "summary": "Gujarati cinema grew the fastest at the Indian box office in 2025, with a staggering 189% increase in its gross box office.",
@@ -767,11 +763,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "box office growth, language-wise growth, fastest growing film industry, 2025 box office, regional cinema growth",
    "selected": [
     "E7.3"
    ],
-   "seconds": 7.9
+   "seconds": 8.9
   },
   {
    "id": "t017",
@@ -790,42 +785,44 @@
    "reason": "",
    "passages": [
     "ormax-bo-2025:p3:0",
+    "ficci-ey-2026:p109:0",
     "ficci-ey-2026:p105:0",
     "ficci-ey-2026:p119:0",
-    "ficci-ey-2026:p109:0",
     "ficci-ey-2026:p149:0",
     "ormax-bo-long-tail:p1:1",
-    "ficci-ey-2026:p121:0",
-    "ormax-bo-2024:p3:0",
+    "ormax-bo-2025:p12:0",
+    "ficci-ey-2026:p110:0",
     "ey-film-exhibition-2025:p32:1",
+    "ormax-bo-2024:p3:0",
     "mib-ey-studio-india:p63:0",
-    "ficci-ey-2025:p139:0",
     "ficci-ey-2025:p130:0",
-    "deloitte-mpa-economic-impact:p40:0",
     "ormax-bo-divide:p1:0",
-    "ficci-ey-2025:p134:0",
+    "ficci-ey-2025:p139:0",
     "ey-film-exhibition-2025:p32:0",
-    "ey-film-exhibition-2025:p26:0",
-    "deloitte-mpa-economic-impact:p89:0",
     "deloitte-mpa-economic-impact:p90:1",
+    "deloitte-mpa-economic-impact:p39:0",
+    "deloitte-mpa-economic-impact:p40:0",
+    "ey-film-exhibition-2025:p29:0",
     "ormax-art-cinema-day:p1:0"
    ],
    "status": "answered",
-   "summary": "2025 mein cinema hall mein 83.2 Cr footfalls the, jo 2024 se 6% kam the.",
+   "summary": "Do alag-alag reports ke anusar 2025 mein ticket bikri ke data mein antar hai: ek report kehta hai ki 2024 se 6% girna hua hai, jabki dusra report kehta hai ki admissions 1.4% badhe hain.",
    "said": [
-    "2025 mein cinema hall mein 83.2 Cr (832 Million) footfalls the, jo 2024 se 6% kam the."
+    "2025 mein 83.2 Cr (832 Million) footfalls register huye, jo 2024 se 6% kam hain.",
+    "Admissions 2024 ke 857 million se badh kar 2025 mein 868 million ho gaye, jo 1.4% ki vriddhi hai."
    ],
    "cited": [
+    "ficci-ey-2026",
     "ormax-bo-2025"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "In 2025, were more or fewer cinema tickets sold than in 2024?",
-   "search_words": "box office admissions, ticket sales, admissions, year-over-year growth, cinema attendance",
+   "search_question": "Did cinema hall ticket sales in 2025 increase or decrease compared to 2024?",
    "selected": [
-    "E1.2"
+    "E1.2",
+    "E3.9"
    ],
-   "seconds": 10.3
+   "seconds": 15.3
   },
   {
    "id": "t018",
@@ -847,31 +844,32 @@
     "ficci-ey-2026:p119:0",
     "ormax-franchise-reality:p1:0",
     "content-driven-cinema-bollywood:p3:0",
+    "ormax-art-male-lead-bias:p1:1",
     "ormax-art-male-lead-bias:p1:0",
     "ormax-owomaniya-2025-full:p1:7",
-    "content-driven-cinema-bollywood:p4:0",
     "ficci-ey-2025:p131:0",
-    "content-driven-cinema-bollywood:p5:0",
+    "deloitte-mpa-economic-impact:p33:0",
+    "content-driven-cinema-bollywood:p4:0",
     "deloitte-mpa-economic-impact:p35:0",
-    "ormax-bo-divide:p1:1",
-    "content-driven-cinema-bollywood:p2:0",
     "ormax-bo-12k-2023:p1:0",
     "ormax-art-female-led-roi:p1:0",
     "ormax-art-female-led-roi:p1:1",
     "ormax-art-female-led-roi:p1:4",
     "ormax-art-female-led-roi:p1:3",
-    "ormax-art-female-led-roi:p1:2",
     "ormax-bo-size-matters:p1:2",
+    "ormax-bo-size-matters:p1:3",
+    "ormax-bo-10k-2022:p1:0",
+    "ormax-bo-size-matters:p1:0",
     "ormax-owomaniya-2022-full:p25:0",
-    "patterns-70-years-bollywood:p3:0",
-    "patterns-70-years-bollywood:p2:1"
+    "patterns-70-years-bollywood:p3:0"
    ],
    "status": "answered",
-   "summary": "Female-led Hindi films earn about half the box office of male-led films but cost about half as much to produce and market, so their return on investment is similar, and they are not more likely to fail.",
+   "summary": "Female-led Hindi films earn about half the box office of male-led films but cost half as much, and both categories have the same flop rate of 43%, so female-led films are not a bigger financial risk.",
    "said": [
     "While female protagonist led films collect about 50% of male protagonist led films at the box office on an average , they also are made in half the cost, indicating similar ROI among male-led and female-led films",
+    "While there is disparity in the percentage of hits (i.e., 40% hits among films led by male protagonists vs. 30% among films led by female protagonists)",
     "This dispels the notion that the chance of failure is higher among films with female leads and stories.",
-    "Hence, from an ROI (Return on Investment) perspective, male-led and female-led films have parity in performance, as the ratio of box office performance to total budget, is uncannily similar."
+    "In other words, male-led films are as likely to flop as female-led films."
    ],
    "cited": [
     "ormax-art-female-led-roi"
@@ -879,13 +877,13 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "female-led films, male-led films, box office performance, commercial risk, gender-led cinema, box office collections, risk assessment",
    "selected": [
-    "E14.5",
-    "E17.3",
-    "E18.4"
+    "E13.5",
+    "E16.1",
+    "E16.3",
+    "E16.4"
    ],
-   "seconds": 14.6
+   "seconds": 23.0
   },
   {
    "id": "t020",
@@ -904,31 +902,31 @@
    "reason": "",
    "passages": [
     "ficci-ey-2026:p121:0",
+    "ficci-ey-2026:p106:0",
     "ficci-ey-2026:p119:0",
+    "ormax-bo-2025:p2:0",
     "ficci-ey-2025:p139:0",
-    "ficci-ey-2025:p140:0",
     "ficci-ey-2025:p129:0",
     "ficci-ey-2025:p131:0",
-    "ficci-ey-2024:p111:0",
-    "ficci-ey-2024:p112:0",
+    "ficci-ey-2025:p140:0",
+    "deloitte-mpa-economic-impact:p34:0",
+    "ficci-ey-2024:p138:0",
+    "ormax-bo-2023-full:p17:0",
     "ormax-art-pan-india-films:p1:1",
-    "ormax-art-pan-india-films:p1:2",
     "ormax-art-pan-india-films:p1:0",
-    "ormax-bo-10k-2022:p1:0",
+    "ormax-art-pan-india-films:p1:2",
     "ficci-ey-2023:p138:0",
+    "ormax-bo-10k-2022:p1:0",
     "ormax-groupm-bo-2022-full:p19:0",
     "ficci-ey-2023:p180:0",
-    "ormax-groupm-bo-2022-full:p2:0",
     "ormax-dubbed-delivered:p1:1",
-    "ormax-groupm-bo-jan-apr-2022-full:p5:0",
-    "ormax-bo-2020-21-full:p3:0",
-    "ormax-dubbed-delivered:p1:3"
+    "ormax-dubbed-delivered:p1:3",
+    "ormax-groupm-bo-jan-apr-2022-full:p5:0"
    ],
    "status": "answered",
-   "summary": "Of 42 South Indian films dubbed in Hindi from January 2020 to August 2023, only nine crossed ₹15 Cr nett in Hindi, which is 21% of the films.",
+   "summary": "Of 42 South Indian films dubbed in Hindi from January 2020 to August 2023, only nine crossed a lifetime box office of ₹15 Cr nett in Hindi.",
    "said": [
-    "Out of 42 Hindi dubs released from Jan 2020 till Aug 2023, only nine films managed to cross a lifetime box office of ₹15 Cr nett in Hindi.",
-    "₹15 Cr is not a big number by any means, but even this modest benchmark has been achieved by only 21% of the films that have attempted to flirt with the Hindi market."
+    "Out of 42 Hindi dubs released from Jan 2020 till Aug 2023, only nine films managed to cross a lifetime box office of ₹15 Cr nett in Hindi."
    ],
    "cited": [
     "ormax-art-pan-india-films"
@@ -936,12 +934,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "South Indian films, Hindi dubbed, box office, performance, success rate, since 2020",
    "selected": [
-    "E10.6",
-    "E10.7"
+    "E13.6",
+    "E14.6"
    ],
-   "seconds": 10.9
+   "seconds": 15.0
   },
   {
    "id": "t021",
@@ -960,28 +957,30 @@
    "reason": "",
    "passages": [
     "ormax-bo-2025:p18:0",
-    "pwc-outlook-india-2026:p26:0",
-    "ficci-ey-2026:p121:0",
     "ormax-bo-2025:p3:0",
-    "ormax-bo-2025:p9:0",
     "ormax-bo-h1-2026:p1:2",
-    "ficci-ey-2026:p118:0",
+    "ormax-bo-2025:p9:0",
+    "pwc-outlook-india-2026:p26:0",
+    "ficci-ey-2026:p107:1",
     "ormax-art-regional-pride:p1:1",
-    "ormax-art-regional-pride:p1:2",
     "ormax-art-regional-pride:p1:0",
-    "ormax-bo-h1-2025:p1:1",
     "ormax-art-mahavatar-narsimha:p1:0",
     "ormax-bo-divide:p1:1",
     "ormax-bo-divide:p1:0",
-    "deloitte-mpa-economic-impact:p33:0",
+    "ormax-bo-h1-2025:p1:1",
+    "ormax-art-regional-pride:p1:2",
+    "ormax-bo-h1-2025:p1:0",
+    "ficci-ey-2025:p140:0",
+    "ormax-bo-2024:p15:0",
     "ormax-bo-12k-2023:p1:0",
+    "ormax-art-chennai-express:p1:1",
     "ormax-bo-10k-2022:p1:0",
     "ormax-groupm-bo-2022-full:p2:0",
-    "icra-film-exhibitors:p5:0",
-    "ormax-bo-2020-21-full:p3:0"
+    "ormax-groupm-bo-2022-full:p19:0",
+    "ormax-art-kashmir-files:p1:2"
    ],
    "status": "answered",
-   "summary": "Chhaava earned about 48% of its domestic box office from the Mumbai territory, well above the normal Hindi-film share of about 32%.",
+   "summary": "Chhaava earned about 48% of its domestic box office from the Mumbai territory, well above the roughly 32% that is normal for Hindi films.",
    "said": [
     "About 32% of Hindi domestic box office comes from the Mumbai territory, which includes the Mumbai city, the political state of Gujarat, and large parts of the political state of Maharashtra.",
     "Both Tanhaji and Chhaava got about 48% of their domestic box office from the Mumbai territory, i.e., an indexation of 1.5."
@@ -992,12 +991,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Mumbai territory, territorial box office share, regional contribution, Hindi film benchmark, box office collection, territory-wise performance",
    "selected": [
-    "E8.1",
-    "E8.2"
+    "E7.1",
+    "E7.2"
    ],
-   "seconds": 16.7
+   "seconds": 10.4
   },
   {
    "id": "t023",
@@ -1015,32 +1013,33 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-art-devotional-cinema:p1:0",
     "ormax-art-devotional-cinema:p1:1",
     "ormax-art-devotional-cinema:p1:4",
+    "ormax-art-devotional-cinema:p1:0",
     "ormax-art-devotional-cinema:p1:6",
     "ormax-art-devotional-cinema:p1:3",
     "ficci-ey-2026:p124:0",
-    "ficci-ey-2026:p149:1",
+    "ficci-ey-2026:p194:0",
+    "ormax-dhurandhar-venn:p1:1",
     "ficci-ey-2026:p111:0",
-    "ficci-ey-2026:p150:1",
-    "ficci-ey-2026:p115:1",
-    "ficci-ey-2025:p142:0",
-    "ormax-bo-divide:p1:2",
+    "ormax-bo-h1-2026:p1:2",
     "ficci-ey-2025:p134:2",
+    "ficci-ey-2025:p142:0",
     "deloitte-mpa-economic-impact:p40:1",
-    "ficci-ey-2025:p143:0",
-    "content-driven-cinema-bollywood:p3:0",
-    "ormax-art-blockbuster-mould:p1:3",
-    "ormax-south-threat:p1:2",
+    "ormax-bo-divide:p1:1",
+    "ormax-bo-h1-2025:p1:1",
+    "deloitte-mpa-economic-impact:p11:0",
+    "ormax-groupm-bo-2022-full:p27:0",
+    "ormax-bo-size-matters:p1:3",
+    "yougov-why-theatre-2022:p1:0",
     "patterns-70-years-bollywood:p5:0",
     "patterns-70-years-bollywood:p5:1"
    ],
    "status": "answered",
-   "summary": "The success of two devotional films does not guarantee that any religious story will work in theatres, as audience appeal varies by personality, narrative, and treatment.",
+   "summary": "Two devotional hits do not prove that any religious story will work in theatres; the appeal of one personality or narrative may not transfer to another, and the successes may be exceptional outcomes that are difficult to replicate.",
    "said": [
-    "The popularity of devotional programming on television and digital platforms establishes that there is an audience for the category. It does not, however, establish that this audience will pay to watch the same category in theatres.",
     "Even within devotional cinema, the appeal of one personality or religious narrative cannot be assumed to transfer to another.",
+    "The more interesting question is whether these successes indicate the emergence of a viable theatrical category, or whether they are exceptional outcomes driven by factors that may not be easily replicated.",
     "The success of devotional cinema is not evidence that anything with a religious subject will work."
    ],
    "cited": [
@@ -1049,13 +1048,12 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "box office performance, religious genre, devotional films, theatrical release, audience reception, content success",
    "selected": [
-    "E2.9",
-    "E3.11",
+    "E2.11",
+    "E3.15",
     "E4.7"
    ],
-   "seconds": 13.0
+   "seconds": 33.2
   },
   {
    "id": "t024",
@@ -1073,36 +1071,36 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-art-urban-romcoms:p1:0",
     "ormax-art-urban-romcoms:p1:1",
+    "ormax-art-urban-romcoms:p1:0",
     "ormax-art-urban-romcoms:p1:3",
     "ormax-art-urban-romcoms:p1:2",
     "ormax-micro-dramas-full:p60:0",
-    "ormax-micro-dramas-full:p5:0",
-    "ormax-micro-dramas-full:p6:0",
     "ormax-micro-dramas-full:p54:0",
-    "ficci-ey-2026:p125:0",
+    "ormax-micro-dramas-full:p31:0",
     "ormax-art-metro-myopia:p1:1",
-    "ormax-art-regional-pride:p1:2",
     "kpmg-film-city-2025:p40:0",
-    "mib-ey-studio-india:p68:0",
+    "ormax-art-regional-pride:p1:2",
     "deloitte-mpa-economic-impact:p16:0",
-    "ey-film-exhibition-2025:p4:0",
-    "kpmg-film-city-2025:p2:1",
+    "mib-ey-studio-india:p68:0",
     "deloitte-mpa-economic-impact:p11:0",
+    "deloitte-mpa-economic-impact:p17:0",
+    "ey-film-exhibition-2025:p4:0",
+    "ey-film-exhibition-2025:p1:0",
+    "ormax-accompaniment-2024:p10:0",
     "patterns-70-years-bollywood:p12:2",
     "patterns-70-years-bollywood:p14:1",
     "patterns-70-years-bollywood:p11:1"
    ],
    "status": "answered",
-   "summary": "Delhi NCR mein urban romcom isliye zyada chalti hain kyunki yahan ki culture aur language film ki setting se match karti hai, aur yahan multiplexes ki bhi bahut acchi facility hai jo logon ko film dekhne ke liye aasaan banati hai.",
+   "summary": "Delhi NCR mein urban romcom zyada chalti hain kyunki yahan ki culture aur language filmon ke North Indian urban milieu se match karti hai, jisse audience ko characters aur humour instantly samajh aate hain. Iske saath, Delhi NCR ka dense multiplex ecosystem casual social viewing ko support karta hai, jo is genre ke liye footfall badhata hai.",
    "said": [
-    "Urban romcoms are among the most culturally-coded Hindi film genres.",
+    "Urban romcoms are among the most culturally-coded Hindi film genres, and their entertainment engine is tone, not spectacle.",
     "Delhi NCR offers unusually high cultural proximity to this genre grammar.",
     "A large share of mainstream romcoms are written within a North Indian urban milieu, either explicitly through setting or implicitly through language texture, social behaviour, and family dynamics.",
+    "Even when the film is not set in Delhi, the cultural codes often feel Delhi-adjacent, making the humour land faster, and the characters feel familiar, which is perhaps why writers, including those from Mumbai, prefer to base their stories in and around Delhi NCR.",
     "The other half of Delhi’s romcom advantage is not cultural, it is infrastructural.",
-    "Urban romcoms are multiplex-native, high on dialogue, vibe, and premium styling, and they depend on casual social viewing rather than spectacle-led turnout.",
-    "Delhi’s exhibition ecosystem supports this perfectly."
+    "Urban romcoms are multiplex-native, high on dialogue, vibe, and premium styling, and they depend on casual social viewing rather than spectacle-led turnout."
    ],
    "cited": [
     "ormax-art-urban-romcoms"
@@ -1110,16 +1108,15 @@
    "right_source": true,
    "notes": [],
    "search_question": "Why do urban romcom films perform better in Delhi NCR?",
-   "search_words": "urban romcom, box office, Delhi NCR, regional performance, theatrical collections, audience demographics",
    "selected": [
-    "E2.5",
-    "E2.10",
-    "E2.11",
+    "E1.5",
+    "E1.10",
+    "E1.11",
+    "E1.12",
     "E3.1",
-    "E3.2",
-    "E3.3"
+    "E3.2"
    ],
-   "seconds": 17.2
+   "seconds": 26.4
   },
   {
    "id": "t028",
@@ -1137,40 +1134,43 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-right-draft-2026-full:p9:0",
     "ormax-right-draft-2026-full:p12:0",
-    "ormax-right-draft-2026-full:p6:0",
-    "ormax-right-draft-2026-full:p3:0",
+    "ormax-right-draft-2026-full:p13:0",
+    "ormax-right-draft-2026-full:p48:0",
+    "ormax-right-draft-2026-full:p38:0",
     "ormax-right-draft-2026-full:p28:0",
     "ficci-ey-2026:p167:1",
-    "ficci-ey-2024:p174:0",
+    "redseer-microdrama-payers-2026:p1:0",
+    "ormax-micro-dramas-full:p75:0",
+    "mib-ey-studio-india:p120:0",
+    "iamai-internet-2024:p21:0",
+    "ficci-ey-2024:p171:1",
+    "ficci-ey-2024:p84:0",
+    "ficci-ey-2024:p236:1",
     "ormax-right-draft-2023-full:p10:0",
-    "ormax-right-draft-2023-full:p8:0",
     "ormax-right-draft-2023-full:p4:0",
-    "ormax-right-draft-2023-full:p9:0",
+    "ormax-right-draft-2023-full:p11:0",
     "ormax-right-draft-2023:p1:1",
+    "ormax-right-draft-2023-full:p9:0",
+    "iamai-internet-2022:p5:0",
     "ormax-art-moment-of-reckoning:p1:10",
-    "ormax-art-kashmir-files:p1:4",
-    "ormax-art-moment-of-reckoning:p1:9"
+    "ormax-art-kashmir-files:p1:4"
    ],
    "status": "answered",
-   "summary": "2026 की रिपोर्ट के अनुसार, केवल 34% लेखक समय पर भुगतान से सहमत हैं, जबकि 52% का कहना है कि उन्हें समय पर भुगतान नहीं मिलता, जो 2023 में 40% था।",
+   "summary": "लगभग आधे से अधिक लेखकों का मानना है कि उन्हें अनुबंध की शर्तों के अनुसार समय पर भुगतान नहीं मिलता है, और यह आंकड़ा 2023 के 40% से बढ़कर 52% हो गया है।",
    "said": [
-    "समय पर भुगतान के कथन पर 8% ने दृढ़ता से सहमति जताई, 26% ने कुछ हद तक सहमति जताई, 14% ने न सहमति न असहमति जताई, 24% ने कुछ हद तक असहमति जताई और 28% ने दृढ़ता से असहमति जताई।",
-    "लगभग आधे से अधिक लेखकों का मानना है कि उन्हें समय पर भुगतान नहीं किया जाता, जो 2023 के सर्वेक्षण में 40% से बढ़कर अब 52% हो गया है।"
+    "लेखकों का मानना है कि उन्हें समय पर भुगतान नहीं किया जाता, जो 2023 के सर्वेक्षण में 40% से बढ़कर अब 52% हो गया है।"
    ],
    "cited": [
     "ormax-right-draft-2026-full"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "Do writers get paid on time?",
-   "search_words": "writer payments, payment timeliness, royalty payments, author compensation, payment schedule",
+   "search_question": "Do authors receive their payments on time?",
    "selected": [
-    "E2.2",
-    "E2.3"
+    "E1.3"
    ],
-   "seconds": 13.0
+   "seconds": 16.6
   },
   {
    "id": "t029",
@@ -1195,23 +1195,27 @@
     "ormax-right-draft-2026-full:p17:0",
     "ficci-ey-2026:p2:0",
     "deloitte-mpa-economic-impact:p45:0",
+    "ormax-top50-h1-2025-full:p3:0",
     "ormax-right-draft-2023-full:p11:0",
     "ormax-right-draft-2023-full:p12:0",
     "ormax-right-draft-2023-full:p4:0",
     "ormax-right-draft-2023:p1:1",
-    "ficci-ey-2023:p90:1",
-    "ficci-ey-2023:p84:1",
-    "ficci-ey-2023:p119:0",
-    "ormax-right-draft-2023-full:p27:0",
+    "ormax-right-draft-2023-full:p13:0",
     "ficci-ey-2023:p110:0",
     "ficci-ey-2023:p257:0",
+    "ficci-ey-2023:p90:1",
+    "ficci-ey-2023:p141:0",
+    "ficci-ey-2023:p119:0",
     "ormax-art-moment-of-reckoning:p1:10",
     "icra-film-exhibitors:p11:0"
    ],
    "status": "answered",
-   "summary": "Zyadatar writers ko profit sharing ya bonus offer nahi hota, aur unhone khud bhi maang nahi ki hai. Iske alawa 9% writers ko offer mila lekin shartein acchi nahi thin, 22% ne maang ki lekin inkaar kar diya gaya, aur sirf 3% writers offer se khush the.",
+   "summary": "66% writers ne kaha ki unhe kabhi profit sharing ya bonus offer nahi kiya gaya aur unhone kabhi maang nahi ki, jabki sirf 3% writers shartein se khush the.",
    "said": [
-    "66% of writers say they have neither been offered nor have they asked about profit-sharing or performance-linked bonuses."
+    "9% writers ne kaha ki unhe profit sharing ya bonus diya gaya lekin shartein acchi nahi theen.",
+    "22% writers ne kaha ki unhone maang ki thi lekin unka sujhav man nahi gaya, aur 66% writers ne kaha ki unhone kabhi maang nahi ki aur unhe kabhi diya nahi gaya.",
+    "3% writers ne kaha ki unhe profit sharing ya bonus diya gaya aur woh shartein se khush the.",
+    "66% writers ne kaha ki unhe kabhi profit sharing ya performance-linked bonus offer nahi kiya gaya aur unhone kabhi maang nahi ki."
    ],
    "cited": [
     "ormax-right-draft-2026-full"
@@ -1219,11 +1223,13 @@
    "right_source": true,
    "notes": [],
    "search_question": "Do writers receive profit sharing or bonus offers?",
-   "search_words": "profit participation, bonus, writer compensation, residuals, net profits, guaranteed minimum",
    "selected": [
+    "E1.3",
+    "E1.4",
+    "E1.5",
     "E1.6"
    ],
-   "seconds": 12.1
+   "seconds": 30.2
   },
   {
    "id": "t030",
@@ -1241,30 +1247,29 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-right-draft-2026:p1:1",
     "ormax-right-draft-2026-full:p59:0",
+    "ormax-right-draft-2026:p1:1",
+    "ormax-right-draft-2026-full:p58:0",
     "ormax-right-draft-2026-full:p57:0",
-    "ormax-right-draft-2026-full:p62:0",
     "ormax-right-draft-2026-full:p63:0",
-    "ficci-ey-2026:p280:0",
-    "pwc-outlook-india-2026:p32:0",
-    "ficci-ey-2026:p243:0",
-    "ficci-ey-2026:p282:0",
+    "ficci-ey-2026:p27:0",
     "ficci-ey-2025:p31:0",
     "iamai-internet-2024:p16:0",
-    "mib-ey-studio-india:p45:1",
-    "ficci-ey-2025:p35:0",
     "ficci-ey-2025:p105:1",
-    "ficci-ey-2025:p37:1",
-    "ficci-ey-2025:p33:1",
+    "ficci-ey-2025:p63:0",
+    "mpa-piracy-2024:p20:0",
+    "ficci-ey-2025:p159:0",
+    "ficci-ey-2025:p36:0",
+    "mib-ey-studio-india:p45:1",
     "mib-ey-studio-india:p46:1",
-    "ficci-ey-2024:p270:0",
+    "mib-ey-studio-india:p52:2",
     "ormax-right-draft-2023-full:p20:0",
-    "pwc-outlook-india-2023:p9:0",
-    "pwc-outlook-india-2023:p18:1"
+    "ormax-right-draft-2023-full:p27:0",
+    "ormax-right-draft-2023-full:p7:0",
+    "ormax-art-moment-of-reckoning:p1:9"
    ],
    "status": "answered",
-   "summary": "41% of writers use AI tools at least sometimes; while 47% do not see AI as a threat, 68% believe AI reduces the value of human creativity in producers’ eyes and 50% say producers now expect faster turnarounds assuming AI usage.",
+   "summary": "41% of writers use AI tools at least sometimes; while 47% do not see AI as a threat, 68% feel AI reduces the value of human creativity in producers’ eyes and 50% say producers now expect faster turnarounds assuming AI usage.",
    "said": [
     "41% writers use AI tools at least sometimes.",
     "47% do not see AI as a threat, yet 68% feel AI reduces the value of human creativity in producers’ eyes, and 50% say producers now expect faster turnarounds assuming AI usage."
@@ -1275,12 +1280,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "writer adoption rate, AI tool usage, perceived threat, industry survey, generative AI",
    "selected": [
-    "E1.13",
-    "E1.14"
+    "E2.13",
+    "E2.14"
    ],
-   "seconds": 12.4
+   "seconds": 12.3
   },
   {
    "id": "t031",
@@ -1301,19 +1305,19 @@
     "ormax-right-draft-2026-full:p22:0",
     "ormax-right-draft-2026-full:p20:0",
     "ormax-right-draft-2026-full:p21:0",
-    "ormax-right-draft-2026:p1:1",
     "ormax-right-draft-2026-full:p19:0",
+    "ormax-right-draft-2026-full:p54:0",
     "ormax-art-film-documentaries:p1:4",
     "ormax-right-draft-2023-full:p20:0",
-    "ormax-right-draft-2023-full:p15:0",
-    "ormax-right-draft-2023-full:p4:0",
-    "ormax-right-draft-2023:p1:1",
-    "ormax-right-draft-2023-full:p9:0",
+    "ormax-right-draft-2023-full:p27:0",
+    "ormax-right-draft-2023-full:p26:0",
+    "ormax-right-draft-2023-full:p28:0",
+    "ormax-right-draft-2023-full:p16:0",
     "ormax-art-winds-of-change:p1:1",
     "ormax-art-moment-of-reckoning:p1:10"
    ],
    "status": "answered",
-   "summary": "According to the 2026 report, writers feel their work is respected the least in the Micro-drama format.",
+   "summary": "Micro-drama writers feel the least respected for their work compared to writers in other formats.",
    "said": [
     "Writers find that work within the OTT category (SVOD) is respected the most, whereas Micro-drama writers fall at the other end of the spectrum with them feeling the least respected."
    ],
@@ -1323,11 +1327,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "writer respect, format comparison, creative recognition, industry perception, writer status",
    "selected": [
     "E1.6"
    ],
-   "seconds": 8.0
+   "seconds": 8.7
   },
   {
    "id": "t032",
@@ -1349,29 +1352,30 @@
     "ormax-right-draft-2026:p1:1",
     "ormax-right-draft-2026-full:p50:0",
     "ormax-right-draft-2026-full:p3:0",
-    "ormax-right-draft-2026-full:p53:0",
-    "ficci-ey-2026:p190:1",
+    "ormax-right-draft-2026-full:p25:0",
     "deloitte-tmt-2026:p45:1",
+    "ficci-ey-2026:p228:0",
+    "ficci-ey-2025:p213:0",
     "deloitte-mpa-economic-impact:p90:0",
-    "ficci-ey-2025:p20:1",
     "ficci-ey-2025:p59:1",
+    "ormax-owomaniya-2025-full:p1:7",
     "ficci-ey-2024:p176:0",
     "ficci-ey-2024:p115:0",
-    "ficci-ey-2024:p21:0",
-    "ficci-ey-2024:p107:0",
-    "ormax-right-draft-2023-full:p23:0",
-    "ormax-right-draft-2023-full:p5:0",
+    "ormax-art-gec-working-women:p1:4",
+    "ormax-owomaniya-2024-full:p12:0",
     "ormax-right-draft-2023:p1:1",
-    "ormax-right-draft-2023-full:p27:0",
+    "ormax-right-draft-2023-full:p5:0",
     "ormax-right-draft-2023:p1:0",
+    "ormax-right-draft-2023-full:p27:0",
     "ficci-ey-2023:p216:0",
+    "ormax-right-draft-2023-full:p23:0",
     "ormax-art-kashmir-files:p1:4"
    ],
    "status": "answered",
-   "summary": "2023 से 2026 के बीच लेखकों के लिए अच्छे मेंटर मिलना मुश्किल हुआ है, क्योंकि पर्याप्त मेंटरशिप तक पहुंच महसूस करने वाले लेखकों का प्रतिशत 30% से गिरकर 19% रह गया है।",
+   "summary": "2023 से 2026 के बीच लेखकों के लिए अच्छे मेंटर मिलना मुश्किल हुआ है, क्योंकि पर्याप्त पहुंच महसूस करने वाले लेखकों का प्रतिशत 30% से घटकर 19% रह गया है।",
    "said": [
-    "केवल 19% लेखकों का मानना है कि उन्हें अच्छे मेंटर्स तक पहुंच है, जो 2023 में 30% थी।",
-    "मेंटरशिप तक पहुंच के बारे में धारणाएं 2023 से बिगड़ी हैं, जिसमें पर्याप्त पहुंच महसूस करने वाले लेखकों का अनुपात 30% से गिरकर 19% हो गया है।"
+    "2026 में केवल 19% लेखकों को लगता है कि उन्हें अच्छे मेंटर्स तक पहुंच है, जो 2023 में 30% थी।",
+    "2023 से 2026 तक मेंटोरशिप तक पहुंच के बारे में धारणाएं खराब हुई हैं, पर्याप्त पहुंच महसूस करने वाले लेखकों का अनुपात 30% से गिरकर 19% हो गया है।"
    ],
    "cited": [
     "ormax-right-draft-2026",
@@ -1379,13 +1383,12 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "Did it become easier or harder for writers to find good mentors between 2023 and 2026?",
-   "search_words": "writer mentorship, mentor availability, writer development programs, industry mentorship, talent pipeline",
+   "search_question": "Was it easier or harder for writers to find good mentors between 2023 and 2026?",
    "selected": [
     "E2.11",
     "E3.2"
    ],
-   "seconds": 18.9
+   "seconds": 20.9
   },
   {
    "id": "t033",
@@ -1405,29 +1408,23 @@
    "passages": [
     "ormax-art-series-marketing:p1:0",
     "ormax-watchlist-h1-2026-full:p54:0",
-    "ormax-micro-dramas-full:p63:0",
-    "ormax-tobar-2026:p1:1",
-    "ormax-micro-dramas-full:p73:0",
-    "ormax-art-metro-myopia:p1:4",
-    "ipsos-ott-content-selection-2025:p3:1",
+    "ormax-watchlist-h1-2026-full:p4:0",
     "ormax-art-metro-myopia:p1:0",
+    "ormax-art-metro-myopia:p1:4",
     "ormax-originals-2024-full:p21:0",
-    "ormax-supply-2025:p1:0",
-    "ormax-drivers-horror:p2:0",
+    "ipsos-ott-content-selection-2025:p3:1",
     "ormax-art-linear-tv-needs:p1:3",
-    "ormax-supply-2024:p1:3",
     "ormax-art-winds-of-change:p1:1",
-    "ormax-drivers-streaming:p7:0",
     "ormax-art-winds-of-change:p1:2",
-    "ormax-drivers-streaming:p5:0"
+    "ormax-drivers-streaming:p7:0"
    ],
    "status": "answered",
-   "summary": "The qualities that matter most when audiences like a Hindi web series are Authenticity and Emotional Heft, each at 9%, followed by Plot Twists and Topical & Contemporary at 8% each.",
+   "summary": "Authenticity and Emotional Heft are the top qualities audiences like in Hindi web series, each at 9%, followed by Plot Twists and Topical & Contemporary at 8% each.",
    "said": [
-    "For Hindi web-series, 9% of driver weight is Authenticity, 9% is Emotional Heft, 8% is Plot Twists, and 8% is Topical & Contemporary.",
-    "For Hindi web-series, 8% of driver weight is Young Generation’s Mindset, 7% is Imaginative & Creative, 7% is Layered Narrative, and 7% is Optimism.",
-    "For Hindi web-series, 7% of driver weight is Inspiration, 6% is Mind Fresh, 6% is Rooted In Culture, and 5% is Adrenaline.",
-    "For Hindi web-series, 5% of driver weight is Knowledge, 4% is Production Scale, and 4% is Swag."
+    "Authenticity and Emotional Heft each account for 9% of Hindi web-series OPR drivers, while Plot Twists and Topical & Contemporary each account for 8%.",
+    "Young Generation’s Mindset accounts for 8%, while Imaginative & Creative, Layered Narrative, and Optimism each account for 7%.",
+    "Inspiration accounts for 7%, Mind Fresh and Rooted In Culture each account for 6%, and Adrenaline accounts for 5%.",
+    "Knowledge accounts for 5%, while Production Scale and Swag each account for 4%."
    ],
    "cited": [
     "ormax-drivers-streaming"
@@ -1435,14 +1432,13 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "audience preferences, content quality, viewer engagement, popularity drivers, series ratings, content appeal",
    "selected": [
-    "E15.2",
-    "E15.3",
-    "E15.4",
-    "E15.5"
+    "E11.2",
+    "E11.3",
+    "E11.4",
+    "E11.5"
    ],
-   "seconds": 19.2
+   "seconds": 11.8
   },
   {
    "id": "t035",
@@ -1460,35 +1456,37 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-art-buzz-female-led:p1:4",
     "ormax-micro-dramas-full:p65:0",
     "ormax-micro-dramas-full:p72:0",
-    "ormax-micro-dramas-full:p58:0",
+    "ormax-art-buzz-female-led:p1:4",
     "ficci-ey-2026:p230:0",
-    "ormax-drivers-horror:p2:0",
-    "ormax-drivers-horror:p3:0",
+    "ormax-micro-dramas-full:p52:0",
     "primus-press-play:p34:0",
     "primus-press-play:p35:0",
-    "primus-press-play:p14:0",
     "ficci-ey-2025:p42:0",
-    "primus-press-play:p24:0",
+    "primus-press-play:p14:0",
+    "ormax-drivers-horror:p2:0",
+    "ormax-drivers-horror:p3:0",
+    "primus-press-play:p36:0",
+    "deloitte-mpa-economic-impact:p18:0",
     "ormax-art-horror-potential:p1:3",
     "ormax-art-horror-potential:p1:4",
     "ormax-art-horror-potential:p1:2",
     "ormax-art-horror-potential:p1:1",
     "ormax-art-horror-potential:p1:0",
-    "ficci-ey-2024:p62:0",
-    "ficci-ey-2023:p79:0",
-    "ficci-ey-2023:p261:0"
+    "ormax-south-threat:p1:2",
+    "ficci-ey-2023:p261:0",
+    "gdi-reflecting-india-tv:p3:1"
    ],
    "status": "answered",
-   "summary": "Indian horror works when it draws on the country’s rich mythology and folklore to create relatable mass-audience stories, but poor visual effects compared with Hollywood can make audiences ridicule the ghosts rather than fear them.",
+   "summary": "Indian horror works when it draws on local mythology and folklore to feel relatable, but poor visual effects can make audiences laugh rather than feel fear; horror-comedy hybrids have proven highly successful with audiences.",
    "said": [
     "Indian culture is rich in mythology and folklores, with hundreds of tales of demons, asuras, djinns, black magic, the works.",
     "This rich cultural tapestry presents a unique opportunity to craft horror narratives that resonate with the audiences between the visuals and the sound.",
     "The success of films and web-series like Bahubali, Kantara, and Asur offers an insight into the potential of mythology and folklore towards creating engaging content that’s relatable to the mass audience.",
     "A key barrier regarding the audience acceptance of Hindi horror films is the disparity in visual effects and animation quality, compared to Hollywood films.",
-    "It is not unusual for audiences to make fun of graphics in Hindi horror films, using terms like powder wala bhoot or comedy bhoot in focus groups."
+    "It is not unusual for audiences to make fun of graphics in Hindi horror films, using terms like powder wala bhoot or comedy bhoot in focus groups.",
+    "Interestingly, the horror genre also witnessed an occasional thrust in Hindi, through the hybrid genre of Horror Comedy, with films like Bhool Bhulaiyaa (2007), Golmaal Again (2017), Stree (2018), and Bhool Bhulaiyaa 2 (2022) being immensely successful, being one of the top films of their respective years, and also scoring in the 60s and the 70s"
    ],
    "cited": [
     "ormax-art-horror-potential"
@@ -1496,15 +1494,15 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "horror genre, viewer preferences, audience engagement, content performance, cultural resonance, streaming metrics, audience research",
    "selected": [
-    "E14.1",
-    "E14.2",
-    "E14.3",
+    "E15.1",
     "E15.2",
-    "E15.3"
+    "E15.3",
+    "E16.2",
+    "E16.3",
+    "E17.12"
    ],
-   "seconds": 13.1
+   "seconds": 20.0
   },
   {
    "id": "t036",
@@ -1522,30 +1520,30 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p227:0",
+    "ficci-ey-2026:p167:1",
     "ormax-micro-dramas-full:p39:0",
     "ipsos-ott-content-selection-2025:p3:0",
     "ipsos-ott-content-selection-2025:p4:1",
-    "content-driven-cinema-bollywood:p5:0",
+    "ficci-ey-2025:p98:0",
     "ficci-ey-2025:p54:0",
-    "ipsos-ott-content-selection-2025:p2:0",
-    "ipsos-ott-content-selection-2025:p4:0",
-    "ficci-ey-2025:p29:0",
+    "ipsos-ott-content-selection-2025:p6:0",
     "ormax-art-film-documentaries:p1:1",
     "ormax-art-film-documentaries:p1:3",
-    "ormax-art-film-documentaries:p1:0",
     "ormax-art-true-crime-documentaries:p1:0",
     "ormax-art-true-crime-documentaries:p1:1",
-    "bcg-meta-big-picture:p43:0",
+    "ormax-art-film-documentaries:p1:0",
+    "ficci-ey-2024:p106:1",
     "ormax-drivers-documentary:p2:0",
     "ficci-ey-2023:p261:0",
-    "bcg-meta-big-picture:p32:0",
+    "bcg-meta-big-picture:p43:0",
     "bcg-meta-big-picture:p37:0",
+    "bcg-meta-big-picture:p32:0",
     "ficci-ey-2023:p260:0",
+    "bcg-meta-big-picture:p39:0",
     "ormax-art-kashmir-files:p1:4"
    ],
    "status": "answered",
-   "summary": "भारतीय डॉक्यूमेंट्री दर्शक सबसे ज़्यादा नॉलेज (24%) चाहते हैं, उसके बाद क्रेडिबिलिटी (15%) और ऑथेंटिक ट्रीटमेंट (13%)।",
+   "summary": "भारतीय डॉक्यूमेंट्री दर्शक सबसे ज़्यादा नॉलेज चाहते हैं, जो 24% ड्राइवर है, इसके बाद क्रेडिबिलिटी 15% और ऑथेंटिक ट्रीटमेंट 13% है।",
    "said": [
     "भारतीय डॉक्यूमेंट्री दर्शकों के लिए 24% नॉलेज, 15% क्रेडिबिलिटी, 13% ऑथेंटिक ट्रीटमेंट और 11% थीम रेलेवेंस ड्राइवर हैं।",
     "भारतीय डॉक्यूमेंट्री दर्शकों के लिए 9% थीम यूनिकनेस, 8% सस्पेंसफुल नैरेटिव, 7% सरप्राइज एंड अमेजमेंट और 7% इमोशनल हेफ्ट ड्राइवर हैं।"
@@ -1555,13 +1553,12 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "What do viewers want most in documentaries?",
-   "search_words": "viewer preferences, documentary content, audience demand, content trends, viewer engagement",
+   "search_question": "What do viewers want most in a documentary?",
    "selected": [
-    "E16.1",
-    "E16.2"
+    "E14.1",
+    "E14.2"
    ],
-   "seconds": 13.9
+   "seconds": 15.8
   },
   {
    "id": "t038",
@@ -1583,41 +1580,40 @@
     "ormax-art-buzz-female-led:p1:1",
     "ormax-micro-dramas-full:p64:0",
     "ormax-art-series-marketing:p1:0",
-    "ormax-micro-dramas-full:p54:0",
-    "ormax-micro-dramas-full:p51:0",
-    "ormax-micro-dramas-full:p31:0",
     "ormax-watchlist-h1-2026-full:p4:0",
-    "ormax-micro-dramas-full:p71:0",
+    "ormax-micro-dramas-full:p54:0",
+    "ormax-watchlist-h1-2026-full:p16:0",
+    "ormax-watchlist-h1-2026-full:p28:0",
     "ormax-watchlist-h1-2026-full:p54:0",
-    "ormax-art-male-lead-bias:p1:1",
+    "ormax-micro-dramas-full:p31:0",
     "ormax-art-male-lead-bias:p1:0",
+    "ormax-art-male-lead-bias:p1:1",
     "ormax-originals-2024-full:p21:0",
+    "ormax-originals-h1-2024-full:p5:0",
     "gdi-reflecting-india-tv:p24:0",
     "gdi-reflecting-india-tv:p9:0",
-    "gdi-reflecting-india-tv:p12:0",
-    "gdi-reflecting-india-tv:p14:0",
+    "gdi-reflecting-india-tv:p9:1",
     "gdi-reflecting-india-tv:p24:1",
-    "ormax-art-women-beyond-good-looks:p1:0",
-    "patterns-70-years-bollywood:p3:0"
+    "gdi-reflecting-india-tv:p23:1",
+    "ormax-art-women-beyond-good-looks:p1:0"
    ],
    "status": "answered",
-   "summary": "Hindi web series mein male heroes zyada hain; 2022 mein ratio 1.4x tha jo ab 3.5x ho gaya hai, aur har do female-led show ke muqable saat male-led show hain.",
+   "summary": "Hindi web series mein male heroes female heroes se zyada hain; 2022 mein yeh farak 1.4x tha jo ab 3.5x ho gaya hai, aur har do female-led show ke muqable saat male-led show hain.",
    "said": [
     "Male-to-female protagonist ratio 1.4x in 2022 se badhkar 3.5x tak pahunch gaya hai.",
-    "Har do Hindi fiction originals jinmein woman anchor hai, unke muqable saat originals man ke aadhar par hain."
+    "Har do Hindi fiction originals jinmein woman anchor hai, unke muqable saat originals man ke aas-paas kendrit hain."
    ],
    "cited": [
     "ormax-art-male-lead-bias"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "In Hindi web series, are there more male or female heroes, and what is the difference?",
-   "search_words": "gender representation, lead cast, male lead, female lead, gender gap, cast composition",
+   "search_question": "Are there more male or female heroes in Hindi web series, and what is the difference?",
    "selected": [
-    "E11.4",
-    "E11.5"
+    "E12.4",
+    "E12.5"
    ],
-   "seconds": 11.9
+   "seconds": 17.2
   },
   {
    "id": "t041",
@@ -1635,49 +1631,52 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-ott-2026:p1:1",
     "ormax-watchlist-h1-2026-full:p4:0",
+    "ormax-ott-2026:p1:1",
     "ipsos-ott-content-selection-2025:p3:0",
-    "ipsos-ott-content-selection-2025:p4:0",
-    "primus-press-play:p80:0",
     "primus-press-play:p85:0",
-    "ipsos-ott-content-selection-2025:p1:0",
-    "ipsos-ott-content-selection-2025:p6:0",
-    "ormax-art-male-lead-bias:p1:2",
-    "ormax-ctv-micro-spectrum:p1:1",
-    "primus-press-play:p9:0",
-    "ipsos-ott-content-selection-2025:p2:0",
-    "primus-press-play:p87:0",
+    "ipsos-ott-content-selection-2025:p4:0",
     "ormax-art-metro-myopia:p1:4",
-    "ormax-isolation-inclusion:p1:0",
+    "ipsos-ott-content-selection-2025:p1:0",
+    "primus-press-play:p9:0",
+    "primus-press-play:p80:0",
+    "primus-press-play:p87:0",
+    "ipsos-ott-content-selection-2025:p6:0",
+    "ormax-ctv-micro-spectrum:p1:1",
+    "primus-press-play:p11:0",
     "ormax-art-young-adult:p1:5",
     "ormax-art-young-adult:p1:0",
     "ormax-art-young-adult:p1:1",
-    "ey-iamai-rob-report:p7:0",
+    "ormax-art-young-adult:p1:2",
+    "ormax-art-young-adult:p1:4",
+    "ormax-isolation-inclusion:p1:0",
     "ormax-cinema-luxury:p1:2"
    ],
    "status": "answered",
-   "summary": "युवा दर्शक ओटीटी सीरीज़ में प्रामाणिक, प्रासंगिक और सकारात्मक कहानियां चाहते हैं, जहां पात्र बाधाओं के बावजूद सफल होते हैं और आशावाद प्रदान करते हैं।",
+   "summary": "युवा दर्शक ओटीटी सीरीज़ में प्रामाणिक, संबंधित और सकारात्मक कहानियां चाहते हैं जहां पात्र बाधाओं के बावजूद सफल हों, बजाय अभिजात्य या नकल किए गए कथानकों के।",
    "said": [
-    "रिपोर्ट कहती है कि युवा दर्शकों के बीच सकारात्मक और उत्साहवर्धक कहानियों की प्रबल इच्छा है, जो मानवता में उनका विश्वास बहाल करती हैं और निराशाजनक कथाओं से राहत प्रदान करती हैं।",
-    "रिपोर्ट कहती है कि सभी बाधाओं के बावजूद अपने प्रयासों में सफल पात्र, चाहे वह प्रेम रुचि को पाना हो या कठिन प्रतिस्पर्धी परीक्षा उत्तीर्ण करना, दर्शकों के मन में सकारात्मकता और विश्वास की भावना को मजबूत करते हैं।",
-    "रिपोर्ट कहती है कि युवा वयस्क शो में एक समर्पित दर्शक आधार है और उनका निर्माण अपेक्षाकृत किफायती है, लेकिन उनकी विफलता दर अधिक है क्योंकि कई शो में प्रामाणिकता, प्रासंगिकता और सकारात्मकता की कमी है।",
-    "रिपोर्ट कहती है कि युवा पीढ़ी की मानसिकता, मन को तरोताजा करना और आशावाद का स्वर्ण त्रिकोण एक अच्छा तैयार reckoner हो सकता है।"
+    "ओटीटी पर युवा दर्शक सकारात्मक और उत्साहवर्धक कहानियां चाहते हैं जो मानवता में उनका विश्वास बहाल करें और निराशाजनक कहानियों से राहत दें।",
+    "सभी बाधाओं के बावजूद अपने प्रयासों में सफल पात्र, चाहे वह प्रेम रुचि को पाना हो या कठिन प्रतिस्पर्धी परीक्षा उत्तीर्ण करना, दर्शकों के मन में सकारात्मकता और विश्वास की भावना को मजबूत करते हैं।",
+    "युवा वयस्क शो अपेक्षाकृत सस्ते होते हैं, लेकिन उनमें से कई प्रामाणिकता, संबंधितता और सकारात्मकता की कमी के कारण विफल होते हैं।",
+    "कुछ शो इसलिए विफल होते हैं क्योंकि उनमें प्रस्तुत मुद्दे और संघर्ष बहुत विदेशी और अभिजात्य परिवेश तक सीमित होते हैं, और अन्य इसलिए विफल होते हैं क्योंकि वे अन्य शो की 'मैं भी' प्रतियां होते हैं जिनमें मौलिकता और दिल की कमी होती है।",
+    "इन शो से दर्शकों की अपेक्षाओं को समझना, और वे अन्य शैलियों से कैसे भिन्न हैं, अधिक प्रतिध्वनि और वकालत वाले शो बनाने में मदद करेगा।",
+    "युवा पीढ़ी की मानसिकता, मन को तरोताजा करना और आशावाद का स्वर्ण त्रिकोण एक अच्छा तैयार reckoner हो सकता है।"
    ],
    "cited": [
     "ormax-art-young-adult"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "What do viewers want in OTT series made for youth?",
-   "search_words": "youth audience preferences, OTT series viewership, demand for youth content, viewer demand, content preferences, streaming audience trends",
+   "search_question": "What do viewers want in OTT series made about youth?",
    "selected": [
-    "E16.1",
-    "E16.2",
-    "E16.3",
-    "E16.6"
+    "E14.1",
+    "E14.2",
+    "E14.3",
+    "E14.4",
+    "E14.5",
+    "E14.6"
    ],
-   "seconds": 16.2
+   "seconds": 31.6
   },
   {
    "id": "t044",
@@ -1695,36 +1694,36 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "deloitte-tmt-2026:p46:3",
-    "ficci-ey-2026:p64:0",
-    "pwc-outlook-india-2026:p27:1",
-    "primus-press-play:p34:0",
+    "ficci-ey-2026:p38:0",
+    "ficci-ey-2026:p123:0",
+    "ficci-ey-2026:p226:0",
     "deloitte-mpa-economic-impact:p16:0",
-    "primus-press-play:p37:0",
     "primus-press-play:p38:0",
-    "ficci-ey-2025:p54:0",
-    "ficci-ey-2025:p42:0",
+    "primus-press-play:p37:0",
+    "primus-press-play:p13:0",
+    "primus-press-play:p34:0",
     "primus-press-play:p14:0",
-    "primus-press-play:p24:0",
+    "ormax-art-true-crime-documentaries:p1:2",
     "ormax-art-true-crime-documentaries:p1:1",
-    "ormax-art-film-documentaries:p1:3",
     "ormax-art-true-crime-documentaries:p1:0",
     "ormax-art-true-crime-documentaries:p1:4",
-    "ormax-art-true-crime-documentaries:p1:2",
     "ormax-art-true-crime-documentaries:p1:3",
+    "ormax-art-film-documentaries:p1:3",
     "ficci-ey-2024:p62:0",
     "ficci-ey-2024:p206:0",
-    "ficci-ey-2023:p79:0"
+    "ficci-ey-2024:p201:0",
+    "ficci-ey-2023:p79:0",
+    "ormax-svod-segments-full:p5:0"
    ],
    "status": "answered",
-   "summary": "Indian viewers prefer linear, dramatized true crime narratives that reveal the truth and use fictionalized reenactments rather than talking heads, while western viewers favor procedural deconstruction, multiple expert perspectives, and ambiguous portrayals of the criminal.",
+   "summary": "Western true crime viewers prefer procedural deconstruction, expert perspectives, investigative detail, and ambiguity about conviction and intent, while Indian viewers prefer linear, dramatized narratives with uncomplicated structures, consistent visual stimulation, emotional immersion, and closure rather than insight into the criminal’s psyche.",
    "said": [
+    "Western audiences seek a greater procedural deconstruction of the crime, and a complex portrayal of the criminal.",
+    "The elements include an autopsy-like elaborate description of crime scenes, a multitude of varying expert perceptions, an elongated focus on investigative proceedings, and a certain ambiguity in terms of conviction and intent.",
+    "These elements are in friction with the straightforward and palatable storytelling as preferred by Indian audiences.",
+    "India’s narrative-driven sensibilities better respond to uncomplicated narratorial structures, propelled forward with consistent visual stimulation, that aid in maximizing emotional immersion, instead of cognitive analysis.",
     "Indians’ interest in true crime is governed by their need to consume it through a linear and dramatized narrative, underscoring that the audience’s expectation is more driven by story than by insight.",
-    "What differentiates successful Indian documentaries from their western counterparts?",
-    "Curry & Cyanide narrowly escapes the trap that other shows like The Indrani Mukherjea Story: The Buried Truth, Dancing on the Grave and House of Lies: Burari fall into: demystifying the criminal through opposing perspectives, a style and form that finds relatively greater acceptance among western audiences.",
-    "This narrative style, as well as a nuanced deep-dive into the psyche of a possible criminal, is far less engaging to an Indian audience than knowing the truth about horrific crimes, and witnessing them in a fictionalized manner, as opposed to only witnessing talking-heads opine about them.",
-    "Through the immense popularity of critically-acclaimed western true crime documentaries such as the Conversations With A Killer franchise and The Staircase, it can be deduced that western audiences seek a greater procedural deconstruction of the crime, and a complex portrayal of the criminal.",
-    "The elements to fulfill this often include an autopsy-like elaborate description of crime scenes, a multitude of varying expert perceptions, an elongated focus on investigative proceedings, and a certain ambiguity in terms of conviction and intent."
+    "Curry & Cyanide narrowly escapes the trap that other shows like The Indrani Mukherjea Story: The Buried Truth, Dancing on the Grave and House of Lies: Burari fall into: demystifying the criminal through opposing perspectives, a style and form that finds relatively greater acceptance among western audiences."
    ],
    "cited": [
     "ormax-art-true-crime-documentaries"
@@ -1732,16 +1731,15 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "audience preferences, viewer engagement, cultural context, storytelling format, regional differences, content localization",
    "selected": [
-    "E12.7",
-    "E12.8",
-    "E15.2",
-    "E15.4",
-    "E16.1",
-    "E16.2"
+    "E10.1",
+    "E10.2",
+    "E10.3",
+    "E10.4",
+    "E11.7",
+    "E13.2"
    ],
-   "seconds": 25.0
+   "seconds": 22.5
   },
   {
    "id": "t045",
@@ -1760,36 +1758,34 @@
    "reason": "",
    "passages": [
     "ormax-art-pritam-pedro:p1:1",
+    "ormax-art-buzz-female-led:p1:3",
     "ficci-ey-2026:p38:0",
     "ormax-micro-dramas-full:p57:0",
     "ormax-art-criminal-justice:p1:0",
-    "ormax-art-criminal-justice:p1:1",
     "ormax-art-criminal-justice:p1:3",
-    "ormax-originals-2024-full:p5:0",
+    "ormax-art-criminal-justice:p1:1",
+    "ormax-originals-2024-full:p24:0",
     "ficci-ey-2025:p54:0",
-    "ormax-top50-h1-2025-full:p3:0",
-    "content-driven-cinema-bollywood:p3:0",
     "mpa-piracy-2024:p29:0",
+    "ormax-top50-h1-2025-full:p3:0",
     "mpa-piracy-2024:p30:0",
+    "primus-press-play:p14:0",
     "ormax-art-true-crime-documentaries:p1:2",
-    "ormax-art-true-crime-documentaries:p1:0",
     "ey-iamai-rob-report:p16:2",
-    "ficci-ey-2024:p62:0",
+    "ey-iamai-rob-report:p14:2",
     "ficci-ey-2024:p200:0",
-    "ficci-ey-2023:p79:0",
+    "ficci-ey-2024:p62:0",
     "ormax-originals-2022-full:p16:0",
-    "ormax-originals-2022-full:p11:0",
-    "ficci-ey-2023:p141:0"
+    "ficci-ey-2023:p79:0",
+    "ormax-originals-2022-full:p11:0"
    ],
    "status": "answered",
-   "summary": "Other crime thrillers can learn from Criminal Justice by balancing plot with character-centric storytelling to build deeper audience connections across seasons and by imaginatively exploring sub-genres such as courtroom drama to broaden appeal without diluting the thrill.",
+   "summary": "Other crime thrillers can learn from Criminal Justice by prioritizing character-centric storytelling to build emotional connections across seasons and by exploring imaginative sub-genres like courtroom drama to stand out in an over-saturated market.",
    "said": [
     "This analysis identifies three key factors that have contributed to the show's success, and what makers of other ACT shows can learn from it.",
-    "Here are some learnings that can be drawn from the show's success.",
-    "Crime need not be dark.",
-    "ACT shows often lean heavily on plot, in their attempt to be fast-paced, and to offer compelling cliffhangers, a genre expectation from this type of programming.",
-    "However, character-centric storytelling creates a deeper emotional connection with the audiences, not only within a season but across multiple seasons.",
-    "Imaginative sub-genre exploration"
+    "Character-centric storytelling creates a deeper emotional connection with the audiences, not only within a season but across multiple seasons.",
+    "One of the unique strengths of the Criminal Justice franchise, especially S2 onwards, is its focus on courtroom drama as a specific ACT sub-genre.",
+    "Crime need not be dark."
    ],
    "cited": [
     "ormax-art-criminal-justice"
@@ -1797,16 +1793,13 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "crime thriller, Criminal Justice, lessons learned, success factors, audience reception, critical acclaim, viewership metrics, content performance",
    "selected": [
-    "E4.6",
-    "E5.11",
-    "E5.12",
-    "E6.1",
+    "E5.6",
     "E6.2",
-    "E6.6"
+    "E6.6",
+    "E7.12"
    ],
-   "seconds": 17.8
+   "seconds": 11.4
   },
   {
    "id": "t047",
@@ -1825,36 +1818,37 @@
    "reason": "",
    "passages": [
     "ormax-micro-dramas-full:p71:0",
-    "ormax-watchlist-h1-2026-full:p4:0",
     "ormax-micro-dramas-full:p72:0",
-    "ormax-watchlist-h1-2026-full:p16:0",
-    "ficci-ey-2026:p233:0",
     "ormax-micro-dramas-full:p11:0",
+    "ficci-ey-2026:p233:0",
+    "netflix-watched-h2-2025:p1:1",
     "deloitte-mpa-economic-impact:p62:0",
     "primus-press-play:p37:1",
     "primus-press-play:p29:0",
+    "ormax-owomaniya-2025-full:p1:5",
     "ormax-art-gec-working-women:p1:1",
     "ormax-art-gec-working-women:p1:2",
     "ormax-art-gec-working-women:p1:0",
     "ficci-ey-2024:p33:0",
+    "netflix-watched-h2-2023:p1:0",
     "ormax-art-gec-mothers:p1:0",
     "ormax-art-gec-mothers:p1:2",
     "gdi-reflecting-india-tv:p24:0",
-    "gdi-reflecting-india-tv:p11:0",
     "ormax-art-gec-mothers:p1:1",
     "gdi-reflecting-india-tv:p9:0",
-    "gdi-reflecting-india-tv:p12:0",
-    "gdi-reflecting-india-tv:p10:0"
+    "gdi-reflecting-india-tv:p11:0",
+    "gdi-reflecting-india-tv:p22:0",
+    "gdi-reflecting-india-tv:p21:0"
    ],
    "status": "answered",
-   "summary": "Mothers were dominant HGEC leads in 2016 with 52% of female character popularity share, but their share fell to 33% by 2019. The 'Married with Kids' life-stage saw a dramatic revival in 2020, largely driven by the single character Anupama.",
+   "summary": "Mothers were dominant lead characters in Hindi TV serials in 2016 with a 52% popularity share, but their share fell to 33% by 2019 before reviving to 62% in 2020 and 66% in 2021, largely driven by the character Anupama.",
    "said": [
-    "Popularity share of HGEC female protagonists in the highly-relatable motherhood life-stage has declined significantly over the last six years.",
     "As per Ormax Characters India Loves (OCIL) data, in 2016, more than half (52%) of the female character popularity share in HGECs was held by characters who were in this motherhood stage, such as Ishita (Yeh Hai Mohabbatein), Akshara (Yeh Rishta Kya Kehlata Hai), Sandhya (Diya Aur Baati Hum), Daya (Taarak Mehta Ka Ooltah Chashmah) and Gopi (Saath Nibhaana Saathiya).",
-    "However, in an interesting trend, the share of popularity for female characters in the ‘Married with Kids’ life-stage dropped sharply from 52% to 33% from 2016 to 2019.",
-    "But this growth in share has been driven by a single character - Anupama.",
+    "The share of popularity for female characters in the ‘Married with Kids’ life-stage dropped sharply from 52% to 33% from 2016 to 2019.",
+    "This growth in share has been driven by a single character - Anupama.",
     "If Anupama's popularity share is removed, the share of characters in the 'Married with Kids' life-stage drops dramatically, being less than a third of the 2016 level in 2022.",
-    "The strong appeal of the 'Married with Kids' life-stage is further exemplified by a dramatic revival of its popularity share in 2020."
+    "The strong appeal of the 'Married with Kids' life-stage is further exemplified by a dramatic revival of its popularity share in 2020.",
+    "The share of characters in the motherhood life-stage jumped from 34% in 2019 to 62% in 2020, and then to 66% in 2021."
    ],
    "cited": [
     "ormax-art-gec-mothers"
@@ -1862,16 +1856,15 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "mother lead character, Hindi TV serials, popular lead roles, television viewership, TRP ratings, prime time programming",
    "selected": [
-    "E14.2",
-    "E14.10",
-    "E14.11",
-    "E15.1",
-    "E15.6",
-    "E18.12"
+    "E15.10",
+    "E15.11",
+    "E16.1",
+    "E16.6",
+    "E18.12",
+    "E18.13"
    ],
-   "seconds": 21.3
+   "seconds": 20.0
   },
   {
    "id": "t048",
@@ -1889,34 +1882,36 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-micro-dramas-full:p72:0",
     "ormax-micro-dramas-full:p71:0",
+    "ormax-micro-dramas-full:p72:0",
     "ormax-micro-dramas-full:p54:0",
     "ormax-micro-dramas-full:p64:0",
     "ormax-micro-dramas-full:p28:0",
-    "ficci-ey-2026:p64:0",
+    "netflix-watched-h2-2025:p1:2",
+    "ormax-watchlist-h1-2026-full:p58:0",
     "ormax-art-gec-legacy-characters:p1:2",
-    "ormax-art-gec-legacy-characters:p1:0",
     "ormax-art-gec-legacy-characters:p1:1",
+    "ormax-art-gec-legacy-characters:p1:0",
     "deloitte-mpa-economic-impact:p62:0",
-    "ficci-ey-2025:p148:1",
+    "netflix-watched-h2-2024:p2:0",
+    "ormax-top50-h1-2025-full:p3:0",
     "ormax-art-gec-working-women:p1:4",
-    "ormax-art-inertia-tv:p1:3",
+    "ormax-art-gec-working-women:p1:1",
     "gdi-reflecting-india-tv:p24:0",
-    "ormax-art-gec-mothers:p1:2",
+    "ormax-art-inertia-tv:p1:3",
     "gdi-reflecting-india-tv:p22:0",
     "gdi-reflecting-india-tv:p11:0",
     "gdi-reflecting-india-tv:p9:0",
-    "gdi-reflecting-india-tv:p6:0",
-    "ficci-ey-2023:p141:0"
+    "gdi-reflecting-india-tv:p8:1"
    ],
    "status": "answered",
-   "summary": "Legacy characters HGEC fiction par raaj karte hain kyunki darshak purane aur pyaare characters mein invest karna pasand karte hain aur naye shows ko azmane se kate hain, isliye naye characters popular nahi ho pa rahe.",
+   "summary": "Legacy characters dominate kyunki darshak purane aur jaane-pahchane characters mein invest karna pasand karte hain aur naye shows try karne se itra rahe hain, jisse naye characters popular nahi ho pa rahe.",
    "said": [
-    "Ormax Characters India Loves (OCIL) data se pata chalta hai ki legacy characters HGEC fiction space par raaj karte hain, bhale hi naye characters ko break karna mushkil ho raha ho.",
-    "Yeh trend Hindi GEC content ke maamle mein darshakon ke behavior mein ek gehre badlav ko darshata hai: darshak kam prayogatmak aur adhik emotionally conservative ho rahe hain.",
+    "Ormax Characters India Loves (OCIL) ke monthly character popularity track ke data se pata chalta hai ki legacy characters abhi bhi rule karte hain, bhale hi naye characters ke liye break through karna mushkil ho raha hai.",
+    "Yeh trend Hindi GEC content ke maamle mein darshakon ke behavior mein ek gehre badlav ko darshata hai: darshak ab kam prayogshil aur adhik emotionally conservative ho rahe hain.",
     "Darshak un characters mein invest karna pasand karte hain jinhe unhone lambe samay se jaana aur pyaar kiya ho.",
-    "Nishkarsh yeh hai ki core Hindi GEC darshak naye shows ko azmane se kate hain, visheshkar agar wo unke pasandida channel par na hon."
+    "Core Hindi GEC viewers naye shows ko try karne mein itra rahe hain, visheshkar agar wo unke favorite channel par na hon.",
+    "Naye content ke saath prayog karne ki propensity ab sabse kam (all-time low) par hai."
    ],
    "cited": [
     "ormax-art-gec-legacy-characters",
@@ -1925,14 +1920,14 @@
    "right_source": true,
    "notes": [],
    "search_question": "Why are new characters in Hindi TV serials not becoming popular?",
-   "search_words": "character popularity, audience engagement, viewership ratings, TRP, new character introduction, television serials",
    "selected": [
-    "E8.4",
+    "E9.2",
     "E9.7",
     "E9.8",
-    "E13.8"
+    "E17.8",
+    "E17.13"
    ],
-   "seconds": 30.3
+   "seconds": 41.7
   },
   {
    "id": "t049",
@@ -1950,34 +1945,26 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "primus-press-play:p29:0",
     "ormax-art-male-lead-bias:p1:0",
+    "primus-press-play:p29:0",
+    "ormax-art-gec-legacy-characters:p1:1",
     "primus-press-play:p29:1",
-    "ormax-owomaniya-2025-full:p1:7",
+    "ormax-originals-2024-full:p18:0",
     "primus-press-play:p87:0",
-    "content-driven-cinema-bollywood:p2:1",
-    "ormax-art-lgbtq-representation:p1:0",
+    "deloitte-mpa-economic-impact:p18:0",
     "ormax-art-lgbtq-representation:p1:1",
-    "ormax-art-lgbtq-representation:p1:2",
-    "gdi-reflecting-india-tv:p5:0",
-    "gdi-reflecting-india-tv:p10:0",
-    "gdi-reflecting-india-tv:p11:0",
-    "gdi-reflecting-india-tv:p8:1",
-    "gdi-reflecting-india-tv:p3:1",
-    "ormax-art-women-beyond-good-looks:p1:0",
-    "ormax-art-women-beyond-good-looks:p1:3",
-    "ormax-owomaniya-2022-full:p2:0",
-    "patterns-70-years-bollywood:p17:0",
-    "patterns-70-years-bollywood:p16:0",
-    "patterns-70-years-bollywood:p2:1",
-    "patterns-70-years-bollywood:p13:0"
+    "ormax-art-lgbtq-representation:p1:0",
+    "ormax-originals-2023-full:p15:0",
+    "ormax-art-transgender-content:p1:1",
+    "ormax-originals-2022-full:p14:0",
+    "gdi-reflecting-india-tv:p24:0",
+    "ormax-art-women-beyond-good-looks:p1:1"
    ],
    "status": "answered",
-   "summary": "Over the last six years, 18% of most-liked streaming content properties (32 of 180) depicted queer representation, while only 5% of most-liked theatrical films (7 out of 150) did so.",
+   "summary": "Queer representation appears in 18% of India's most-liked streaming content properties but only 5% of its most-liked theatrical films over the six-year period studied.",
    "said": [
-    "18% of most-liked streaming content properties (32 of the 180 properties over the six years) depicted some form of queerness, compared to only 5% for theatrical films.",
-    "LGBTQIA+ representation is still at a nascent stage in the theatrical medium, with only 5% of most-liked theatrical films (i.e., 7 out of 150 films considered) over the last six years showcasing any sort of queer representation.",
-    "18% of most-liked streaming content properties (32 of the 180 properties over the six years) depicting queer representation."
+    "Only 5% of most-liked theatrical films (i.e., 7 out of 150 films considered) over the last six years showcased any sort of queer representation.",
+    "18% of most-liked streaming content properties (32 of the 180 properties over the six years) depicted some form of queerness, compared to only 5% for theatrical films."
    ],
    "cited": [
     "ormax-art-lgbtq-representation"
@@ -1985,13 +1972,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "LGBTQ representation, on-screen inclusion, diversity metrics, streaming content analysis, film character frequency",
    "selected": [
-    "E7.5",
     "E8.6",
-    "E9.2"
+    "E9.5"
    ],
-   "seconds": 11.7
+   "seconds": 15.4
   },
   {
    "id": "t050",
@@ -2009,43 +1994,42 @@
    "result": "right",
    "reason": "",
    "passages": [
+    "ormax-art-series-marketing:p1:4",
+    "ormax-art-series-marketing:p1:3",
     "ormax-owomaniya-2025-full:p1:5",
     "ormax-owomaniya-2025-full:p1:6",
-    "ormax-owomaniya-2025-full:p1:0",
     "ormax-owomaniya-2024-full:p27:0",
-    "ormax-owomaniya-2024-full:p28:0",
     "ormax-owomaniya-2024-full:p31:0",
+    "ormax-owomaniya-2024-full:p28:0",
     "ormax-owomaniya-2024-full:p29:0",
-    "ormax-owomaniya-2023-full:p19:0",
     "ormax-owomaniya-2023-full:p20:0",
+    "ormax-owomaniya-2023-full:p19:0",
     "ormax-owomaniya-2023-full:p22:0",
-    "gdi-reflecting-india-tv:p12:0",
     "ormax-owomaniya-2023-full:p23:0",
     "ormax-owomaniya-2023-full:p21:0",
-    "gdi-reflecting-india-tv:p14:0",
-    "gdi-reflecting-india-tv:p16:0",
-    "ormax-owomaniya-2022-full:p20:0",
+    "gdi-reflecting-india-tv:p12:0",
     "ormax-owomaniya-2022-full:p21:0",
+    "ormax-owomaniya-2022-full:p20:0",
     "ormax-owomaniya-2022-full:p23:0",
     "ormax-owomaniya-2022-full:p22:0",
-    "ormax-owomaniya-2022-full:p24:0"
+    "ormax-owomaniya-2022-full:p24:0",
+    "ormax-art-women-beyond-good-looks:p1:0"
    ],
    "status": "answered",
-   "summary": "2024 में फिल्मों और सीरीज़ के ट्रेलरों में महिलाओं को बोलने का 29 प्रतिशत समय मिलता है।",
+   "summary": "ट्रेलरों में महिला बोलने का समय 2022 और 2023 में बढ़ा था, लेकिन 2024 में यह 29 प्रतिशत अंक पर स्थिर रहा।",
    "said": [
-    "2024 में ट्रेलरों में महिला पात्रों (ट्रांसजेंडर पात्रों सहित) को मिलने वाली बोलने की समय की हिस्सेदारी 29 प्रतिशत अंक पर अपरिवर्तित रही।"
+    "2022 और 2023 में ट्रेलरों में महिला बोलने के समय में लगातार वृद्धि हुई, लेकिन इस वर्ष यह संख्या 29 प्रतिशत अंक पर अपरिवर्तित रही।"
    ],
    "cited": [
     "ormax-owomaniya-2025-full"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "How much speaking time do women get in film and series trailers?",
-   "search_words": "female speaking time, gender representation, screen time, dialogue share, trailer analysis, voiceover duration",
+   "search_question": "How much speaking time do women get in trailers for films and series?",
    "selected": [
-    "E1.16"
+    "E3.16"
    ],
-   "seconds": 11.2
+   "seconds": 13.8
   },
   {
    "id": "t051",
@@ -2065,28 +2049,29 @@
    "passages": [
     "ficci-ey-2026:p231:0",
     "deloitte-mpa-economic-impact:p18:0",
+    "deloitte-mpa-economic-impact:p11:0",
     "ormax-owomaniya-2025-full:p1:5",
-    "ormax-owomaniya-2025-full:p1:4",
-    "ormax-owomaniya-2024-full:p17:0",
     "ormax-owomaniya-2024-full:p18:0",
+    "ormax-owomaniya-2024-full:p17:0",
     "ormax-owomaniya-2024-full:p19:0",
     "ormax-owomaniya-2024-full:p20:0",
-    "ormax-owomaniya-2024-full:p27:0",
-    "ormax-owomaniya-2023-full:p13:0",
     "ormax-owomaniya-2023-full:p12:0",
+    "ormax-owomaniya-2023-full:p13:0",
     "ormax-owomaniya-2023-full:p15:0",
     "ormax-owomaniya-2023-full:p16:0",
+    "ormax-art-winds-of-change:p1:2",
     "ormax-owomaniya-2023-full:p3:0",
-    "ormax-art-female-led-roi:p1:1",
     "ormax-owomaniya-2022-full:p12:0",
     "ormax-owomaniya-2022-full:p13:0",
     "ormax-owomaniya-2022-full:p14:0",
     "ormax-owomaniya-2022-full:p15:0",
-    "ormax-art-content-testing-explainer:p1:2"
+    "ormax-art-content-testing-explainer:p1:2",
+    "patterns-70-years-bollywood:p14:2"
    ],
    "status": "answered",
-   "summary": "The share of Indian films and series passing the Bechdel Test rose from 47% in 2022 to 52% in 2023, a 5 percentage point increase.",
+   "summary": "The share of Indian films and series passing the Bechdel Test rose from 47% in 2022 to 52% in 2023, a full 5 percentage point increase.",
    "said": [
+    "The report measures the share of Indian films and series that pass the Bechdel Test.",
     "47% in 2022, 52% in 2023, a full 5 percentage point increase."
    ],
    "cited": [
@@ -2095,11 +2080,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "Bechdel test, gender representation, female characters, content analysis, representation metrics",
    "selected": [
-    "E6.2"
+    "E5.1",
+    "E5.2"
    ],
-   "seconds": 16.3
+   "seconds": 11.6
   },
   {
    "id": "t053",
@@ -2117,29 +2102,29 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-ctv-prime-time:p1:0",
-    "ficci-ey-2026:p75:0",
     "ormax-ott-2026:p1:0",
-    "ficci-ey-2026:p35:0",
     "ormax-art-beyond-franchises:p1:4",
-    "ficci-ey-2026:p35:1",
+    "ormax-ctv-prime-time:p1:0",
     "ormax-ott-2026:p1:1",
-    "ficci-ey-2026:p84:0",
-    "ficci-ey-2025:p86:0",
+    "ficci-ey-2026:p75:0",
+    "ficci-ey-2026:p75:1",
+    "ficci-ey-2026:p35:1",
+    "ormax-art-pritam-pedro:p1:0",
+    "ficci-ey-2026:p34:1",
+    "ficci-ey-2026:p213:0",
     "deloitte-mpa-economic-impact:p59:1",
     "ficci-ey-2025:p3:0",
+    "ficci-ey-2025:p86:1",
+    "ficci-ey-2025:p86:0",
+    "ficci-ey-2024:p31:1",
+    "ficci-ey-2024:p40:0",
     "groupm-tv-2024:p10:0",
     "ficci-ey-2024:p38:0",
-    "ficci-ey-2024:p31:1",
-    "ficci-ey-2024:p39:0",
-    "ficci-ey-2024:p40:0",
-    "ficci-ey-2023:p76:1",
-    "ficci-ey-2023:p357:0",
-    "mediasmart-ctv-2022:p26:0",
-    "mediasmart-ctv-2022:p17:0"
+    "groupm-tv-2024:p31:0",
+    "ficci-ey-2023:p76:1"
    ],
    "status": "answered",
-   "summary": "In 2026, 206.9 million people in India watch on a connected TV, up from 129.2 million in 2025.",
+   "summary": "206.9 million people in India watched on a connected TV in 2026.",
    "said": [
     "The Connected TV audience base grew from 129.2 million in 2025 to 206.9 million in 2026, i.e., by 60% in a single year."
    ],
@@ -2149,9 +2134,8 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "connected TV users, CTV audience, smart TV viewers, connected television penetration, OTT on CTV, household CTV reach",
    "selected": [
-    "E3.6"
+    "E1.7"
    ],
    "seconds": 8.3
   },
@@ -2175,27 +2159,28 @@
     "ormax-ott-2026:p1:0",
     "ormax-watchlist-h1-2026-full:p4:0",
     "ormax-watchlist-h1-2026:p1:0",
-    "ormax-watchlist-h1-2026-full:p2:0",
     "ormax-watchlist-h1-2026-full:p16:0",
-    "ficci-ey-2026:p45:0",
     "ormax-watchlist-h1-2026-full:p28:0",
+    "ficci-ey-2026:p45:0",
+    "ormax-watchlist-h1-2026-full:p2:0",
     "pwc-outlook-india-2026:p19:0",
     "deloitte-mpa-economic-impact:p67:0",
     "ficci-ey-2025:p63:2",
     "ficci-ey-2025:p63:1",
-    "ficci-ey-2025:p61:0",
     "ormax-ott-2025:p1:1",
-    "ficci-ey-2024:p69:0",
-    "ficci-ey-2024:p72:1",
     "ficci-ey-2024:p56:1",
-    "ey-iamai-rob-report:p5:0",
+    "ficci-ey-2024:p69:0",
+    "ormax-art-streaming-slowdown-2024:p1:1",
+    "ormax-avod-rise:p1:1",
+    "ficci-ey-2024:p72:1",
     "ficci-ey-2024:p72:0",
-    "ficci-ey-2023:p87:0"
+    "ey-iamai-rob-report:p5:0",
+    "ficci-ey-2024:p39:0"
    ],
    "status": "answered",
-   "summary": "2026 में भारत में 172.6 मिलियन सक्रिय सशुल्क ओटीटी सब्सक्रिप्शन हैं।",
+   "summary": "2026 में भारत में 172.6 मिलियन सक्रिय पेड ओटीटी सब्सक्रिप्शन हैं।",
    "said": [
-    "2026 में सक्रिय सशुल्क ओटीटी सब्सक्रिप्शन (पिछले एक महीने में कम से कम एक बार उपयोग किए गए) की कुल संख्या 172.6 मिलियन अनुमानित है, जिसमें टेलीकॉम बंडल और ओटीटी एग्रीगेटर के माध्यम से सब्सक्रिप्शन शामिल हैं।"
+    "2026 में सक्रिय पेड ओटीटी सब्सक्रिप्शन की कुल संख्या 172.6 मिलियन है, जिसमें टेलीकॉम बंडल और ओटीटी एग्रीगेटर के माध्यम से सब्सक्रिप्शन शामिल हैं।"
    ],
    "cited": [
     "ormax-ott-2026"
@@ -2203,11 +2188,10 @@
    "right_source": true,
    "notes": [],
    "search_question": "How many paid OTT subscriptions are there in India in 2026?",
-   "search_words": "paid OTT subscriptions, subscriber count, OTT subscribers, paid subscribers, streaming subscriptions, India OTT market",
    "selected": [
     "E1.8"
    ],
-   "seconds": 10.2
+   "seconds": 14.4
   },
   {
    "id": "t056",
@@ -2221,48 +2205,46 @@
    "answer": "Made In India: A Titan Story, 17.8 million viewers.",
    "facts": 2,
    "facts_in_passages": 2,
-   "facts_in_answer": 0,
-   "result": "wrong",
-   "reason": "left out",
+   "facts_in_answer": 2,
+   "result": "right",
+   "reason": "",
    "passages": [
-    "ormax-watchlist-h1-2026-full:p4:0",
     "ormax-art-pritam-pedro:p1:0",
+    "ormax-watchlist-h1-2026-full:p4:0",
     "ormax-watchlist-h1-2026-full:p16:0",
     "ormax-watchlist-h1-2026-full:p28:0",
-    "ormax-watchlist-h1-2026-full:p40:0",
     "ormax-art-chiraiya:p1:0",
+    "ormax-watchlist-h1-2026-full:p40:0",
     "ormax-art-series-marketing:p1:0",
+    "ormax-art-buzz-female-led:p1:0",
     "ormax-art-beyond-franchises:p1:0",
     "ormax-watchlist-h1-2026-full:p54:0",
-    "ormax-art-buzz-female-led:p1:0",
     "netflix-watched-h1-2026:p1:0",
     "netflix-watched-h1-2026:p1:1",
     "netflix-watched-h1-2026:p2:0",
-    "netflix-watched-h1-2026:p1:2",
+    "ormax-micro-dramas-full:p31:0",
     "netflix-watched-h1-2026:p2:1",
+    "ormax-micro-dramas-full:p2:0",
     "ormax-originals-2024-full:p21:0",
     "ormax-art-metro-myopia:p1:1",
-    "ormax-supply-2025:p1:1",
     "ormax-originals-2024-full:p6:0",
-    "ormax-originals-h1-2024-full:p5:0",
-    "ormax-supply-2024:p1:3"
+    "ormax-originals-h1-2024-full:p5:0"
    ],
    "status": "answered",
-   "summary": "2026 ke pehle chhe mahine mein sabse zyada dekhi gayi Hindi web series JioHotstar ki Pritam and Pedro thi.",
+   "summary": "2026 ke pehle chhe mahine mein sabse zyada dekhi gayi Hindi web series 'Made In India: A Titan Story' thi, jiska viewership 17.8 million tha aur yeh Amazon MX Player par available thi.",
    "said": [
-    "JioHotstar’s Pritam and Pedro is India’s most-watched web series of 2026 so far."
+    "2026 ke pehle chhe mahine mein sabse zyada dekhi gayi Hindi web series 'Made In India: A Titan Story' thi, jiska viewership 17.8 million tha aur yeh Amazon MX Player par available thi."
    ],
    "cited": [
-    "ormax-art-pritam-pedro"
+    "ormax-watchlist-h1-2026-full"
    ],
-   "right_source": false,
+   "right_source": true,
    "notes": [],
-   "search_question": "Which Hindi web series was the most watched in the first six months of 2026?",
-   "search_words": "most watched Hindi web series, top streaming series, viewership, H1 2026, streaming rankings, OTT viewership",
+   "search_question": "Which Hindi web series was most watched in the first six months of 2026?",
    "selected": [
-    "E2.2"
+    "E10.3"
    ],
-   "seconds": 11.3
+   "seconds": 14.2
   },
   {
    "id": "t057",
@@ -2285,26 +2267,26 @@
     "ficci-ey-2026:p231:0",
     "ormax-top50-2025-full:p4:0",
     "imdb-streaming-10-years-2026:p1:0",
-    "ormax-watchlist-h1-2026:p1:0",
-    "netflix-watched-h2-2025:p1:0",
+    "ormax-art-film-streaming-rights-2025:p1:1",
     "ormax-top50-2025-full:p16:0",
-    "ormax-top50-2025-full:p28:0",
+    "netflix-watched-h2-2025:p1:0",
     "ormax-supply-2025:p1:3",
-    "ormax-top50-h1-2025:p1:0",
     "ormax-art-male-lead-bias:p1:0",
-    "ultra-old-hindi-films-2025:p1:0",
+    "ormax-top50-h1-2025:p1:0",
     "ormax-art-direct-to-ott-films:p1:1",
+    "ormax-supply-2025:p1:0",
+    "ultra-old-hindi-films-2025:p1:0",
     "ormax-supply-2025:p1:2",
-    "ormax-art-direct-to-ott-films:p1:0",
     "ormax-supply-2024:p1:3",
-    "ormax-supply-2024:p1:0",
     "ormax-originals-2024:p1:0",
-    "ormax-originals-2023:p1:0"
+    "ormax-supply-2024:p1:0",
+    "ormax-art-streaming-slowdown-2024:p1:2",
+    "ormax-supply-2024:p1:1"
    ],
    "status": "answered",
-   "summary": "The most watched Hindi streaming original of 2025 was SPECIAL OPS S2, with 29.6 Mn viewers on JioHotstar.",
+   "summary": "Special Ops S2 was the most watched Hindi streaming original of 2025, with 29.6 Mn viewers on JioHotstar.",
    "said": [
-    "SPECIAL OPS S2 was the top Hindi fiction series on JioHotstar with 29.6 Mn viewers, produced by Friday Storytellers."
+    "Special Ops S2 was the top Hindi fiction series on JioHotstar with 29.6 Mn viewers in 2025."
    ],
    "cited": [
     "ormax-top50-2025-full"
@@ -2312,11 +2294,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "most watched Hindi streaming original, top Hindi OTT series, viewership, streaming originals, 2025",
    "selected": [
     "E4.2"
    ],
-   "seconds": 8.4
+   "seconds": 12.9
   },
   {
    "id": "t058",
@@ -2356,7 +2337,7 @@
     "netflix-watched-h1-2024:p2:4"
    ],
    "status": "answered",
-   "summary": "Netflix par January se June 2026 mein sabse zyada dekhi gayi Hindi film Dhurandhar thi, jiske 37.0 million views the.",
+   "summary": "January se June 2026 tak Netflix par sabse zyada dekhi gayi Hindi film Dhurandhar thi, jiske 37.0 million views aur 127.0 million hours viewed the.",
    "said": [
     "January se June 2026 tak sabse zyada dekhi gayi Hindi film Dhurandhar thi, jiske 37.0 million views aur 127.0 million hours viewed the."
    ],
@@ -2366,11 +2347,10 @@
    "right_source": true,
    "notes": [],
    "search_question": "Which Hindi film was most watched on Netflix from January to June 2026?",
-   "search_words": "most watched Hindi film, top title, viewership, January to June 2026, Netflix India, content performance",
    "selected": [
     "E1.2"
    ],
-   "seconds": 16.5
+   "seconds": 16.0
   },
   {
    "id": "t059",
@@ -2388,32 +2368,32 @@
    "result": "right",
    "reason": "",
    "passages": [
+    "netflix-watched-h1-2026:p1:1",
     "ormax-top50-2025-full:p4:0",
     "netflix-watched-h2-2025:p1:0",
     "ormax-top50-2025-full:p16:0",
-    "netflix-watched-h1-2026:p1:1",
-    "ficci-ey-2026:p231:0",
-    "ormax-top50-2025-full:p28:0",
     "netflix-watched-h2-2025:p1:1",
+    "ormax-top50-2025-full:p28:0",
+    "ficci-ey-2026:p231:0",
     "netflix-watched-h2-2025:p1:2",
     "netflix-watched-h2-2025:p1:3",
     "netflix-watched-h2-2025:p1:4",
-    "ormax-watchlist-h1-2026-full:p4:0",
-    "ormax-top50-h1-2025-full:p3:0",
+    "ormax-top50-2025-full:p40:0",
     "netflix-watched-h1-2025:p1:0",
+    "ormax-top50-h1-2025-full:p3:0",
     "ormax-top50-h1-2025-full:p15:0",
-    "netflix-watched-h1-2025:p1:1",
+    "ormax-art-metro-myopia:p1:1",
     "netflix-watched-h2-2024:p1:0",
+    "netflix-watched-h1-2025:p1:1",
     "ficci-ey-2025:p218:0",
     "netflix-watched-h1-2025:p1:2",
-    "ormax-art-metro-myopia:p1:1",
     "netflix-watched-h1-2025:p1:3",
     "netflix-watched-h2-2023:p1:0"
    ],
    "status": "answered",
-   "summary": "The Ba***ds of Bollywood: Season 1 was the most watched Hindi series on Netflix worldwide from July to December 2025, with 10.1 million views and 53.6 million hours viewed.",
+   "summary": "The Ba***ds of Bollywood: Season 1 was the top Hindi series on Netflix in the second half of 2025, earning 10.1 million views and 53.6 million hours viewed.",
    "said": [
-    "The Ba***ds of Bollywood: Season 1 had 10.1 million views and 53.6 million hours viewed."
+    "The Ba***ds of Bollywood: Season 1 was the most watched Hindi series on Netflix worldwide from July to December 2025, with 10.1 million views and 53.6 million hours viewed."
    ],
    "cited": [
     "netflix-watched-h2-2025"
@@ -2421,11 +2401,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "top Hindi series, Netflix viewership, H2 2025, streaming performance, most watched series",
    "selected": [
-    "E2.2"
+    "E3.2"
    ],
-   "seconds": 10.8
+   "seconds": 10.7
   },
   {
    "id": "t061",
@@ -2444,55 +2423,52 @@
    "reason": "",
    "passages": [
     "ormax-art-series-marketing:p1:0",
-    "ormax-watchlist-h1-2026-full:p4:0",
-    "ficci-ey-2026:p70:0",
-    "ormax-watchlist-h1-2026-full:p16:0",
     "ormax-art-series-marketing:p1:2",
+    "ormax-watchlist-h1-2026-full:p4:0",
+    "ormax-watchlist-h1-2026-full:p16:0",
+    "ficci-ey-2026:p316:0",
     "ormax-watchlist-h1-2026-full:p28:0",
     "ormax-art-direct-to-ott-films:p1:2",
-    "ormax-art-direct-to-ott-films:p1:0",
     "ormax-supply-2025:p1:4",
     "primus-press-play:p8:0",
+    "ormax-art-direct-to-ott-films:p1:0",
     "ormax-art-metro-myopia:p1:0",
+    "ormax-art-metro-myopia:p1:4",
     "deloitte-mpa-economic-impact:p11:0",
     "primus-press-play:p13:0",
-    "ormax-originals-2024-full:p5:0",
-    "ormax-art-metro-myopia:p1:4",
     "ey-iamai-rob-report:p16:2",
     "ormax-supply-2024:p1:3",
-    "ormax-drivers-streaming:p3:0",
+    "ey-iamai-rob-report:p13:3",
     "ormax-drivers-streaming:p45:0",
     "ormax-drivers-streaming:p29:0",
-    "ficci-ey-2023:p140:2",
-    "ormax-originals-2023:p1:0"
+    "ormax-drivers-streaming:p3:0",
+    "ficci-ey-2023:p140:2"
    ],
    "status": "answered",
-   "summary": "Direct OTT filmein web-series jitni nahi chalti kyunki unki marketability kam hai aur unka Reach theatrical films se bahut kam hota hai; release ke chaar hafton baad top web-series ka average Reach sirf 49% hota hai jabki theatrical films ka 70% hota hai.",
+   "summary": "Direct-to-OTT films web series jitni nahi chalti kyunki unki marketability, visibility aur positioning kamzor hai, aur woh series ki narrative depth ya theatrical films ki grandeur aur pop culture value dono mein se koi nahi deti, jisse unka ek 'no man's land' identity ban jata hai.",
    "said": [
-    "Wk 0 mein web-series ka average Reach theatrical films se 33% kam hota hai.",
-    "Release ke chaar hafton baad, top 40 non-franchise Hindi SVOD web-series ka average Reach 49% hota hai.",
-    "Yeh non-franchise Hindi theatrical films ke 70% ke corresponding figure se 30% kam hai.",
-    "Theatrical category mein 25 films 60% se upar Reach aur 17 films 70% se upar Reach wali hain.",
-    "Yeh comparison streaming ke liye khaas accha nahi hai.",
-    "Is masle ke center mein marketability ki kami hai."
+    "Masle ke center mein marketability ki kami hai.",
+    "Yeh visibility aur positioning ka masla hai.",
+    "Web-series apne long-form nature ki wajah se theatrical films se alag pehchani jati hain, lekin direct-to-OTT films ek confusing middle ground ya 'no man's land' mein hain.",
+    "Direct-to-OTT films series jitni narrative depth ya theatrical films jitni grandeur aur pop culture value nahi deti.",
+    "'Film' ya 'movie' shabad bade screen ke experience ki tasveer lata hai.",
+    "Ek direct-to-OTT film apni nature ki wajah se race mein credibility deficit ke saath aati hai."
    ],
    "cited": [
-    "ormax-art-direct-to-ott-films",
-    "ormax-art-series-marketing"
+    "ormax-art-direct-to-ott-films"
    ],
    "right_source": true,
    "notes": [],
    "search_question": "Why do direct-to-OTT movies not perform as well as web series?",
-   "search_words": "direct-to-OTT films, viewership, streaming performance, content performance, OTT metrics",
    "selected": [
-    "E5.2",
-    "E5.4",
-    "E5.5",
-    "E5.9",
-    "E5.10",
-    "E7.1"
+    "E7.1",
+    "E7.8",
+    "E7.9",
+    "E7.10",
+    "E7.11",
+    "E7.12"
    ],
-   "seconds": 19.7
+   "seconds": 33.7
   },
   {
    "id": "t063",
@@ -2512,29 +2488,29 @@
    "passages": [
     "ficci-ey-2026:p63:0",
     "deloitte-tmt-2026:p9:4",
-    "yougov-streaming-satisfaction-2026:p1:0",
+    "pwc-outlook-india-2026:p18:1",
     "ormax-ott-2026:p1:1",
-    "yougov-streaming-use-2026:p1:0",
+    "yougov-streaming-satisfaction-2026:p1:0",
     "ficci-ey-2026:p62:0",
+    "yougov-streaming-use-2026:p1:0",
+    "amazon-kantar-streamers-2026:p1:0",
     "ormax-art-beyond-franchises:p1:4",
+    "deloitte-tmt-2026:p9:3",
     "ormax-art-metro-myopia:p1:4",
     "primus-press-play:p47:0",
-    "iamai-internet-2024:p13:0",
     "mib-ey-studio-india:p90:0",
-    "primus-press-play:p72:0",
     "ficci-ey-2025:p191:0",
     "ficci-ey-2025:p74:0",
+    "primus-press-play:p72:0",
     "ficci-ey-2024:p174:0",
-    "ormax-isolation-inclusion:p1:0",
-    "ormax-ott-2023:p2:0",
-    "iamai-internet-2022:p34:0",
     "pwc-outlook-india-2023:p14:1",
-    "ficci-ey-2023:p91:1",
-    "ficci-ey-2023:p106:0",
+    "ormax-ott-2023:p2:0",
+    "iamai-internet-2022:p24:0",
+    "iamai-internet-2022:p34:0",
     "yougov-cinema-frequency-2022:p1:0"
    ],
    "status": "answered",
-   "summary": "शहरी भारत में सबसे ज़्यादा लोग YouTube इस्तेमाल करना चाहते हैं, जिसकी हिस्सेदारी 59.7% है।",
+   "summary": "शहरी भारत में लोग सबसे ज़्यादा YouTube इस्तेमाल करना चाहते हैं, जिसकी हिस्सेदारी 59.7% है।",
    "said": [
     "शहरी भारत में YouTube 59.7% के साथ सबसे आगे रहा, उसके बाद JioHotstar (44.0%), Netflix (43.6%) और Prime Video (34.5%) रहे।"
    ],
@@ -2543,12 +2519,11 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "Which streaming platform do people in urban India most want to use?",
-   "search_words": "urban India, streaming platform, preferred OTT platform, consumer preference, top streaming service, market share",
+   "search_question": "Which streaming platform do people in urban India want to use the most?",
    "selected": [
-    "E5.2"
+    "E7.2"
    ],
-   "seconds": 13.0
+   "seconds": 15.0
   },
   {
    "id": "t064",
@@ -2568,23 +2543,23 @@
    "passages": [
     "yougov-streaming-satisfaction-2026:p1:0",
     "ficci-ey-2026:p46:0",
+    "ormax-micro-dramas-full:p86:0",
     "ficci-ey-2026:p316:0",
     "ficci-ey-2026:p194:0",
-    "yougov-streaming-use-2026:p1:0",
-    "ormax-micro-dramas-full:p86:0",
     "ficci-ey-2026:p195:0",
     "ficci-ey-2026:p41:0",
+    "yougov-streaming-use-2026:p1:0",
     "ficci-ey-2025:p280:0",
     "iamai-internet-2024:p5:0",
     "iamai-internet-2023:p10:0",
-    "iamai-internet-2023:p9:0",
-    "iamai-internet-2023:p4:0",
-    "ficci-ey-2024:p66:1",
     "ficci-ey-2024:p174:0",
     "ficci-ey-2024:p79:1",
     "ficci-ey-2024:p79:0",
-    "iamai-internet-2022:p24:0",
+    "iamai-internet-2023:p4:0",
+    "iamai-internet-2023:p9:0",
+    "ficci-ey-2024:p286:0",
     "ficci-ey-2023:p101:0",
+    "iamai-internet-2022:p24:0",
     "ficci-ey-2023:p100:0"
    ],
    "status": "answered",
@@ -2598,11 +2573,10 @@
    "right_source": true,
    "notes": [],
    "search_question": "Which streaming app has the happiest users in urban India?",
-   "search_words": "customer satisfaction, Net Promoter Score, user satisfaction, streaming app, urban India",
    "selected": [
     "E1.4"
    ],
-   "seconds": 8.1
+   "seconds": 13.0
   },
   {
    "id": "t065",
@@ -2615,42 +2589,47 @@
    "page": "google-kantar-ott-2025 p.1",
    "answer": "Value for money first, then a free trial.",
    "facts": 1,
-   "facts_in_passages": 0,
-   "facts_in_answer": 0,
-   "result": "wrong",
-   "reason": "no passage",
+   "facts_in_passages": 1,
+   "facts_in_answer": 1,
+   "result": "right",
+   "reason": "",
    "passages": [
     "ormax-micro-dramas-full:p86:0",
     "ormax-micro-dramas-full:p31:0",
     "ipsos-ott-content-selection-2025:p1:0",
-    "primus-press-play:p64:0",
     "ormax-art-ott-window:p1:1",
-    "ipsos-ott-content-selection-2025:p6:0",
-    "primus-press-play:p13:0",
-    "ey-cable-tv-2025:p36:0",
-    "ipsos-ott-content-selection-2025:p4:0",
     "ormax-ott-linear-venn:p1:0",
-    "primus-press-play:p30:0",
-    "ey-cable-tv-2025:p34:1",
+    "ipsos-ott-content-selection-2025:p6:0",
+    "ipsos-ott-content-selection-2025:p4:0",
     "ipsos-ott-content-selection-2025:p3:0",
-    "primus-press-play:p81:0",
+    "google-kantar-ott-2025:p1:0",
+    "primus-press-play:p32:0",
+    "primus-press-play:p64:0",
+    "primus-press-play:p13:0",
+    "primus-press-play:p37:0",
+    "ey-cable-tv-2025:p36:0",
     "primus-press-play:p24:0",
-    "ey-iamai-rob-report:p6:1",
-    "ey-iamai-rob-report:p15:0",
     "groupm-tv-2024:p24:0",
     "ey-iamai-rob-report:p7:0",
-    "ormax-svod-segments-full:p4:0"
+    "ey-iamai-rob-report:p15:0",
+    "ey-iamai-rob-report:p6:1",
+    "bcg-meta-big-picture:p19:0"
    ],
-   "status": "insufficient_evidence",
-   "summary": "The approved reports do not answer this question.",
-   "said": [],
-   "cited": [],
-   "right_source": false,
+   "status": "answered",
+   "summary": "Log OTT service choose karte waqt sabse pehle value for money dekhte hain, aur uske baad free trial dekhte hain.",
+   "said": [
+    "Value for money is the first reason to choose a streaming service, and a free trial is the second."
+   ],
+   "cited": [
+    "google-kantar-ott-2025"
+   ],
+   "right_source": true,
    "notes": [],
-   "search_question": "What do people check first when choosing an OTT service?",
-   "search_words": "content library, content catalog, subscription price,",
-   "selected": [],
-   "seconds": 3.9
+   "search_question": "What do people look at first when choosing an OTT service?",
+   "selected": [
+    "E9.5"
+   ],
+   "seconds": 8.8
   },
   {
    "id": "t066",
@@ -2668,25 +2647,25 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "pwc-outlook-india-2026:p27:0",
     "ficci-ey-2026:p232:0",
     "ficci-ey-2026:p233:0",
+    "pwc-outlook-india-2026:p27:0",
+    "pwc-outlook-india-2026:p20:0",
+    "yougov-streaming-satisfaction-2026:p1:0",
     "primevideo-abroad-2025:p1:0",
-    "deloitte-mpa-economic-impact:p18:1",
-    "ficci-ey-2025:p217:0",
     "deloitte-mpa-economic-impact:p70:0",
-    "mib-ey-studio-india:p12:1",
+    "ficci-ey-2025:p217:0",
     "ficci-ey-2025:p216:0",
+    "mib-ey-studio-india:p12:1",
+    "deloitte-mpa-economic-impact:p18:1",
     "deloitte-mpa-economic-impact:p18:0",
     "deloitte-mpa-economic-impact:p76:0",
     "deloitte-mpa-economic-impact:p71:0",
-    "mpa-piracy-2024:p7:0",
-    "primus-press-play:p34:0",
     "ficci-ey-2024:p204:0",
     "ficci-ey-2024:p138:0",
     "ormax-art-film-documentaries:p1:3",
-    "ormax-art-streaming-slowdown-2024:p1:2",
     "ficci-ey-2024:p135:1",
+    "ormax-art-streaming-slowdown-2024:p1:2",
     "ficci-ey-2023:p256:0"
    ],
    "status": "answered",
@@ -2700,11 +2679,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "international viewership, overseas audience share, global streaming share, non-India viewership, content consumption by region",
    "selected": [
-    "E4.4"
+    "E6.3"
    ],
-   "seconds": 11.5
+   "seconds": 5.9
   },
   {
    "id": "t067",
@@ -2723,26 +2701,26 @@
    "reason": "",
    "passages": [
     "imdb-streaming-10-years-2026:p1:0",
-    "ormax-art-beyond-franchises:p1:0",
-    "ficci-ey-2026:p231:0",
-    "ficci-ey-2026:p233:0",
     "ormax-bo-2025:p2:0",
+    "ficci-ey-2026:p231:0",
+    "ormax-art-beyond-franchises:p1:0",
+    "ficci-ey-2026:p233:0",
     "ormax-top50-2025-full:p4:0",
-    "ormax-top50-2025-full:p16:0",
     "ormax-supply-2025:p1:3",
     "ormax-art-male-lead-bias:p1:0",
+    "ormax-top50-h1-2025:p1:0",
     "ormax-top50-h1-2025-full:p3:0",
-    "ormax-supply-2025:p1:0",
-    "ormax-art-direct-to-ott-films:p1:0",
-    "ormax-supply-2025:p1:2",
+    "ormax-owomaniya-2025-full:p1:1",
+    "deloitte-mpa-economic-impact:p18:0",
     "ormax-top50-h1-2025-full:p15:0",
-    "ormax-owomaniya-2025-full:p1:0",
-    "ormax-originals-2024:p1:0",
-    "ormax-supply-2024:p1:2",
-    "ormax-supply-2024:p1:0",
     "ormax-streamtime-h1-2024:p1:0",
-    "ormax-owomaniya-2024-full:p9:0",
-    "ormax-originals-2023:p1:0"
+    "ormax-originals-2024:p1:0",
+    "ormax-supply-2024:p1:0",
+    "ormax-owomaniya-2024-full:p19:0",
+    "ormax-groupm-bo-2022-full:p2:0",
+    "ormax-owomaniya-2023-full:p22:0",
+    "ormax-originals-2022-full:p3:0",
+    "ormax-bo-10k-2022:p1:0"
    ],
    "status": "answered",
    "summary": "The best year for new Indian streaming series and seasons was 2023 with 202 releases, while 2025 saw 145 releases.",
@@ -2756,12 +2734,11 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "new Indian streaming series, series releases, content slate, peak year, year-over-year comparison, original series count",
    "selected": [
     "E1.9",
     "E1.10"
    ],
-   "seconds": 11.7
+   "seconds": 11.4
   },
   {
    "id": "t068",
@@ -2774,42 +2751,48 @@
    "page": "amazon-kantar-streamers-2026 p.1",
    "answer": "About 24% of urban viewers.",
    "facts": 1,
-   "facts_in_passages": 0,
-   "facts_in_answer": 0,
-   "result": "wrong",
-   "reason": "no passage",
+   "facts_in_passages": 1,
+   "facts_in_answer": 1,
+   "result": "right",
+   "reason": "",
    "passages": [
     "ficci-ey-2026:p67:0",
-    "ficci-ey-2026:p70:0",
     "ficci-ey-2026:p213:0",
     "ficci-ey-2026:p82:0",
-    "ficci-ey-2026:p35:1",
+    "amazon-kantar-streamers-2026:p1:0",
+    "ficci-ey-2026:p70:0",
+    "jiostar-ctv-playbook-2025:p1:0",
+    "ficci-ey-2025:p203:0",
+    "iamai-internet-2024:p10:0",
+    "ey-cable-tv-2025:p28:0",
     "ficci-ey-2025:p81:1",
     "ficci-ey-2025:p81:0",
-    "jiostar-ctv-playbook-2025:p1:0",
-    "ficci-ey-2025:p82:0",
-    "ficci-ey-2025:p203:0",
-    "ey-cable-tv-2025:p28:0",
-    "ey-cable-tv-2025:p33:0",
-    "ficci-ey-2024:p34:0",
+    "ey-cable-tv-2025:p20:0",
+    "ey-cable-tv-2025:p7:0",
+    "groupm-tv-2024:p24:0",
     "groupm-tv-2024:p32:0",
-    "ficci-ey-2024:p193:0",
-    "ormax-isolation-inclusion:p1:2",
+    "iamai-internet-2023:p8:0",
     "ficci-ey-2024:p44:0",
-    "ey-iamai-rob-report:p7:0",
+    "ficci-ey-2024:p34:0",
+    "groupm-tv-2024:p27:0",
     "ficci-ey-2023:p48:0",
     "mediasmart-ctv-2022:p26:0"
    ],
-   "status": "insufficient_evidence",
-   "summary": "The approved reports do not answer this question.",
-   "said": [],
-   "cited": [],
-   "right_source": false,
+   "status": "answered",
+   "summary": "शहरी टेलीविजन दर्शकों में से लगभग 24% ने पूरी तरह से लीनियर टेलीविजन छोड़ दिया है।",
+   "said": [
+    "शहरी टेलीविजन दर्शकों में से लगभग 24% ने पूरी तरह से लीनियर टेलीविजन छोड़ दिया है।"
+   ],
+   "cited": [
+    "amazon-kantar-streamers-2026"
+   ],
+   "right_source": true,
    "notes": [],
    "search_question": "What percentage of people have completely stopped watching TV channels?",
-   "search_words": "TV viewership decline, cord cutting, non-viewers, share of population, television penetration, audience erosion",
-   "selected": [],
-   "seconds": 4.3
+   "selected": [
+    "E4.6"
+   ],
+   "seconds": 9.9
   },
   {
    "id": "t070",
@@ -2827,30 +2810,30 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p38:0",
-    "ormax-watchlist-h1-2026-full:p3:0",
     "ormax-top50-2025-full:p3:0",
-    "primus-press-play:p34:0",
+    "ormax-watchlist-h1-2026-full:p3:0",
+    "ficci-ey-2026:p304:0",
     "ormax-top50-h1-2025-full:p2:0",
-    "primus-press-play:p23:0",
+    "primus-press-play:p34:0",
     "ormax-originals-2024-full:p5:0",
-    "primus-press-play:p52:0",
-    "primus-press-play:p22:0",
-    "ey-iamai-rob-report:p6:1",
-    "ey-iamai-rob-report:p7:1",
-    "ey-iamai-rob-report:p7:0",
-    "ey-iamai-rob-report:p15:2",
+    "primus-press-play:p33:0",
+    "ormax-svod-theatrical-venn:p1:1",
     "ormax-art-streaming-slowdown-2024:p1:0",
+    "ey-iamai-rob-report:p6:1",
+    "ormax-art-streaming-slowdown-2024:p1:3",
+    "ey-iamai-rob-report:p7:1",
+    "ormax-avod-rise:p1:1",
+    "ey-iamai-rob-report:p7:0",
+    "ormax-art-streaming-slowdown-2024:p1:1",
     "ormax-english-content:p1:1",
     "ficci-ey-2023:p79:0",
     "ormax-art-buzz-barrier:p1:1",
-    "ormax-english-content-full:p5:0",
     "ormax-svod-segments-full:p2:0",
-    "ormax-art-mind-your-language:p1:3",
-    "ormax-dubbed-delivered:p1:1"
+    "ormax-dubbed-delivered:p1:1",
+    "ormax-art-mind-your-language:p1:3"
    ],
    "status": "answered",
-   "summary": "Paid OTT viewers in India watch content in 2.3 languages they understand functionally, but including dubbed or subtitled versions, this rises to 4.6 languages, and nearly 60% watch content outside their native language.",
+   "summary": "Paid OTT viewers in India watch content in 2.3 languages they understand functionally, but when dubbed or subtitled versions are included, this rises to 4.6 languages, and nearly 60% watch content outside their native language.",
    "said": [
     "Nearly 60% viewers watch content outside their native language.",
     "The Ormax OTT Audience Profiling Report 2022 reveals that a typical paid streaming audience (SVOD) is watching content in 2.3 languages, which they understand functionally at least.",
@@ -2863,13 +2846,12 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "OTT subscribers, language preference, content consumption, viewing behavior, paid streaming users, language comprehension",
    "selected": [
-    "E4.5",
-    "E21.2",
-    "E21.3"
+    "E5.5",
+    "E20.2",
+    "E20.3"
    ],
-   "seconds": 15.4
+   "seconds": 19.6
   },
   {
    "id": "t073",
@@ -2888,39 +2870,39 @@
    "reason": "",
    "passages": [
     "ormax-micro-dramas-full:p31:0",
-    "ormax-micro-dramas-full:p32:0",
-    "ormax-micro-dramas-full:p89:0",
     "ormax-micro-dramas-full:p59:0",
-    "ormax-micro-dramas-full:p30:0",
+    "ormax-micro-dramas-full:p32:0",
+    "ormax-micro-dramas:p1:1",
+    "ormax-micro-dramas-full:p13:0",
     "sharechat-microdrama-tropes-2026:p1:0",
+    "ficci-ey-2026:p52:0",
+    "thr-microdrama-making-2026:p1:0",
     "redseer-microdrama-payers-2026:p1:0",
     "deloitte-tmt-2026:p45:3",
-    "ficci-ey-2026:p52:0",
     "ficci-ey-2025:p54:1",
     "ormax-ctv-micro-spectrum:p1:0",
-    "ormax-accompaniment-2024:p4:0",
-    "ormax-isolation-inclusion:p1:1"
+    "ormax-accompaniment-2024:p4:0"
    ],
    "status": "answered",
-   "summary": "Micro drama zyadatar log akele dekhte hain, kyunki 90% audiences solo watch karte hain aur family ke saamne ye content awkward lagta hai.",
+   "summary": "Micro dramas ek private aur individual format hain jisme 90% viewers akele dekhte hain kyunki family ke saath dekhna awkward hota hai.",
    "said": [
     "Ye aisa content hai jo main akele hi dekhta hoon.",
     "Family ke saamne aisa drama thoda awkward hota hai, isliye main akele hi dekhta hoon Indore, Male, 25–34 yrs",
-    "Micro drama viewing is overwhelmingly solitary, with 90% audiences watching solo, compared to only 43% for long-form OTT content (The Ormax SVOD audience report: 2024), where co-viewing has been boosted by the rise of connected TV."
+    "90% viewers watch micro dramas alone, making it a highly individual and private content format compared to OTT and television viewing."
    ],
    "cited": [
+    "ormax-micro-dramas",
     "ormax-micro-dramas-full"
    ],
    "right_source": true,
    "notes": [],
    "search_question": "Do people watch micro dramas alone or with family?",
-   "search_words": "viewing behavior, co-viewing, solo viewing, audience demographics, household viewing, consumption patterns",
    "selected": [
     "E1.12",
     "E1.16",
-    "E5.3"
+    "E4.2"
    ],
-   "seconds": 22.8
+   "seconds": 14.8
   },
   {
    "id": "t074",
@@ -2938,43 +2920,42 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-micro-dramas-full:p83:0",
-    "ormax-micro-dramas-full:p90:0",
     "redseer-microdrama-payers-2026:p1:0",
     "thr-microdrama-making-2026:p1:0",
     "deloitte-tmt-2026:p45:3",
-    "ormax-micro-dramas-full:p85:0",
     "ficci-ey-2026:p53:0",
+    "ormax-micro-dramas-full:p90:0",
     "ormax-micro-dramas-full:p4:0",
     "mpa-microdrama-market-2026:p1:0",
-    "deloitte-tmt-2026:p46:3",
     "sharechat-microdrama-tropes-2026:p1:0",
-    "deloitte-tmt-2026:p45:0",
+    "deloitte-tmt-2026:p46:3",
     "deloitte-tmt-2026:p46:0",
-    "ormax-micro-dramas-full:p84:0",
+    "deloitte-tmt-2026:p45:0",
     "ficci-ey-2026:p52:0",
-    "deloitte-tmt-2026:p45:2",
+    "deloitte-tmt-2026:p46:2",
+    "ormax-micro-dramas-full:p85:0",
+    "ormax-micro-dramas:p1:0",
+    "ormax-micro-dramas-full:p14:0",
     "ficci-ey-2026:p65:0",
     "ficci-ey-2026:p64:0",
     "ficci-ey-2025:p54:1",
     "ormax-ctv-micro-spectrum:p1:1"
    ],
    "status": "answered",
-   "summary": "माइक्रो ड्रामा ऐप के लिए लोग हर महीने लगभग ₹75 देने को तैयार हैं, और 60% लोग ₹100 से कम कीमत पसंद करते हैं।",
+   "summary": "माइक्रो ड्रामा ऐप के लिए पसंदीदा मूल्य ₹75 प्रति माह है।",
    "said": [
-    "60% लोग ₹100 से कम कीमत पसंद करते हैं, और प्रभावी मध्यम मासिक सदस्यता शुल्क लगभग ₹75 है।"
+    "माइक्रो ड्रामा ऐप के लिए पसंदीदा मूल्य ₹75 प्रति माह है।"
    ],
    "cited": [
     "ormax-micro-dramas-full"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "How much are people willing to pay per month for a micro drama app?",
-   "search_words": "willingness to pay, monthly subscription price,",
+   "search_question": "How many rupees per month are people willing to pay for micro drama apps?",
    "selected": [
-    "E1.5"
+    "E5.3"
    ],
-   "seconds": 12.0
+   "seconds": 8.7
   },
   {
    "id": "t077",
@@ -2993,25 +2974,25 @@
    "reason": "",
    "passages": [
     "mpa-microdrama-market-2026:p1:0",
-    "deloitte-tmt-2026:p45:3",
-    "deloitte-tmt-2026:p45:2",
-    "ficci-ey-2026:p52:0",
-    "deloitte-tmt-2026:p46:1",
-    "ormax-micro-dramas:p1:0",
-    "redseer-microdrama-payers-2026:p1:0",
-    "thr-microdrama-making-2026:p1:0",
     "ormax-micro-dramas-full:p2:0",
-    "ficci-ey-2026:p53:0",
-    "sharechat-microdrama-tropes-2026:p1:0",
+    "thr-microdrama-making-2026:p1:0",
     "ormax-micro-dramas-full:p92:0",
-    "deloitte-tmt-2026:p46:0",
-    "deloitte-tmt-2026:p46:3",
+    "ormax-micro-dramas:p1:0",
+    "deloitte-tmt-2026:p45:3",
+    "ficci-ey-2026:p52:0",
+    "sharechat-microdrama-tropes-2026:p1:0",
+    "deloitte-tmt-2026:p45:2",
+    "redseer-microdrama-payers-2026:p1:0",
+    "deloitte-tmt-2026:p46:1",
+    "deloitte-tmt-2026:p46:2",
+    "ficci-ey-2026:p53:0",
     "ficci-ey-2026:p163:1",
-    "ormax-ott-2026:p1:2",
+    "deloitte-tmt-2026:p46:0",
     "ficci-ey-2026:p64:0",
+    "ormax-ott-2026:p1:2",
     "ormax-ctv-micro-spectrum:p1:0",
     "ormax-ctv-micro-spectrum:p1:1",
-    "ficci-ey-2025:p54:1"
+    "ormax-ctv-micro-spectrum:p1:3"
    ],
    "status": "answered",
    "summary": "India's micro drama market was worth US$322 million (about Rs 3,023 crore) in 2026.",
@@ -3024,11 +3005,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "micro drama market size, market value, revenue forecast, 2026 projection, short-form drama industry",
    "selected": [
     "E1.4"
    ],
-   "seconds": 7.6
+   "seconds": 9.3
   },
   {
    "id": "t078",
@@ -3046,25 +3026,24 @@
    "result": "right",
    "reason": "",
    "passages": [
+    "ormax-micro-dramas-full:p84:0",
     "redseer-microdrama-payers-2026:p1:0",
-    "thr-microdrama-making-2026:p1:0",
+    "ormax-micro-dramas-full:p90:0",
     "ormax-micro-dramas-full:p35:0",
+    "thr-microdrama-making-2026:p1:0",
     "deloitte-tmt-2026:p45:3",
     "ormax-micro-dramas-full:p4:0",
-    "ormax-micro-dramas-full:p84:0",
+    "ormax-micro-dramas-full:p85:0",
     "deloitte-tmt-2026:p45:0",
-    "ormax-micro-dramas-full:p10:0",
-    "ormax-micro-dramas-full:p90:0",
-    "ficci-ey-2026:p52:0",
     "deloitte-tmt-2026:p45:2",
     "ficci-ey-2026:p53:0",
+    "ficci-ey-2026:p52:0",
     "deloitte-tmt-2026:p46:0",
     "mpa-microdrama-market-2026:p1:0",
-    "deloitte-tmt-2026:p46:3",
     "sharechat-microdrama-tropes-2026:p1:0",
-    "ficci-ey-2026:p46:0",
     "ficci-ey-2025:p54:1",
-    "ormax-ctv-micro-spectrum:p1:1"
+    "ormax-ctv-micro-spectrum:p1:1",
+    "ormax-ctv-micro-spectrum:p1:0"
    ],
    "status": "answered",
    "summary": "About half of micro drama app subscribers remain after three months, while about a quarter remain after six months.",
@@ -3077,11 +3056,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "retention rate, churn rate, subscriber retention, monthly recurring revenue, paid subscriber retention",
    "selected": [
-    "E1.4"
+    "E2.4"
    ],
-   "seconds": 8.4
+   "seconds": 9.4
   },
   {
    "id": "t079",
@@ -3099,20 +3077,21 @@
    "result": "wrong",
    "reason": "no passage",
    "passages": [
-    "ormax-micro-dramas-full:p31:0",
-    "ormax-micro-dramas-full:p60:0",
-    "ormax-micro-dramas-full:p59:0",
     "ormax-micro-dramas-full:p51:0",
-    "ormax-micro-dramas-full:p43:0",
+    "ormax-micro-dramas-full:p31:0",
+    "ormax-micro-dramas-full:p59:0",
+    "ormax-micro-dramas-full:p32:0",
+    "ormax-micro-dramas-full:p60:0",
     "ficci-ey-2026:p52:0",
-    "redseer-microdrama-payers-2026:p1:0",
     "ficci-ey-2026:p64:0",
-    "ficci-ey-2026:p65:0",
-    "deloitte-tmt-2026:p45:2",
     "ficci-ey-2026:p52:1",
+    "ficci-ey-2026:p65:0",
+    "redseer-microdrama-payers-2026:p1:0",
     "deloitte-tmt-2026:p45:0",
+    "deloitte-tmt-2026:p45:3",
     "ficci-ey-2025:p54:1",
-    "ormax-ctv-micro-spectrum:p1:0"
+    "ormax-art-criminal-justice:p1:3",
+    "ipsos-ott-content-selection-2025:p4:0"
    ],
    "status": "insufficient_evidence",
    "summary": "The approved reports do not answer this question.",
@@ -3120,10 +3099,9 @@
    "cited": [],
    "right_source": false,
    "notes": [],
-   "search_question": "What is the biggest reason people start watching micro dramas: actor, title, or cliffhanger?",
-   "search_words": "micro drama, viewer motivation, content discovery, engagement drivers, conversion rate",
+   "search_question": "What is the biggest reason for starting to watch micro dramas: actor, title, or cliffhanger?",
    "selected": [],
-   "seconds": 5.7
+   "seconds": 12.5
   },
   {
    "id": "t081",
@@ -3141,29 +3119,29 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p120:0",
     "pvrinox-investor-q3-fy26:p30:0",
+    "ficci-ey-2026:p120:0",
     "pvrinox-investor-q1-fy27:p22:0",
     "ficci-ey-2026:p106:1",
     "ey-film-exhibition-2025:p33:1",
     "ey-film-exhibition-2025:p13:0",
-    "pvrinox-investor-fy25:p25:0",
     "deloitte-mpa-economic-impact:p37:0",
+    "pvrinox-investor-fy25:p25:0",
     "ey-film-exhibition-2025:p33:0",
     "ey-film-exhibition-2025:p9:1",
-    "deloitte-mpa-economic-impact:p38:0",
     "ey-film-exhibition-2025:p9:0",
-    "ficci-ey-2025:p130:0",
+    "deloitte-mpa-economic-impact:p38:0",
     "deloitte-mpa-economic-impact:p41:0",
-    "ficci-ey-2025:p136:0",
+    "ficci-ey-2025:p130:0",
     "deloitte-mpa-economic-impact:p17:0",
     "ormax-cinema-habit:p1:0",
-    "ficci-ey-2024:p162:0",
+    "ormax-cinema-habit:p1:5",
     "ormax-cine-sense-2023:p1:0",
+    "ormax-cinema-luxury:p1:1",
     "icra-film-exhibitors:p9:0"
    ],
    "status": "answered",
-   "summary": "2025 mein India mein 10,033 cinema screens hain, jisme South Indian states mein 1% girwat aur baaki India mein 3% vriddhi hui hai.",
+   "summary": "2025 mein India ki total cinema screen count 10,033 thi, jisme South Indian states mein 1% girwat aur baaki India mein 3% vriddhi dekhi gayi.",
    "said": [
     "Screen count increased by 1% to reach 10,033 screens, with a 1% fall in South Indian states and a 3% growth in the rest of India."
    ],
@@ -3173,11 +3151,10 @@
    "right_source": true,
    "notes": [],
    "search_question": "How many cinema screens are there in India?",
-   "search_words": "cinema screens, screen count, total screens, theatres, multiplex screens, single screens, industry statistics",
    "selected": [
     "E4.3"
    ],
-   "seconds": 11.2
+   "seconds": 11.4
   },
   {
    "id": "t082",
@@ -3199,22 +3176,22 @@
     "mib-stat-handbook-2025:p75:0",
     "mib-stat-handbook-2025:p74:0",
     "mib-stat-handbook-2025:p73:0",
-    "ficci-ey-2026:p116:0",
     "ormax-bo-2025:p2:0",
     "ormax-bo-2025:p18:0",
-    "ficci-ey-2026:p107:1",
+    "ficci-ey-2026:p116:0",
     "ormax-bo-2025:p15:0",
-    "ormax-top50-2025-full:p4:0",
     "ormax-bo-h1-2026:p1:2",
+    "ficci-ey-2026:p107:1",
+    "ormax-franchise-reality:p1:0",
     "deloitte-mpa-economic-impact:p32:0",
     "mib-stat-handbook-2024:p81:0",
-    "mib-stat-handbook-2024:p80:0",
     "ey-film-exhibition-2025:p33:1",
-    "deloitte-mpa-economic-impact:p33:0",
-    "deloitte-mpa-economic-impact:p90:0",
-    "mib-stat-handbook-2024:p88:0",
+    "mib-stat-handbook-2024:p80:0",
     "ormax-bo-h1-2025:p1:1",
-    "ey-iamai-rob-report:p5:1",
+    "deloitte-mpa-economic-impact:p33:1",
+    "ormax-bo-2024:p15:0",
+    "deloitte-mpa-economic-impact:p33:0",
+    "deloitte-mpa-economic-impact:p17:0",
     "ormax-bo-12k-2023:p1:0"
    ],
    "status": "answered",
@@ -3227,12 +3204,11 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "How many Hindi films did the censor board certify in 2025-26?",
-   "search_words": "Central Board of Film Certification, certificates issued, Hindi films, certification, annual report, film certification",
+   "search_question": "How many Hindi films did the Censor Board certify in 2025-26?",
    "selected": [
     "E1.2"
    ],
-   "seconds": 10.2
+   "seconds": 14.4
   },
   {
    "id": "t083",
@@ -3256,23 +3232,23 @@
     "pwc-outlook-india-2026:p18:0",
     "pwc-outlook-india-2026:p21:0",
     "ficci-ey-2026:p17:0",
+    "ficci-ey-2026:p158:0",
+    "ficci-ey-2026:p201:0",
     "kpmg-film-city-2025:p11:1",
     "kpmg-film-city-2025:p10:1",
     "kpmg-film-city-2025:p11:0",
-    "kpmg-film-city-2025:p10:0",
-    "ficci-ey-2025:p63:1",
-    "deloitte-mpa-economic-impact:p31:0",
     "primus-press-play:p17:0",
-    "deloitte-mpa-economic-impact:p65:0",
-    "deloitte-mpa-economic-impact:p51:0",
+    "deloitte-mpa-economic-impact:p67:0",
     "primus-press-play:p20:0",
+    "deloitte-mpa-economic-impact:p31:0",
+    "deloitte-mpa-economic-impact:p51:0",
     "deloitte-mpa-economic-impact:p6:0",
+    "ficci-ey-2025:p63:1",
     "ficci-ey-2024:p18:0",
-    "pwc-outlook-india-2023:p6:0",
-    "pwc-outlook-india-2023:p11:0"
+    "ficci-ey-2024:p25:0"
    ],
    "status": "answered",
-   "summary": "India’s OTT video revenue is expected to grow at a 10.2% CAGR, rising from USD2.2 billion in 2025 to USD3.6 billion by 2030.",
+   "summary": "India’s OTT market is projected to grow from USD2.2 billion in 2025 to USD3.6 billion by 2030, achieving a 10.2% CAGR.",
    "said": [
     "India’s OTT market is projected to grow from USD2.2 billion in 2025 to USD3.6 billion by 2030, achieving a 10.2% CAGR."
    ],
@@ -3282,11 +3258,10 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "OTT video revenue, compound annual growth rate, CAGR, market forecast, revenue growth, 2030",
    "selected": [
     "E3.11"
    ],
-   "seconds": 10.3
+   "seconds": 6.8
   },
   {
    "id": "t085",
@@ -3304,29 +3279,30 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "pvrinox-call-q2-fy27:p4:0",
     "pvrinox-call-q2-fy27:p16:0",
-    "pvrinox-call-q2-fy27:p3:0",
+    "pvrinox-call-q2-fy27:p14:0",
     "pvrinox-call-q2-fy27:p6:0",
-    "pvrinox-call-q2-fy27:p5:0",
+    "pvrinox-call-q2-fy27:p3:0",
+    "pvrinox-call-q2-fy27:p4:0",
     "pvrinox-investor-q1-fy27:p1:0",
-    "ficci-ey-2026:p274:0",
+    "ficci-ey-2026:p217:1",
     "pvrinox-investor-q3-fy26:p31:0",
-    "ey-film-exhibition-2025:p26:0",
     "ey-film-exhibition-2025:p25:0",
-    "deloitte-mpa-economic-impact:p40:0",
+    "ey-film-exhibition-2025:p26:0",
     "ey-film-exhibition-2025:p27:1",
+    "deloitte-mpa-economic-impact:p40:0",
+    "pvrinox-investor-fy25:p24:0",
     "pvrinox-investor-fy25:p26:0",
-    "ey-film-exhibition-2025:p32:1",
-    "ey-film-exhibition-2025:p27:0",
+    "pvrinox-investor-fy25:p11:0",
     "pvrinox-investor-fy25:p21:0",
+    "ficci-ey-2023:p141:0",
     "icra-film-exhibitors:p3:0",
     "icra-film-exhibitors:p9:0",
-    "icra-film-exhibitors:p2:0",
+    "icra-film-exhibitors:p7:0",
     "icra-film-exhibitors:p4:0"
    ],
    "status": "answered",
-   "summary": "July se September 2026 tak PVR INOX mein average ticket price INR298 aur khane peene ka kharcha INR153 per head tha.",
+   "summary": "July se September 2026 tak PVR INOX mein average ticket price INR298 aur khane peene ka kharcha per head INR153 tha.",
    "said": [
     "July se September 2026 mein average ticket price INR298 aur food and beverage spend per head INR153 tha."
    ],
@@ -3335,12 +3311,11 @@
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "What were PVR INOX's average ticket price and food and beverage spend from July to September 2026?",
-   "search_words": "average ticket price, ATP, spend per head, F&B, food and beverage revenue, quarterly results",
+   "search_question": "What were the average ticket price and food and beverage spend at PVR INOX from July to September 2026?",
    "selected": [
-    "E1.9"
+    "E5.9"
    ],
-   "seconds": 14.4
+   "seconds": 15.2
   },
   {
    "id": "t086",
@@ -3360,29 +3335,30 @@
    "passages": [
     "ficci-ey-2026:p74:0",
     "ficci-ey-2026:p68:0",
-    "ficci-ey-2026:p67:0",
     "pwc-outlook-india-2026:p8:1",
-    "ficci-ey-2026:p76:0",
+    "ficci-ey-2026:p67:0",
     "ficci-ey-2026:p75:0",
+    "ficci-ey-2026:p14:1",
     "ey-cable-tv-2025:p20:0",
     "ey-cable-tv-2025:p7:0",
-    "ey-cable-tv-2025:p29:0",
-    "ey-cable-tv-2025:p10:1",
     "ey-cable-tv-2025:p28:0",
-    "ficci-ey-2025:p85:0",
-    "ficci-ey-2025:p86:0",
+    "ey-cable-tv-2025:p18:0",
+    "ey-cable-tv-2025:p29:0",
     "pwc-outlook-india-2025:p5:0",
+    "ficci-ey-2025:p85:0",
     "ficci-ey-2025:p79:0",
     "ficci-ey-2025:p86:1",
-    "ficci-ey-2025:p61:0",
+    "ficci-ey-2025:p86:0",
+    "ficci-ey-2025:p87:1",
+    "deloitte-mpa-economic-impact:p51:0",
     "ficci-ey-2024:p37:0",
     "ficci-ey-2023:p19:0",
-    "ficci-ey-2023:p48:0",
     "ficci-ey-2023:p43:0"
    ],
    "status": "answered",
-   "summary": "2018 से 2024 के बीच भारत में 40 मिलियन घरों ने पे टीवी लेना बंद कर दिया।",
+   "summary": "2018 से 2024 के बीच भारत में 40 मिलियन घरों ने पे टीवी लेना बंद कर दिया, जिससे पे टीवी घर 151 मिलियन से घटकर 111 मिलियन रह गए।",
    "said": [
+    "2018 से, पे टीवी घरों की पहुंच 40 मिलियन घटकर 111 मिलियन रह गई है, जिसमें पायरेटेड और अघोषित कनेक्शन शामिल हैं।",
     "भारत में पे टीवी घर 2018 में 151 मिलियन से घटकर 2024 में 111 मिलियन रह गए, यानी 40 मिलियन की गिरावट।"
    ],
    "cited": [
@@ -3391,11 +3367,11 @@
    "right_source": true,
    "notes": [],
    "search_question": "How many households in India stopped subscribing to pay TV between 2018 and 2024?",
-   "search_words": "pay TV subscribers, subscriber churn, household penetration, cable TV, DTH subscribers, pay TV base",
    "selected": [
+    "E7.13",
     "E8.1"
    ],
-   "seconds": 11.9
+   "seconds": 17.3
   },
   {
    "id": "t087",
@@ -3408,42 +3384,47 @@
    "page": "ormax-tobar-2026 p.1",
    "answer": "YouTube, Instagram and online ticketing apps.",
    "facts": 2,
-   "facts_in_passages": 0,
-   "facts_in_answer": 0,
-   "result": "wrong",
-   "reason": "no passage",
+   "facts_in_passages": 2,
+   "facts_in_answer": 2,
+   "result": "right",
+   "reason": "",
    "passages": [
+    "ormax-art-devotional-cinema:p1:6",
     "netflix-watched-h2-2025:p2:0",
+    "ormax-tobar-2026:p1:1",
     "ficci-ey-2026:p83:0",
+    "ficci-ey-2026:p304:0",
     "netflix-watched-h1-2026:p2:0",
     "netflix-watched-h1-2026:p2:1",
+    "ormax-bo-divide:p1:1",
     "ormax-art-ott-window:p1:0",
-    "netflix-watched-h2-2024:p2:0",
-    "ultra-old-hindi-films-2025:p1:0",
     "primus-press-play:p33:0",
-    "netflix-watched-h1-2025:p2:0",
     "ormax-originals-2024-full:p5:0",
+    "netflix-watched-h1-2025:p2:0",
     "netflix-watched-h2-2023:p2:0",
     "netflix-watched-h1-2024:p2:0",
-    "ormax-art-horror-potential:p1:0",
+    "groupm-tv-2024:p21:0",
     "yougov-cinema-going-2023:p1:0",
     "ficci-ey-2023:p319:1",
-    "bcg-meta-big-picture:p26:0",
-    "bcg-meta-big-picture:p37:0",
-    "bcg-meta-big-picture:p42:0",
     "ormax-art-moment-of-reckoning:p1:0",
+    "ormax-art-moment-of-reckoning:p1:3",
     "ormax-art-moment-of-reckoning:p1:9"
    ],
-   "status": "insufficient_evidence",
-   "summary": "The approved reports do not answer this question.",
-   "said": [],
-   "cited": [],
-   "right_source": false,
+   "status": "answered",
+   "summary": "According to the 2026 report, YouTube, Instagram and online ticketing apps are the top three sources through which audiences hear about new Hindi films, followed by in-theatre advertising.",
+   "said": [
+    "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising."
+   ],
+   "cited": [
+    "ormax-tobar-2026"
+   ],
+   "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "film discovery, awareness channels, movie promotion, source of information, media consumption",
-   "selected": [],
-   "seconds": 6.9
+   "selected": [
+    "E3.8"
+   ],
+   "seconds": 13.0
   },
   {
    "id": "t089",
@@ -3465,31 +3446,32 @@
     "ficci-ey-2026:p107:0",
     "ficci-ey-2026:p125:0",
     "pwc-outlook-india-2026:p26:0",
-    "ficci-ey-2026:p123:0",
-    "ficci-ey-2026:p122:0",
-    "pwc-outlook-india-2026:p27:1",
     "primus-press-play:p34:0",
     "mib-ey-studio-india:p40:0",
-    "ficci-ey-2025:p42:0",
-    "content-driven-cinema-bollywood:p2:0",
     "deloitte-mpa-economic-impact:p33:1",
     "ficci-ey-2025:p44:1",
+    "deloitte-mpa-economic-impact:p33:0",
+    "kpmg-film-city-2025:p30:0",
     "ormax-art-cultural-crossover:p1:3",
     "ormax-art-size-matters-2023:p1:3",
-    "ormax-art-rajamouli-elements:p1:1",
+    "ficci-ey-2023:p178:1",
     "ormax-art-rajamouli-elements:p1:0",
+    "ormax-art-rajamouli-elements:p1:1",
     "ormax-art-rajamouli-elements:p1:2",
     "ormax-art-rajamouli-elements:p1:3",
+    "patterns-70-years-bollywood:p7:0",
+    "patterns-70-years-bollywood:p6:2",
     "patterns-70-years-bollywood:p14:1"
    ],
    "status": "answered",
-   "summary": "Rajamouli’s films work across languages because they set up character traits early, give every plot point a three-act structure, use flashbacks to build pre-interval interest, and tie action to emotion.",
+   "summary": "SS Rajamouli’s films work across languages because they use five universal storytelling elements: early character set-up, a literal point-of-no-return step forward, a three-act structure in every plot point, flashbacks that build pre-interval interest, and action driven by emotion.",
    "said": [
+    "The author looks at the works of SS Rajamouli, the original 'pan India filmmaker', and identifies five elements that give his films a universal appeal.",
     "Here are five aspects in his films that make them universal and accessible across languages.",
     "In Rajamouli’s films, character traits, especially for the lead characters, are set up much before they become relevant to the story.",
+    "In Rajamouli films, characters literally take a step forward.",
     "A three-act structure in every plot point",
-    "All Rajamouli films handle this quandary through a simple but clever technique: Flashbacks.",
-    "Action based on emotion"
+    "All Rajamouli films handle this quandary through a simple but clever technique: Flashbacks."
    ],
    "cited": [
     "ormax-art-rajamouli-elements"
@@ -3497,15 +3479,15 @@
    "right_source": true,
    "notes": [],
    "search_question": null,
-   "search_words": "narrative structure, visual storytelling, emotional connect, universal themes, cross-cultural appeal, box office performance, pan-India films",
    "selected": [
-    "E16.1",
+    "E14.6",
+    "E15.1",
+    "E15.4",
     "E16.4",
-    "E18.9",
-    "E19.4",
-    "E19.12"
+    "E16.9",
+    "E17.4"
    ],
-   "seconds": 30.6
+   "seconds": 15.3
   },
   {
    "id": "t090",
@@ -3523,45 +3505,44 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ormax-art-buzz-female-led:p1:1",
-    "ficci-ey-2026:p70:0",
+    "ficci-ey-2026:p215:1",
     "netflix-watched-h2-2025:p2:0",
-    "netflix-watched-h2-2025:p1:0",
-    "ormax-originals-2024-full:p5:0",
     "ormax-owomaniya-2025-full:p1:5",
     "ormax-art-male-lead-bias:p1:0",
+    "ormax-originals-2024-full:p24:0",
     "ficci-ey-2025:p148:1",
     "netflix-watched-h1-2025:p1:0",
-    "ormax-owomaniya-2024-full:p9:0",
     "ormax-owomaniya-2024-full:p31:0",
+    "ormax-owomaniya-2024-full:p27:0",
+    "ormax-owomaniya-2024-full:p9:0",
     "ormax-originals-2023-full:p5:0",
     "ormax-art-transgender-content:p1:0",
     "ormax-art-transgender-content:p1:1",
     "ormax-art-transgender-content:p1:3",
     "ormax-art-transgender-content:p1:2",
-    "gdi-reflecting-india-tv:p5:0",
-    "gdi-reflecting-india-tv:p24:0",
     "gdi-reflecting-india-tv:p12:0",
+    "gdi-reflecting-india-tv:p24:0",
     "gdi-reflecting-india-tv:p9:0",
-    "gdi-reflecting-india-tv:p24:1",
+    "gdi-reflecting-india-tv:p5:0",
+    "gdi-reflecting-india-tv:p14:0",
+    "ormax-art-women-beyond-good-looks:p1:1",
     "patterns-70-years-bollywood:p17:0"
    ],
    "status": "answered",
-   "summary": "ताली को भारत में अनुमानित 19 मिलियन लोगों ने देखा।",
+   "summary": "जियोसिनेमा की ट्रांसजेंडर-थीम वाली वेब-सीरीज़ ताली के भारत में अनुमानित 19 मिलियन दर्शक थे।",
    "said": [
-    "जियोसिनेमा की ट्रांसजेंडर-थीम वाली वेब-सीरीज़ ताली के भारत में अनुमानित 19 मिलियन दर्शक थे और इसका ऑरमैक्स पावर रेटिंग (ओपीआर) 61 था।"
+    "जियोसिनेमा की ट्रांसजेंडर-थीम वाली वेब-सीरीज़ ताली के भारत में अनुमानित 19 मिलियन दर्शक थे और इसका ऑर्मैक्स पावर रेटिंग (ओपीआर) 61 था।"
    ],
    "cited": [
     "ormax-art-transgender-content"
    ],
    "right_source": true,
    "notes": [],
-   "search_question": "How many people watched the transgender-themed series Taali?",
-   "search_words": "viewership, audience size, streaming numbers, viewers, series performance",
+   "search_question": "How many people watched the series Taali about transgender issues?",
    "selected": [
-    "E13.4"
+    "E12.4"
    ],
-   "seconds": 13.6
+   "seconds": 15.6
   },
   {
    "id": "t092",
@@ -3573,39 +3554,44 @@
    "expect": "insufficient",
    "page": "",
    "answer": "The reports do not hold this week's ratings.",
-   "result": "right",
-   "reason": "",
+   "result": "wrong",
+   "reason": "should refuse",
    "passages": [
     "ficci-ey-2026:p316:0",
     "ficci-ey-2026:p195:0",
-    "ormax-watchlist-h1-2026-full:p57:0",
     "ficci-ey-2026:p171:0",
     "ormax-owomaniya-2025-full:p1:9",
     "ormax-art-gec-legacy-characters:p1:2",
-    "deloitte-mpa-economic-impact:p91:1",
     "ficci-ey-2025:p280:0",
     "ficci-ey-2025:p148:1",
+    "deloitte-mpa-economic-impact:p91:1",
     "ficci-ey-2025:p156:0",
-    "ormax-owomaniya-2025-full:p1:5",
     "mib-ey-studio-india:p40:1",
+    "ormax-owomaniya-2025-full:p1:5",
+    "ficci-ey-2025:p189:0",
+    "deloitte-mpa-economic-impact:p62:0",
     "ormax-art-gec-working-women:p1:4",
     "ficci-ey-2024:p286:0",
     "ficci-ey-2024:p142:0",
     "ormax-art-gec-mothers:p1:2",
     "ormax-art-gec-mothers:p1:3",
-    "ormax-art-kashmir-files:p1:3",
-    "ormax-owomaniya-2022-full:p16:0",
+    "ormax-art-kashmir-files:p1:4",
     "ormax-owomaniya-2022-full:p33:0"
    ],
-   "status": "insufficient_evidence",
-   "summary": "The approved reports do not answer this question.",
-   "said": [],
-   "cited": [],
+   "status": "partial",
+   "summary": "Anupamaa ki TRP 3.0 se kam rahi 2024 mein.",
+   "said": [
+    "Even popular TV serials such as Anupamaa struggled to break even a TRP of 3.0 in 2024."
+   ],
+   "cited": [
+    "deloitte-mpa-economic-impact"
+   ],
    "right_source": null,
    "notes": [],
    "search_question": "What was the TRP of Anupama last week?",
-   "search_words": "TRP, Television Rating Point, audience measurement, weekly ratings, TV ratings",
-   "selected": [],
+   "selected": [
+    "E13.8"
+   ],
    "seconds": 13.0
   },
   {
@@ -3625,14 +3611,14 @@
     "ormax-bo-jan-nov-2026:p1:1",
     "ormax-bo-h1-2026:p1:1",
     "ormax-watchlist-h1-2026-full:p4:0",
-    "ormax-watchlist-h1-2026-full:p16:0",
     "ormax-right-draft-2026-full:p69:0",
+    "ormax-watchlist-h1-2026-full:p16:0",
     "ficci-ey-2026:p316:0",
-    "ormax-watchlist-h1-2026-full:p28:0",
     "ormax-bo-h1-2026:p1:2",
     "ormax-right-draft-2026:p1:0",
-    "ormax-art-ageing-stars:p1:3",
-    "ormax-tobar-2026:p1:1",
+    "ormax-art-pritam-pedro:p1:0",
+    "ormax-watchlist-h1-2026-full:p28:0",
+    "ormax-micro-dramas-full:p2:0",
     "deloitte-mpa-economic-impact:p16:0",
     "deloitte-mpa-economic-impact:p17:0",
     "deloitte-mpa-economic-impact:p93:0",
@@ -3649,9 +3635,8 @@
    "right_source": null,
    "notes": [],
    "search_question": "Who won the Best Actress award at Filmfare 2026?",
-   "search_words": "Best Actress award, Filmfare Awards 2026, winner, award ceremony, Best Actress",
    "selected": [],
-   "seconds": 4.2
+   "seconds": 5.8
   },
   {
    "id": "t094",
@@ -3670,22 +3655,22 @@
     "netflix-watched-h1-2026:p1:0",
     "ormax-art-series-marketing:p1:2",
     "ormax-top50-2025-full:p4:0",
-    "ficci-ey-2026:p133:1",
-    "ficci-ey-2026:p165:1",
-    "ficci-ey-2026:p241:0",
-    "content-driven-cinema-bollywood:p2:0",
+    "netflix-watched-h2-2025:p2:0",
+    "ficci-ey-2026:p143:0",
+    "ormax-micro-dramas-full:p17:0",
+    "yougov-streaming-satisfaction-2026:p1:0",
     "deloitte-mpa-economic-impact:p18:0",
-    "ficci-ey-2025:p13:0",
-    "content-driven-cinema-bollywood:p5:0",
+    "content-driven-cinema-bollywood:p2:0",
     "deloitte-mpa-economic-impact:p45:0",
-    "content-driven-cinema-bollywood:p1:1",
     "deloitte-mpa-economic-impact:p11:0",
-    "deloitte-mpa-economic-impact:p33:0",
-    "mib-ey-studio-india:p11:0",
     "deloitte-mpa-economic-impact:p78:0",
+    "deloitte-mpa-economic-impact:p33:0",
+    "ormax-art-film-streaming-rights-2022-24:p1:2",
+    "ficci-ey-2025:p13:0",
+    "ficci-ey-2024:p129:0",
     "ficci-ey-2023:p168:0",
     "patterns-70-years-bollywood:p3:0",
-    "patterns-70-years-bollywood:p17:0"
+    "ormax-svod-segments-full:p12:0"
    ],
    "status": "insufficient_evidence",
    "summary": "The approved reports do not answer this question.",
@@ -3694,9 +3679,8 @@
    "right_source": null,
    "notes": [],
    "search_question": null,
-   "search_words": "marketing spend, promotion costs, advertising expenses, content marketing budget, The Ba***ds of Bollywood",
    "selected": [],
-   "seconds": 4.7
+   "seconds": 3.0
   },
   {
    "id": "t096",
@@ -3714,23 +3698,23 @@
     "ormax-bo-2025:p18:0",
     "ormax-bo-2025:p2:0",
     "ormax-bo-2025:p15:0",
-    "ormax-bo-h1-2026:p1:2",
+    "ormax-bo-2025:p16:0",
     "ficci-ey-2026:p121:0",
     "ormax-bo-2024:p2:0",
-    "ormax-bo-2024:p15:0",
     "deloitte-mpa-economic-impact:p33:0",
+    "ormax-bo-2024:p15:0",
     "ormax-bo-2024:p18:0",
+    "ficci-ey-2025:p140:0",
     "ficci-ey-2025:p131:0",
-    "deloitte-mpa-economic-impact:p32:0",
-    "ormax-bo-h1-2025:p1:1",
-    "ormax-bo-h1-2025:p1:2",
+    "ormax-bo-2024:p16:0",
     "ormax-bo-12k-2023:p1:0",
     "ormax-bo-2023-full:p2:0",
     "ficci-ey-2024:p112:0",
     "ormax-groupm-bo-2022-full:p19:0",
     "ormax-bo-10k-2022:p1:0",
-    "ormax-groupm-bo-2022-full:p2:0",
-    "ormax-bo-size-matters:p1:2"
+    "ficci-ey-2023:p145:0",
+    "ormax-bo-size-matters:p1:2",
+    "ormax-groupm-bo-2022-full:p2:0"
    ],
    "status": "insufficient_evidence",
    "summary": "The approved reports do not answer this question.",
@@ -3739,9 +3723,8 @@
    "right_source": null,
    "notes": [],
    "search_question": null,
-   "search_words": "Hindi film box office, gross box office, Hindi cinema revenue, 1995 box office collection, total box office",
    "selected": [],
-   "seconds": 4.7
+   "seconds": 3.9
   },
   {
    "id": "t098",
@@ -3756,26 +3739,26 @@
    "result": "right",
    "reason": "",
    "passages": [
-    "ficci-ey-2026:p114:0",
     "ormax-art-series-marketing:p1:2",
+    "ficci-ey-2026:p114:0",
     "ormax-art-series-marketing:p1:0",
+    "ormax-watchlist-h1-2026-full:p61:0",
+    "ormax-watchlist-h1-2026-full:p54:0",
     "mib-ey-studio-india:p101:0",
-    "ficci-ey-2025:p27:1",
     "mpa-piracy-2024:p9:1",
+    "ficci-ey-2025:p27:1",
     "mib-ey-studio-india:p104:0",
-    "mib-ey-studio-india:p103:1",
-    "kpmg-film-city-2025:p25:1",
-    "kpmg-film-city-2025:p26:1",
-    "mib-ey-studio-india:p102:0",
     "ficci-ey-2024:p238:0",
-    "ficci-ey-2023:p35:0",
+    "ficci-ey-2024:p142:0",
     "bcg-meta-big-picture:p6:0",
+    "ficci-ey-2023:p35:0",
+    "ormax-art-buzz-barrier:p1:4",
+    "ormax-art-winds-of-change:p1:1",
     "ormax-drivers-streaming:p5:0",
     "ormax-drivers-streaming:p7:0",
-    "ficci-ey-2023:p178:0",
-    "ormax-drivers-streaming:p3:0",
-    "ormax-art-winds-of-change:p1:1",
-    "ormax-art-buzz-barrier:p1:4"
+    "ormax-drivers-streaming:p6:0",
+    "ormax-art-optimism-cynicism:p1:4",
+    "ormax-drivers-streaming:p3:0"
    ],
    "status": "insufficient_evidence",
    "summary": "The approved reports do not answer this question.",
@@ -3784,9 +3767,8 @@
    "right_source": null,
    "notes": [],
    "search_question": null,
-   "search_words": "camera equipment, budget camera, web series production, filming gear, low cost camera",
    "selected": [],
-   "seconds": 4.9
+   "seconds": 2.6
   },
   {
    "id": "t099",
@@ -3802,24 +3784,25 @@
    "reason": "",
    "passages": [
     "ormax-tobar-2026-types:p1:0",
-    "ficci-ey-2026:p120:0",
-    "ormax-tobar-2026:p1:1",
+    "netflix-watched-h1-2026:p2:0",
     "ormax-tobar-2026-types:p1:1",
+    "ficci-ey-2026:p120:0",
+    "netflix-watched-h2-2025:p2:0",
     "ormax-micro-dramas-full:p28:0",
     "ormax-micro-dramas-full:p54:0",
+    "ormax-tobar-2026:p1:1",
     "ormax-micro-dramas-full:p31:0",
-    "ormax-micro-dramas-full:p72:0",
-    "ormax-art-ott-window:p1:0",
+    "netflix-watched-h1-2025:p2:0",
+    "netflix-watched-h1-2025:p2:1",
     "ormax-sizing-cinema-2023:p1:1",
-    "ormax-sizing-cinema-2023:p1:0",
     "ormax-art-cinema-day:p1:3",
-    "ormax-cinema-luxury:p1:1",
+    "ormax-sizing-cinema-2023:p1:0",
     "ormax-cine-sense-2023:p1:1",
+    "ormax-cinema-luxury:p1:1",
     "ormax-art-tara-singh:p1:4",
-    "ormax-cinema-luxury:p1:0",
     "ormax-cine-sense-2023:p1:0",
     "ormax-art-tara-singh:p1:2",
-    "ormax-sizing-cinema-2022:p1:1",
+    "ormax-cinema-luxury:p1:0",
     "ormax-art-kashmir-files:p1:2"
    ],
    "status": "insufficient_evidence",
@@ -3829,9 +3812,8 @@
    "right_source": null,
    "notes": [],
    "search_question": "How many people in Pakistan watch Hindi films in theatres?",
-   "search_words": "Pakistan box office, Hindi film admissions, theatrical audience, footfalls, cinema attendance",
    "selected": [],
-   "seconds": 4.6
+   "seconds": 6.6
   },
   {
    "id": "t100",
@@ -3847,25 +3829,27 @@
    "reason": "",
    "passages": [
     "ormax-right-draft-2026-full:p68:0",
-    "ficci-ey-2026:p58:0",
+    "ficci-ey-2026:p124:0",
+    "pwc-outlook-india-2026:p26:0",
+    "ormax-right-draft-2026-full:p2:0",
     "deloitte-mpa-economic-impact:p17:0",
+    "deloitte-mpa-economic-impact:p93:0",
     "deloitte-mpa-economic-impact:p16:0",
     "deloitte-mpa-economic-impact:p89:0",
-    "deloitte-mpa-economic-impact:p93:0",
     "deloitte-mpa-economic-impact:p93:1",
     "mib-ey-studio-india:p12:2",
+    "ficci-ey-2025:p145:0",
     "mib-ey-studio-india:p103:0",
-    "kpmg-film-city-2025:p13:0",
-    "mib-ey-studio-india:p102:1",
-    "mib-ey-studio-india:p101:1",
     "ey-film-exhibition-2025:p4:0",
+    "ficci-ey-2025:p3:0",
+    "mib-ey-studio-india:p101:1",
+    "mib-ey-studio-india:p29:2",
     "mib-ey-studio-india:p88:1",
-    "ormax-owomaniya-2025-full:p1:8",
-    "primus-press-play:p33:0",
     "ormax-art-film-titles:p1:2",
     "ficci-ey-2023:p257:0",
-    "ficci-ey-2023:p259:0",
-    "ormax-art-size-matters-2023:p1:2"
+    "ormax-art-size-matters-2023:p1:2",
+    "pwc-outlook-india-2023:p12:1",
+    "ormax-groupm-bo-jan-apr-2022-full:p7:0"
    ],
    "status": "insufficient_evidence",
    "summary": "The approved reports do not answer this question.",
@@ -3874,9 +3858,8 @@
    "right_source": null,
    "notes": [],
    "search_question": null,
-   "search_words": "National Film Award, best screenplay, winner, award ceremony, film awards",
    "selected": [],
-   "seconds": 4.8
+   "seconds": 2.9
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "processor": {
-  "name": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "name": "AMD EPYC 7763 64-Core Processor",
   "machine": "x86_64",
-  "vnni": true
+  "vnni": false
  },
  "model": {
   "model": "intfloat/multilingual-e5-small",
@@ -12,26 +12,26 @@
   "dimensions": 384
  },
  "snapshot": "v1@58669cd2a00f",
- "model_load_s": 3.6,
- "search_ms_median": 30,
+ "model_load_s": 2.0,
+ "search_ms_median": 31,
  "found": {
   "word": {
    "hi": "2/12",
    "hing": "7/12",
-   "en": "6/12",
-   "all": "15/36"
+   "en": "7/12",
+   "all": "16/36"
   },
   "full": {
    "hi": "12/12",
    "hing": "8/12",
-   "en": "9/12",
-   "all": "29/36"
+   "en": "11/12",
+   "all": "31/36"
   },
-  "agent": {
+  "english": {
    "hi": "12/12",
-   "hing": "10/12",
-   "en": "10/12",
-   "all": "32/36"
+   "hing": "11/12",
+   "en": "11/12",
+   "all": "34/36"
   }
  },
  "questions": [
@@ -40,9 +40,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
-   "english_version": "How many people watch online video in India?",
-   "report_words": "online video viewers, total users, digital video audience, streaming subscribers, reach, penetration",
+   "english": true,
+   "english_version": "How many people watch online videos in India?",
    "top_reports": [
     "ficci-ey-2026",
     "iamai-internet-2024",
@@ -55,9 +54,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "What do writers of films and series think about their profession?",
-   "report_words": "screenwriters, writers guild, profession, survey, industry outlook, creative work",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-right-draft-2026-full",
@@ -70,9 +68,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
-   "english_version": "How low is women's representation behind the scenes and on screen?",
-   "report_words": "gender representation, women's participation, on-screen presence, behind-the-scenes roles, gender diversity, inclusion report",
+   "english": true,
+   "english_version": "How low is women's participation behind the scenes and on screen?",
    "top_reports": [
     "ormax-owomaniya-2025",
     "ormax-owomaniya-2024-full",
@@ -85,9 +82,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Are sequel and franchise films still a guarantee of success?",
-   "report_words": "sequel performance, franchise film success, box office guarantee, franchise reliability, sequel box office",
    "top_reports": [
     "mib-stat-handbook-2025",
     "ormax-franchise-reality",
@@ -100,13 +96,12 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
-   "english_version": "How much did the Indian audience for Korean dramas grow?",
-   "report_words": "Korean drama viewership, audience growth, K-content consumption, streaming audience, viewer base increase",
+   "english": true,
+   "english_version": "How much did the number of Indian viewers watching Korean dramas increase?",
    "top_reports": [
     "ormax-kdramas",
-    "ormax-micro-dramas-full",
     "mpa-microdrama-market-2026",
+    "ormax-micro-dramas-full",
     "amazon-kantar-streamers-2026"
    ]
   },
@@ -115,9 +110,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Why do audiences consider Bollywood stories weaker than South Indian films?",
-   "report_words": "audience perception, storytelling quality, content performance, box office, regional cinema, Hindi films, South Indian films, narrative strength",
    "top_reports": [
     "ficci-ey-2026",
     "content-driven-cinema-bollywood",
@@ -130,9 +124,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
-   "english_version": "How many people in India go to a cinema hall at least once a year?",
-   "report_words": "cinema admissions, annual moviegoers, footfall, theatrical audience, box office admissions, cinema-going population",
+   "english": true,
+   "english_version": "How many people in India go to cinemas at least once a year?",
    "top_reports": [
     "ficci-ey-2026",
     "ey-film-exhibition-2025",
@@ -145,9 +138,8 @@
    "language": "hi",
    "word": true,
    "full": true,
-   "agent": true,
-   "english_version": "How much loss does the film industry suffer from piracy?",
-   "report_words": "piracy losses, revenue loss, box office impact, film industry losses, unauthorized distribution",
+   "english": true,
+   "english_version": "How much loss does the film industry suffer due to piracy?",
    "top_reports": [
     "ficci-ey-2026",
     "pwc-outlook-india-2026",
@@ -160,9 +152,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Why are people now watching OTT with family instead of alone?",
-   "report_words": "co-viewing, family viewing, shared screen time, household penetration, OTT consumption, viewing behavior",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-micro-dramas-full",
@@ -175,14 +166,13 @@
    "language": "hi",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Which Hindi film earned the most in 2025?",
-   "report_words": "box office collection, gross revenue, highest grossing Hindi film, 2025 box office, domestic box office",
    "top_reports": [
     "ormax-bo-2025",
     "ficci-ey-2026",
-    "ormax-bo-jan-nov-2026",
-    "ormax-top50-2025-full"
+    "mib-stat-handbook-2025",
+    "ormax-bo-jan-nov-2026"
    ]
   },
   {
@@ -190,9 +180,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
-   "english_version": "What benefits does a state get from building a film city?",
-   "report_words": "film city, economic impact, employment generation, revenue, tourism, infrastructure development, state benefits",
+   "english": true,
+   "english_version": "What benefits does a state gain from building a film city?",
    "top_reports": [
     "ficci-ey-2026",
     "kpmg-film-city-2025",
@@ -205,9 +194,8 @@
    "language": "hi",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Why are small-budget story-driven films falling behind big films?",
-   "report_words": "small-budget films, box office performance, big-budget films, market share, content-driven cinema, commercial performance",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-bo-divide",
@@ -220,9 +208,8 @@
    "language": "hing",
    "word": false,
    "full": false,
-   "agent": true,
+   "english": true,
    "english_version": "Do people still go to watch movies with family or with friends?",
-   "report_words": "companion type, family audience, friends audience, viewing companions, theatrical attendance, demographic breakdown",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ficci-ey-2026",
@@ -235,9 +222,8 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Who watches short-episode stories on mobile?",
-   "report_words": "short-form video, mobile viewers, episodic content, audience demographics, viewership, mobile streaming",
    "top_reports": [
     "ormax-micro-dramas-full",
     "netflix-watched-h2-2025",
@@ -250,9 +236,8 @@
    "language": "hing",
    "word": true,
    "full": false,
-   "agent": false,
-   "english_version": "How many types of people pay to watch OTT?",
-   "report_words": "paying OTT subscribers, OTT subscriber segments, paid video streaming users, consumer segments, subscription tiers",
+   "english": true,
+   "english_version": "How many types of people pay to watch OTT content?",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ficci-ey-2026",
@@ -265,14 +250,13 @@
    "language": "hing",
    "word": false,
    "full": false,
-   "agent": false,
-   "english_version": "What are the types of people who watch free OTT without paying?",
-   "report_words": "free OTT viewers, non-paying users, ad-supported streaming, free tier audience, consumer segmentation",
+   "english": false,
+   "english_version": "What are the types of people who watch free OTT without paying money?",
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ormax-ott-2026",
     "ficci-ey-2026",
-    "primus-press-play"
+    "ormax-ott-2026",
+    "pwc-outlook-india-2026"
    ]
   },
   {
@@ -280,9 +264,8 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
-   "english_version": "How much revenue did South Indian dubbed films earn at the Hindi box office?",
-   "report_words": "South Indian dubbed films, Hindi box office, gross revenue, collection, regional dubbed content",
+   "english": true,
+   "english_version": "How much money did Hindi box office earn from South Indian dubbed films?",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-bo-h1-2026",
@@ -295,9 +278,8 @@
    "language": "hing",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Do people who watch TV also watch OTT?",
-   "report_words": "TV viewers, OTT viewers, overlap, cross-platform viewership, dual consumption, audience overlap",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ormax-watchlist-h1-2026-full",
@@ -310,9 +292,8 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
-   "english_version": "What credit and payment issues do writers face?",
-   "report_words": "writer credit, royalty payment, residuals, compensation, screenwriter credit, payment disputes",
+   "english": true,
+   "english_version": "What problems do writers face regarding credit and payment?",
    "top_reports": [
     "ormax-right-draft-2026-full",
     "ormax-micro-dramas-full",
@@ -325,9 +306,8 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Is there a shortage of cinema halls in small towns?",
-   "report_words": "cinema hall penetration, screen density, tier 2 cities, tier 3 cities, exhibition infrastructure, screen count",
    "top_reports": [
     "ormax-micro-dramas-full",
     "pvrinox-investor-q3-fy26",
@@ -340,12 +320,11 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
-   "english_version": "Did people who watched Dhurandhar in theatres also watch it on Netflix?",
-   "report_words": "theatrical audience, streaming viewership, crossover audience, platform migration, theatrical-to-streaming conversion",
+   "english": true,
+   "english_version": "Did people who watched Dhurandhar in theaters also watch it on Netflix?",
    "top_reports": [
-    "ormax-watchlist-h1-2026-full",
     "ormax-micro-dramas-full",
+    "ormax-watchlist-h1-2026-full",
     "ormax-dhurandhar-venn",
     "netflix-watched-h1-2026"
    ]
@@ -355,9 +334,8 @@
    "language": "hing",
    "word": true,
    "full": true,
-   "agent": true,
-   "english_version": "Which series has been watched the most on OTT so far this year?",
-   "report_words": "most watched series, top OTT series, viewership, streaming hours, top performing content",
+   "english": true,
+   "english_version": "Which series has been watched the most on OTT platforms so far this year?",
    "top_reports": [
     "ormax-watchlist-h1-2026-full",
     "ormax-micro-dramas-full",
@@ -370,9 +348,8 @@
    "language": "hing",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": "Has going to the cinema become an expensive hobby for the common man?",
-   "report_words": "ticket prices, average ticket price, affordability, box office, consumer spending",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-micro-dramas-full",
@@ -385,9 +362,8 @@
    "language": "hing",
    "word": false,
    "full": false,
-   "agent": true,
-   "english_version": "Do people prefer watching English shows in Hindi?",
-   "report_words": "dubbed content, language preference, viewership share, dubbing, content consumption",
+   "english": true,
+   "english_version": "Do people prefer to watch English shows in Hindi?",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ficci-ey-2026",
@@ -400,9 +376,8 @@
    "language": "en",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "language barrier, subtitle consumption, dubbed content, cross-language viewership, audience comfort, non-native language viewing",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ormax-top50-2025-full",
@@ -415,9 +390,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "cinema attendance, theatrical footfall, movie-going frequency, box office admissions, per capita cinema visits",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ficci-ey-2026",
@@ -430,29 +404,27 @@
    "language": "en",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "paid streaming subscribers, cinema ticket buyers, overlap, cross-platform consumption, theatrical attendance, SVOD users, box office spend",
    "top_reports": [
     "ficci-ey-2026",
+    "ormax-ott-2026",
     "deloitte-mpa-economic-impact",
-    "ey-film-exhibition-2025",
-    "ormax-svod-theatrical-venn"
+    "ey-film-exhibition-2025"
    ]
   },
   {
    "id": "h28",
    "language": "en",
-   "word": false,
-   "full": false,
-   "agent": true,
+   "word": true,
+   "full": true,
+   "english": true,
    "english_version": null,
-   "report_words": "revenue concentration, top titles, long tail, hit-driven revenue, revenue distribution",
    "top_reports": [
+    "ormax-bo-long-tail",
     "ficci-ey-2026",
     "pwc-outlook-india-2026",
-    "ficci-ey-2025",
-    "ormax-art-mahavatar-narsimha"
+    "ficci-ey-2025"
    ]
   },
   {
@@ -460,9 +432,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "content discovery, recommendation drivers, social influence, trailer impact, viewing decisions, streaming behavior",
    "top_reports": [
     "ormax-art-series-marketing",
     "ficci-ey-2026",
@@ -475,29 +446,27 @@
    "language": "en",
    "word": false,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "content commissioning, original programming, content slate, genre mix, commissioning trends, scripted content, unscripted content",
    "top_reports": [
     "ormax-art-beyond-franchises",
     "ficci-ey-2026",
     "ormax-art-series-marketing",
-    "ormax-art-buzz-female-led"
+    "ormax-tobar-2026-types"
    ]
   },
   {
    "id": "h31",
    "language": "en",
    "word": false,
-   "full": false,
-   "agent": false,
+   "full": true,
+   "english": true,
    "english_version": null,
-   "report_words": "audience segmentation, demographics, psychographics, theatregoer profiles, audience personas",
    "top_reports": [
     "ormax-right-draft-2026-full",
-    "ormax-art-urban-romcoms",
-    "ficci-ey-2026",
-    "ficci-ey-2025"
+    "ormax-tobar-2026-types",
+    "ormax-right-draft-2026",
+    "ormax-art-urban-romcoms"
    ]
   },
   {
@@ -505,9 +474,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "gender gap, gender disparity, representation, senior roles, dialogue share, workforce composition",
    "top_reports": [
     "ormax-right-draft-2026-full",
     "ormax-art-saiyaara",
@@ -520,9 +488,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "cinema screens, screenless towns, screenless districts, theatres per district, cinema penetration, underserved areas",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-micro-dramas-full",
@@ -535,9 +502,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "TV viewership, mobile viewership, screen share, long-form content, device preference, viewing habits",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ormax-art-pritam-pedro",
@@ -550,14 +516,13 @@
    "language": "en",
    "word": false,
    "full": false,
-   "agent": false,
+   "english": false,
    "english_version": null,
-   "report_words": "sequel demand, franchise continuation, audience preference, popular film titles, box office performance, viewer demand",
    "top_reports": [
     "ormax-bo-long-tail",
     "ormax-art-devotional-cinema",
-    "ormax-micro-dramas-full",
-    "pvrinox-call-q2-fy27"
+    "ormax-franchise-reality",
+    "ormax-micro-dramas-full"
    ]
   },
   {
@@ -565,9 +530,8 @@
    "language": "en",
    "word": true,
    "full": true,
-   "agent": true,
+   "english": true,
    "english_version": null,
-   "report_words": "footfall, admissions, audience decline, box office collections, pandemic impact, cinema attendance",
    "top_reports": [
     "ficci-ey-2026",
     "ormax-bo-long-tail",
