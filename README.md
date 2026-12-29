@@ -153,7 +153,7 @@ All three columns also use the word list.
 
 This test asks [100 questions](eval/test_questions.yaml) that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
 
-70 of the questions were also used to improve the agent. The other 30 were kept apart and asked only once, to the version that is live. Their score is the fairer one.
+70 of the questions were also used to improve the agent, and were last asked just before the final small corrections. The other 30 were kept apart and asked only once, to the version that is live. Their score is the fairer one.
 
 | Questions | 30 new questions | 70 questions used to improve the agent |
 |---|---:|---:|
@@ -173,7 +173,7 @@ The wrong answers show where the agent can fail:
 
 ### Repeat test
 
-This test asks [16 questions](eval/questions.yaml) twice, with no saved answers, to see whether the result stays the same. One of the 16 is a question that the reports do not cover.
+This test asks [16 questions](eval/questions.yaml) twice, with no saved answers, to see whether the result stays the same. It ran together with the 70 questions above. One of the 16 is a question that the reports do not cover.
 
 | What was checked | Result |
 |---|---:|
