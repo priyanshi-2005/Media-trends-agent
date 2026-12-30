@@ -1,19 +1,23 @@
 """The 100-question test itself: the split, and that every right answer really is on the page it names."""
+import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 
 import run_test  # noqa: E402
+import write_training_questions as training  # noqa: E402
 from media_agent.config import snapshot_dir  # noqa: E402
 from media_agent.index import Snapshot  # noqa: E402
 from media_agent.schemas import Brief, Evidence, FinalAnswer, Claim  # noqa: E402
 
 OPEN, UNSEEN = run_test.load("open"), run_test.load("unseen")
+NEW = yaml.safe_load(open(run_test.ROOT / "eval" / "new_questions.yaml", encoding="utf-8"))
 
 
 def test_100_different_questions():
@@ -28,7 +32,7 @@ def test_100_different_questions():
 
 def test_every_right_answer_is_on_its_page():
     snap = Snapshot(snapshot_dir())
-    for q in OPEN + UNSEEN:
+    for q in OPEN + UNSEEN + NEW:
         if q["expect"] == "answer":
             report_id, first, last = re.fullmatch(r"(\S+) p\.(\d+)(?:-(\d+))?", q["page"]).groups()
             first, last = int(first), int(last or first)
@@ -64,3 +68,38 @@ def test_each_kind_of_failure_gets_its_reason():
     assert outcome(q, page, answer("insufficient_evidence")) == ("wrong", "refused")
     assert outcome({"expect": "insufficient", "facts": []}, page, answer("answered", "57%")) == ("wrong", "should refuse")
     assert outcome({"expect": "insufficient", "facts": []}, page, answer("insufficient_evidence")) == ("right", "")
+
+
+def test_100_new_questions_are_about_other_pages():
+    assert len(NEW) == len({q["id"] for q in NEW}) == len({q["question"].lower() for q in NEW}) == 100
+    assert not {q["page"] for q in NEW} & {q["page"] for q in OPEN + UNSEEN}
+    assert not {q["question"].lower() for q in NEW} & {q["question"].lower() for q in OPEN + UNSEEN}
+
+
+def test_no_training_question_is_about_a_page_of_the_tests():
+    snap = Snapshot(snapshot_dir())
+    chunks = training.passages(snap)
+    left_out = training.test_pages()
+    assert len(chunks) == len({c.chunk_id for c in chunks}) > 2500
+    assert not {(training.study_of(c.report_id), c.page) for c in chunks} & left_out
+    if training.OUT.exists():
+        written = {json.loads(line)["chunk_id"] for line in training.OUT.read_text(encoding="utf-8").splitlines()}
+        assert not {(training.study_of(snap.by_id[i].report_id), snap.by_id[i].page) for i in written} & left_out
+
+
+def test_only_usable_training_questions_are_kept():
+    snap = Snapshot(snapshot_dir())
+    chunks = training.passages(snap)[:2]
+
+    class Writer:
+        def chat_json(self, system, user, schema):
+            assert schema["required"] == ["P1", "P2"] and "[P2] From:" in user
+            return {"P1": {"useful": True, "english": "Which films do young people watch in theatres?",
+                           "hinglish": "What does the report say about young people?",
+                           "hindi": "युवा लोग सिनेमाघर में कौन सी फिल्में देखते हैं?"},
+                    "P2": {"useful": False, "english": "Who wrote this?", "hinglish": "", "hindi": ""}}
+
+    first, second = training.write_questions(Writer(), snap, chunks)
+    assert first == {"chunk_id": chunks[0].chunk_id, "questions": {
+        "en": "Which films do young people watch in theatres?", "hi": "युवा लोग सिनेमाघर में कौन सी फिल्में देखते हैं?"}}
+    assert second["questions"] == {}

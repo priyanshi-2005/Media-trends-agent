@@ -2,6 +2,7 @@
 #   open:   the search test (eval/search_questions.yaml), the 16 questions of eval/questions.yaml asked
 #           twice, and the 70 open questions of eval/test_questions.yaml
 #   unseen: only the 30 unseen questions of eval/test_questions.yaml, for the final score
+#   training questions: no test. Writes the questions that the search model is fine-tuned with
 name: evaluate
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ on:
       test:
         description: "Which test"
         type: choice
-        options: [open, unseen]
+        options: [open, unseen, training questions]
         default: open
 permissions:
   contents: write
@@ -29,7 +30,12 @@ jobs:
         if: inputs.test == 'open'
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      - run: python scripts/write_training_questions.py
+        if: inputs.test == 'training questions'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       - run: python scripts/run_test.py "$TEST"
+        if: inputs.test != 'training questions'
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TEST: ${{ inputs.test }}
@@ -38,6 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add eval
-          git commit -m "Evaluation results" || echo "No changes"
+          git add eval data
+          git commit -m "Results of: ${{ inputs.test }}" || echo "No changes"
           git push

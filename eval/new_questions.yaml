@@ -1,0 +1,1005 @@
+# 100 more questions, written before the search model was fine-tuned and kept apart from the training.
+# They measure whether fine-tuning helps: the old and the new search model are compared on them.
+# The pages were drawn at random from the library. Pages of eval/test_questions.yaml were left out.
+# The fields are the same as in eval/test_questions.yaml. No training question comes from a page named here.
+
+- id: n001
+  split: new
+  language: en
+  user_type: agency
+  question: "How many Indian homes had an internet-connected TV by the end of 2023?"
+  expect: answer
+  accept: [groupm-tv-2024, ficci-ey-2024]
+  page: "groupm-tv-2024 p.14"
+  answer: "35 million households."
+  facts: ["35"]
+- id: n002
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Micro drama dekhne wale kitne percent log paise dene ka faisla karne wale stage tak pahunchte hain?"
+  expect: answer
+  accept: [ormax-micro-dramas-full]
+  page: "ormax-micro-dramas-full p.46"
+  answer: "18% are high-intent viewers; 39% are at the first, low-effort stage."
+  facts: ["18%"]
+- id: n003
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Were fewer Indian web shows and OTT films released in 2024 than in 2023?"
+  expect: answer
+  accept: [ormax-art-streaming-slowdown-2024, ormax-supply-2024]
+  page: "ormax-art-streaming-slowdown-2024 p.1"
+  answer: "Yes: 206 in January to August 2024, on course for 309, which is 19% fewer than the 383 of 2023."
+  facts: ["19%|309|206"]
+- id: n004
+  split: new
+  language: hing
+  user_type: agency
+  question: "2023 mein Punjabi filmon ki kamai kitni badhi?"
+  expect: answer
+  accept: [ormax-bo-2023-full]
+  page: "ormax-bo-2023-full p.8"
+  answer: "60%, from ₹147 crore to ₹235 crore."
+  facts: ["60%|60 percent|235"]
+- id: n005
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many Indian reality or non-fiction shows on OTT got more than 5 million viewers in 2023?"
+  expect: answer
+  accept: [ormax-art-reality-on-ott, deloitte-mpa-economic-impact]
+  page: "ormax-art-reality-on-ott p.1"
+  answer: "13."
+  facts: ["13"]
+- id: n006
+  split: new
+  language: hi
+  user_type: agency
+  question: "2025 में छोटे कारोबारियों ने डिजिटल विज्ञापन पर कितना ज़्यादा खर्च किया?"
+  expect: answer
+  accept: [ficci-ey-2026]
+  page: "ficci-ey-2026 p.236"
+  answer: "SME and long-tail advertising grew 30%."
+  facts: ["30%"]
+- id: n007
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Jab writer director ke saath milkar script likhta hai, kya use barabar ka credit milta hai?"
+  expect: answer
+  accept: [ormax-right-draft-2026-full]
+  page: "ormax-right-draft-2026-full p.32"
+  answer: "Mostly no: more than half (31% + 23%) disagree that they get equal and fair credit."
+  facts: ["50%|54%|half|aadhe|31%"]
+- id: n008
+  split: new
+  language: hi
+  user_type: agency
+  question: "टीवी उद्योग की कमाई 2018 से 2025 के बीच कितनी घटी?"
+  expect: answer
+  accept: [mib-stat-handbook-2025]
+  page: "mib-stat-handbook-2025 p.106"
+  answer: "From ₹740 billion in 2018 to ₹617 billion in 2025."
+  facts: ["617", "740"]
+- id: n009
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Why do people love Chennai Express more today than when it came out?"
+  expect: answer
+  accept: [ormax-art-chennai-express]
+  page: "ormax-art-chennai-express p.1"
+  answer: "Its last hour, where the love story comes alive, is emotional and rooted in culture, and it blends Rohit Shetty's style with SRK as a romantic hero."
+  facts: ["love story|romantic|emotional"]
+- id: n010
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which recent Hindi hits did well without a big star?"
+  expect: answer
+  accept: [ormax-bo-long-tail]
+  page: "ormax-bo-long-tail p.1"
+  answer: "12th Fail, Zara Hatke Zara Bachke, Munjya, and in 2025 films such as Saiyaara and Mahavatar Narsimha."
+  facts: ["12th fail|saiyaara|munjya"]
+- id: n011
+  split: new
+  language: hing
+  user_type: agency
+  question: "2023 mein India ke kitne logon ne esports mein hissa liya?"
+  expect: answer
+  accept: [ficci-ey-2024]
+  page: "ficci-ey-2024 p.119"
+  answer: "1.8 million."
+  facts: ["1.8 million|18 lakh"]
+- id: n012
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many new Hindi shows and films did OTT platforms launch between April 2020 and March 2023?"
+  expect: answer
+  accept: [ormax-art-buzz-barrier]
+  page: "ormax-art-buzz-barrier p.1"
+  answer: "565, or almost 16 a month."
+  facts: ["565"]
+- id: n013
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How much do action and thrills matter for liking a Hindi web series?"
+  expect: answer
+  accept: [ormax-drivers-streaming]
+  page: "ormax-drivers-streaming p.41"
+  answer: "Adrenaline counts for 6%."
+  facts: ["6%"]
+- id: n014
+  split: new
+  language: hing
+  user_type: agency
+  question: "Cinema halls mein bheed wapas laane ke liye China ki sarkar ne kya kiya?"
+  expect: answer
+  accept: [ey-film-exhibition-2025]
+  page: "ey-film-exhibition-2025 p.18"
+  answer: "A national campaign of 1 billion yuan with ticket discounts, coupons and offers, and it waived the cultural construction fee in 2020."
+  facts: ["1 billion|discount|coupon|waive"]
+- id: n015
+  split: new
+  language: en
+  user_type: agency
+  question: "Among older viewers who mainly use free OTT for catch-up TV, how many care about web series?"
+  expect: answer
+  accept: [ormax-avod-segments-full]
+  page: "ormax-avod-segments-full p.7"
+  answer: "Only 22% of the TV Traditionalists."
+  facts: ["22%"]
+- id: n016
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Kya 2022 mein India ka box office pandemic se pehle jaisa ho gaya tha?"
+  expect: answer
+  accept: [ormax-bo-10k-2022, ormax-art-size-matters-2023, ormax-bo-h1-2023, ormax-groupm-bo-2022-full, ormax-bo-12k-2023]
+  page: "ormax-bo-10k-2022 p.1"
+  answer: "Almost: ₹10,637 crore, just behind 2019."
+  facts: ["10,637"]
+- id: n017
+  split: new
+  language: hi
+  user_type: agency
+  question: "सिनेमाघरों में आई हिंदी फिल्में बाद में सबसे ज़्यादा किस ओटीटी पर मिलती हैं?"
+  expect: answer
+  accept: [ormax-art-film-streaming-rights-2022-24, ormax-art-film-streaming-rights-2025]
+  page: "ormax-art-film-streaming-rights-2022-24 p.1"
+  answer: "Netflix, whose share rose from 30% to 50%."
+  facts: ["netflix|नेटफ्लिक्स|नेटफ़्लिक्स"]
+- id: n018
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many people watched the fifth season of the Hanuman animated series?"
+  expect: answer
+  accept: [ficci-ey-2025, mib-ey-studio-india]
+  page: "ficci-ey-2025 p.148"
+  answer: "9.4 million."
+  facts: ["9.4 million"]
+- id: n019
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "2023 में भारत में सबसे ज़्यादा कमाने वाली चार फिल्में कौन सी थीं?"
+  expect: answer
+  accept: [ormax-bo-12k-2023, ficci-ey-2024, ormax-bo-2023-full]
+  page: "ormax-bo-12k-2023 p.1"
+  answer: "Jawan, Animal, Pathaan and Gadar 2."
+  facts: ["jawan|जवान", "gadar|गदर|ग़दर"]
+- id: n020
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What should a Hindi film have so that the whole family comes to the theatre?"
+  expect: answer
+  accept: [ormax-accompaniment-2024]
+  page: "ormax-accompaniment-2024 p.16"
+  answer: "A clean film without abuses or sexual scenes, that is optimistic and inspiring, with earnest characters."
+  facts: ["clean|sexual|family-friendly", "inspiring|optimistic|happy"]
+- id: n021
+  split: new
+  language: en
+  user_type: agency
+  question: "What kind of content makes people buy or renew an OTT subscription?"
+  expect: answer
+  accept: [ormax-art-potency]
+  page: "ormax-art-potency p.1"
+  answer: "Theatrical films and web originals that belong to a franchise."
+  facts: ["theatrical", "franchise"]
+- id: n022
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "2024 mein Hindi filmon ke tickets kitne kam bike?"
+  expect: answer
+  accept: [ormax-bo-2024]
+  page: "ormax-bo-2024 p.17"
+  answer: "16% fewer, 23 crore footfalls."
+  facts: ["16%"]
+- id: n023
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How much of the Hindi box office of 2023 came from sequels and other franchise films?"
+  expect: answer
+  accept: [ormax-franchise-power-list, ormax-art-horror-potential]
+  page: "ormax-franchise-power-list p.1"
+  answer: "45%, against 17% in 2019 and 31% in 2022."
+  facts: ["45%"]
+- id: n024
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "भारत की बड़ी मीडिया कंपनियों में ऊंचे पदों पर कितनी महिलाएं हैं?"
+  expect: answer
+  accept: [ormax-owomaniya-2025]
+  page: "ormax-owomaniya-2025 p.1"
+  answer: "18% in the top 25 companies."
+  facts: ["18%"]
+- id: n025
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Purani Hindi filmein OTT par zyada kaun dekhta hai, young log ya bade log?"
+  expect: answer
+  accept: [ultra-old-hindi-films-2025]
+  page: "ultra-old-hindi-films-2025 p.1"
+  answer: "Young people: about 70% of the viewing is by people under 44, led by 18 to 24."
+  facts: ["70%|18 to 24|18-24|18 se 24"]
+- id: n026
+  split: new
+  language: en
+  user_type: agency
+  question: "How much did the average movie ticket cost in 2015 and in 2022?"
+  expect: answer
+  accept: [ormax-art-size-matters-2023, ormax-bo-2023-full, ormax-bo-2024, ormax-bo-2025, ormax-groupm-bo-2022-full]
+  page: "ormax-art-size-matters-2023 p.1"
+  answer: "₹92 in 2015 and ₹119 in 2022."
+  facts: ["92", "119"]
+- id: n027
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many cinema halls did India have in 1999?"
+  expect: answer
+  accept: [ficci-ey-2025]
+  page: "ficci-ey-2025 p.39"
+  answer: "12,900."
+  facts: ["12,900"]
+- id: n028
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "2026 ke pehle chhe mahine mein kul box office mein Hindi filmon ka hissa kitna tha?"
+  expect: answer
+  accept: [ormax-bo-h1-2026]
+  page: "ormax-bo-h1-2026 p.1"
+  answer: "44%, up from 39%."
+  facts: ["44%"]
+- id: n029
+  split: new
+  language: hi
+  user_type: agency
+  question: "भारत में कितने लोग म्यूज़िक ऐप के लिए पैसे देते हैं?"
+  expect: answer
+  accept: [ficci-ey-2023]
+  page: "ficci-ey-2023 p.22"
+  answer: "4 to 5 million, expected to reach 8 million by 2025."
+  facts: ["4 to 5 million|4-5 million|4 से 5|40 से 50 लाख"]
+- id: n030
+  split: new
+  language: en
+  user_type: agency
+  question: "How many people sit together in front of one smart TV when they stream a show?"
+  expect: answer
+  accept: [jiostar-ctv-playbook-2025]
+  page: "jiostar-ctv-playbook-2025 p.1"
+  answer: "3.1 people on average; 66% watch with others."
+  facts: ["3.1|66%"]
+- id: n031
+  split: new
+  language: en
+  user_type: agency
+  question: "How quickly is the number of paying OTT users growing in India compared with America and China?"
+  expect: answer
+  accept: [bcg-meta-big-picture]
+  page: "bcg-meta-big-picture p.10"
+  answer: "3 to 4 times faster: 51% a year against 11% and 17%."
+  facts: ["51%|3-4x|3 to 4 times|three to four times"]
+- id: n032
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "2024 ke pehle chhe mahine mein OTT ka sabse zyada dekha gaya reality ya talk show kaunsa tha?"
+  expect: answer
+  accept: [ormax-originals-h1-2024-full, ormax-originals-2024-full]
+  page: "ormax-originals-h1-2024-full p.6"
+  answer: "Bigg Boss OTT S3, 17.8 million viewers."
+  facts: ["bigg boss"]
+- id: n033
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Can a small film without a big event feel still make money in theatres?"
+  expect: answer
+  accept: [ormax-bo-size-matters]
+  page: "ormax-bo-size-matters p.1"
+  answer: "Rarely: only when the audience loves it a lot, like 12th Fail."
+  facts: ["12th fail"]
+- id: n034
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "प्रीतम और पेड्रो सीरीज़ इतनी हिट क्यों हुई?"
+  expect: answer
+  accept: [ormax-art-pritam-pedro]
+  page: "ormax-art-pritam-pedro p.1"
+  answer: "It is simple and accessible and suits family viewing on connected TV; 23 million viewers."
+  facts: ["परिवार|family|फैमिली|सरल|simple|23"]
+- id: n035
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What brings city people to a theatre: the story, the stars or what friends say?"
+  expect: answer
+  accept: [yougov-cinema-going-2023]
+  page: "yougov-cinema-going-2023 p.1"
+  answer: "The story (39%), then friends and family (35%), then the cast (34%)."
+  facts: ["39%", "35%"]
+- id: n036
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Why is it easy to start watching The 50 in the middle of a season?"
+  expect: answer
+  accept: [ormax-art-reality-the-50]
+  page: "ormax-art-reality-the-50 p.1"
+  answer: "It is driven by tasks, not by backstory, so viewers quickly understand the stakes."
+  facts: ["task"]
+- id: n037
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "2023 ki sabse badi filmon ke naam kya hero ke naam par rakhe gaye the?"
+  expect: answer
+  accept: [ormax-art-film-titles]
+  page: "ormax-art-film-titles p.1"
+  answer: "Yes: eight of the top 10 titles name or describe the male lead."
+  facts: ["eight|8|aath"]
+- id: n038
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "महामारी के बाद हिंदी फिल्मों के कितने दर्शकों ने सिनेमाघर जाना छोड़ दिया?"
+  expect: answer
+  accept: [ormax-sizing-cinema-2022]
+  page: "ormax-sizing-cinema-2022 p.1"
+  answer: "15.9 million people, a drop of 22%."
+  facts: ["15.9|22%"]
+- id: n039
+  split: new
+  language: en
+  user_type: agency
+  question: "How many new PVR INOX screens will be built mostly with the mall owner's money?"
+  expect: answer
+  accept: [pvrinox-investor-fy25]
+  page: "pvrinox-investor-fy25 p.22"
+  answer: "101 screens are signed under the capital-light model."
+  facts: ["101"]
+- id: n040
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Audio series sunne wale logon ko kaunsi kahaniyan sabse zyada pasand hain?"
+  expect: answer
+  accept: [pocketfm-audio-drama-2025]
+  page: "pocketfm-audio-drama-2025 p.1"
+  answer: "Drama (40%), then romance (37%) and science fiction and fantasy (37%)."
+  facts: ["40%|drama"]
+- id: n041
+  split: new
+  language: en
+  user_type: story_writer
+  question: "For which language does the box office depend the least on the ten biggest films?"
+  expect: answer
+  accept: [ormax-bo-divide]
+  page: "ormax-bo-divide p.1"
+  answer: "Tamil, where their share fell from 71% to 60% in 2024."
+  facts: ["tamil"]
+- id: n042
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How does Shark Tank India explain business to ordinary viewers?"
+  expect: answer
+  accept: [ormax-art-shark-tank]
+  page: "ormax-art-shark-tank p.1"
+  answer: "It repeats and simplifies business terms, and the sharks speak fluent Hindi."
+  facts: ["repetition|repeat|simplif|explaining business terms"]
+- id: n043
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "83 film box office par kyun nahi chali, kya bhasha wajah thi?"
+  expect: answer
+  accept: [ormax-art-mind-your-language]
+  page: "ormax-art-mind-your-language p.1"
+  answer: "Yes: 42% of its spoken words are in English, which limited its audience."
+  facts: ["42%"]
+- id: n044
+  split: new
+  language: hi
+  user_type: agency
+  question: "गांवों में कितने लोग स्मार्ट टीवी या स्मार्ट स्पीकर पर इंटरनेट चलाते हैं?"
+  expect: answer
+  accept: [iamai-internet-2024]
+  page: "iamai-internet-2024 p.11"
+  answer: "12% in rural India, 24% in urban India (17% overall)."
+  facts: ["12%"]
+- id: n045
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which Hindi horror films are built on folk tales and local beliefs?"
+  expect: answer
+  accept: [ormax-drivers-horror]
+  page: "ormax-drivers-horror p.8"
+  answer: "Tumbbad, Munjya and Stree 2."
+  facts: ["munjya", "stree 2|tumbbad|tummbad"]
+- id: n046
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "2022 में बड़ी बॉलीवुड फिल्में क्यों फ्लॉप हुईं, लोग क्या कहते हैं?"
+  expect: answer
+  accept: [yougov-why-theatre-2022]
+  page: "yougov-why-theatre-2022 p.1"
+  answer: "No original script (49%), poor casting or nepotism (41%), overpriced tickets (31%)."
+  facts: ["49%"]
+- id: n047
+  split: new
+  language: en
+  user_type: agency
+  question: "How bad were the pandemic years for Bengali films in theatres?"
+  expect: answer
+  accept: [ormax-bo-2020-21-full]
+  page: "ormax-bo-2020-21-full p.36"
+  answer: "The box office fell to ₹17 to 18 crore in 2020 and 2021, from ₹60 crore or more."
+  facts: ["17|18|negligible"]
+- id: n048
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which web series had the most viewers in the first half of 2025?"
+  expect: answer
+  accept: [ormax-top50-h1-2025-full, ormax-art-criminal-justice, ormax-top50-2025-full]
+  page: "ormax-top50-h1-2025-full p.3"
+  answer: "Criminal Justice: A Family Matter, 27.7 million."
+  facts: ["criminal justice"]
+- id: n049
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Bade shehron ke Hindi OTT viewers ko kis tarah ka content sabse zyada pasand hai?"
+  expect: answer
+  accept: [ormax-svod-segments-full]
+  page: "ormax-svod-segments-full p.5"
+  answer: "The Hindi-Streaming Mods like comedy, suspense thrillers, college stories, crime and social themes."
+  facts: ["comedy|suspense|crime"]
+- id: n050
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What was the most watched Telugu show on OTT in 2024?"
+  expect: answer
+  accept: [ormax-originals-2024-full]
+  page: "ormax-originals-2024-full p.9"
+  answer: "Save The Tigers S2, 5.0 million viewers."
+  facts: ["save the tigers"]
+- id: n051
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Sunny Deol was no longer a big star, so why did Gadar 2 open so well?"
+  expect: answer
+  accept: [ormax-art-tara-singh]
+  page: "ormax-art-tara-singh p.1"
+  answer: "The film and its hero Tara Singh stayed alive in popular culture for 22 years, for social, cultural and media reasons."
+  facts: ["tara singh|legend|franchise"]
+- id: n052
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Friday Night Plan film Netflix par kitni baar dekhi gayi thi?"
+  expect: answer
+  accept: [netflix-watched-h2-2023]
+  page: "netflix-watched-h2-2023 p.2"
+  answer: "3.4 million views in July to December 2023."
+  facts: ["3.4 million"]
+- id: n053
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "एनिमल फिल्म के ट्रेलर से कितना फायदा हुआ?"
+  expect: answer
+  accept: [ormax-art-trailer-impact]
+  page: "ormax-art-trailer-impact p.1"
+  answer: "It raised the film's appeal by 22%."
+  facts: ["22%"]
+- id: n054
+  split: new
+  language: en
+  user_type: agency
+  question: "How full are Indian cinema halls in most weeks of the year?"
+  expect: answer
+  accept: [ormax-cinema-luxury]
+  page: "ormax-cinema-luxury p.1"
+  answer: "Less than 15% occupancy for at least 40 weeks a year."
+  facts: ["15%"]
+- id: n055
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many writers have been discriminated against at work, and for what?"
+  expect: answer
+  accept: [ormax-right-draft-2023-full]
+  page: "ormax-right-draft-2023-full p.28"
+  answer: "37%, mostly because of gender or sexuality, then region or language."
+  facts: ["37%", "gender"]
+- id: n056
+  split: new
+  language: en
+  user_type: agency
+  question: "What share of Indians watched videos online in 2023?"
+  expect: answer
+  accept: [ormax-just-short-500m, ormax-ott-2023, ormax-avod-rise]
+  page: "ormax-just-short-500m p.1"
+  answer: "34% of the population, 481.1 million people."
+  facts: ["34%"]
+- id: n057
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Pandemic ke baad sheher ke kitne log cinema hall kam jaane lage?"
+  expect: answer
+  accept: [yougov-cinema-frequency-2022]
+  page: "yougov-cinema-frequency-2022 p.1"
+  answer: "69%."
+  facts: ["69%"]
+- id: n058
+  split: new
+  language: hi
+  user_type: agency
+  question: "2022 में कितने लोगों के पास पेड ओटीटी था?"
+  expect: answer
+  accept: [ormax-ott-growth-2022, deloitte-mpa-economic-impact]
+  page: "ormax-ott-growth-2022 p.1"
+  answer: "130.2 million, 30.7% of the OTT audience."
+  facts: ["130.2|30.7%"]
+- id: n059
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which Hindi show did viewers like the most in 2022?"
+  expect: answer
+  accept: [ormax-originals-2022-full]
+  page: "ormax-originals-2022-full p.16"
+  answer: "Panchayat S2, with a score of 75."
+  facts: ["panchayat"]
+- id: n060
+  split: new
+  language: hing
+  user_type: agency
+  question: "Kitne log online video sirf mobile par dekhte hain?"
+  expect: answer
+  accept: [ormax-avod-rise]
+  page: "ormax-avod-rise p.1"
+  answer: "81% of the OTT audience use only a smartphone."
+  facts: ["81%"]
+- id: n061
+  split: new
+  language: en
+  user_type: story_writer
+  question: "In early 2022, how much of the Hindi box office came from dubbed South Indian films?"
+  expect: answer
+  accept: [ormax-groupm-bo-jan-apr-2022-full]
+  page: "ormax-groupm-bo-jan-apr-2022-full p.5"
+  answer: "Almost 60%, mainly K.G.F: Chapter 2 and RRR."
+  facts: ["60%"]
+- id: n062
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which foreign film or show did Indians like the most in early 2023?"
+  expect: answer
+  accept: [ormax-originals-h1-2023-full]
+  page: "ormax-originals-h1-2023-full p.17"
+  answer: "Extraction 2, with a score of 75."
+  facts: ["extraction 2"]
+- id: n063
+  split: new
+  language: hi
+  user_type: agency
+  question: "2025 में भारत में कितने लोग स्मार्ट टीवी पर वीडियो स्ट्रीम करते थे?"
+  expect: answer
+  accept: [ormax-ott-2025, deloitte-tmt-2026, ormax-ctv-growth, ormax-ctv-micro-spectrum, ormax-ott-2026]
+  page: "ormax-ott-2025 p.1"
+  answer: "129.2 million, 85% more than in 2024."
+  facts: ["129.2"]
+- id: n064
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Dhurandhar ko theatre aur Netflix milakar kitne logon ne dekha?"
+  expect: answer
+  accept: [ormax-dhurandhar-venn]
+  page: "ormax-dhurandhar-venn p.1"
+  answer: "Fewer than 43 million different people, under 3% of India."
+  facts: ["43 million|43 mn|4.3 crore"]
+- id: n065
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What pushes people in India to go out for a film?"
+  expect: answer
+  accept: [ormax-cinema-habit]
+  page: "ormax-cinema-habit p.1"
+  answer: "Outside triggers, mainly big event releases, festivals and holidays, also trailers and word of mouth."
+  facts: ["festival|holiday|event"]
+- id: n066
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Who gets more screen time in Indian TV serials, women or men?"
+  expect: answer
+  accept: [gdi-reflecting-india-tv]
+  page: "gdi-reflecting-india-tv p.12"
+  answer: "Women: 55.8% against 44.2%."
+  facts: ["55.8%"]
+- id: n067
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "South ke directors ki kaunsi Hindi filmein 2023 mein sabse badi hit thi?"
+  expect: answer
+  accept: [ormax-art-cultural-crossover]
+  page: "ormax-art-cultural-crossover p.1"
+  answer: "Jawan (Atlee) and Animal (Sandeep Reddy Vanga)."
+  facts: ["jawan", "animal"]
+- id: n068
+  split: new
+  language: en
+  user_type: agency
+  question: "How much more would be invested in online shows and films if piracy were controlled?"
+  expect: answer
+  accept: [mpa-piracy-2024]
+  page: "mpa-piracy-2024 p.27"
+  answer: "US$0.5 billion more, taking the total to US$3.8 billion by 2029."
+  facts: ["0.5|500 million"]
+- id: n069
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "क्या हिंदी फिल्मों के दर्शकों को बॉलीवुड में भाई-भतीजावाद से दिक्कत है?"
+  expect: answer
+  accept: [ormax-art-nepotism-image]
+  page: "ormax-art-nepotism-image p.1"
+  answer: "65% of the Hindi film audience see it as a problem or a fact in Bollywood."
+  facts: ["65%"]
+- id: n070
+  split: new
+  language: en
+  user_type: agency
+  question: "Which kind of business spends the most on hoardings and billboards?"
+  expect: answer
+  accept: [ficci-ey-2024]
+  page: "ficci-ey-2024 p.158"
+  answer: "Real estate and construction, 19%."
+  facts: ["real estate"]
+- id: n071
+  split: new
+  language: hing
+  user_type: agency
+  question: "India mein kitne influencers hain?"
+  expect: answer
+  accept: [pwc-outlook-india-2025]
+  page: "pwc-outlook-india-2025 p.11"
+  answer: "Over 4 million."
+  facts: ["4 million|40 lakh"]
+- id: n072
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Are heroines in web series written differently from heroines in films?"
+  expect: answer
+  accept: [ormax-art-women-beyond-good-looks]
+  page: "ormax-art-women-beyond-good-looks p.1"
+  answer: "Yes: in streaming the focus is less on looks and glamour and more on inner qualities."
+  facts: ["looks|glamour|glamorised", "intrinsic|personality|traits|inner"]
+- id: n073
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What share of the audience thinks Hindi films are better than South films?"
+  expect: answer
+  accept: [ormax-south-threat]
+  page: "ormax-south-threat p.1"
+  answer: "Only 11%; 46% say South films are better."
+  facts: ["11%"]
+- id: n074
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "2023 ke pehle chhe mahine mein Pathaan ka box office mein kitna hissa tha?"
+  expect: answer
+  accept: [ormax-bo-h1-2023]
+  page: "ormax-bo-h1-2023 p.1"
+  answer: "Over 13%."
+  facts: ["13%"]
+- id: n075
+  split: new
+  language: en
+  user_type: agency
+  question: "Where does most of the money for online ads go?"
+  expect: answer
+  accept: [ficci-ey-2026]
+  page: "ficci-ey-2026 p.43"
+  answer: "Search and social media, 64% of digital ad revenue."
+  facts: ["64%"]
+- id: n076
+  split: new
+  language: hi
+  user_type: agency
+  question: "स्मार्ट टीवी पर वीडियो देखने वाले कितने लोग सिर्फ़ मुफ्त कंटेंट देखते हैं?"
+  expect: answer
+  accept: [ormax-ctv-growth]
+  page: "ormax-ctv-growth p.1"
+  answer: "67%."
+  facts: ["67%"]
+- id: n077
+  split: new
+  language: en
+  user_type: agency
+  question: "How many Indians watch neither TV nor online video?"
+  expect: answer
+  accept: [ormax-ott-linear-venn]
+  page: "ormax-ott-linear-venn p.1"
+  answer: "565 million."
+  facts: ["565"]
+- id: n078
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Farzi ka doosra season kab aayega?"
+  expect: answer
+  accept: [ormax-art-beyond-franchises]
+  page: "ormax-art-beyond-franchises p.1"
+  answer: "It is expected in 2027, four years after the first."
+  facts: ["2027"]
+- id: n079
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Did people who rarely go to the cinema turn up for The Kashmir Files?"
+  expect: answer
+  accept: [ormax-art-kashmir-files]
+  page: "ormax-art-kashmir-files p.1"
+  answer: "Yes: 61% of its audience was not regular cinema-goers."
+  facts: ["61%"]
+- id: n080
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "2024 की पहली छमाही में मलयालम फिल्मों का बॉक्स ऑफिस में कितना हिस्सा था?"
+  expect: answer
+  accept: [ormax-bo-h1-2024]
+  page: "ormax-bo-h1-2024 p.1"
+  answer: "15%, three times the 5% of a year before."
+  facts: ["15%"]
+- id: n081
+  split: new
+  language: en
+  user_type: agency
+  question: "Are theatres earning more because more people come or because tickets cost more?"
+  expect: answer
+  accept: [ormax-bo-2025]
+  page: "ormax-bo-2025 p.11"
+  answer: "Because tickets cost more: footfalls fell 6% in 2025."
+  facts: ["6%|ticket price|atp"]
+- id: n082
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Jewel Thief film ko OTT par kitne logon ne dekha?"
+  expect: answer
+  accept: [ormax-top50-2025-full]
+  page: "ormax-top50-2025-full p.16"
+  answer: "13.1 million."
+  facts: ["13.1"]
+- id: n083
+  split: new
+  language: hi
+  user_type: agency
+  question: "इंटरनेट पर लोग सबसे ज़्यादा क्या करते हैं?"
+  expect: answer
+  accept: [iamai-internet-2023]
+  page: "iamai-internet-2023 p.6"
+  answer: "OTT, audio and video: 86% or 707 million people."
+  facts: ["86%|707"]
+- id: n084
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Has a test screening ever changed the casting of a Hindi film?"
+  expect: answer
+  accept: [ormax-art-testing-mulk]
+  page: "ormax-art-testing-mulk p.1"
+  answer: "Yes: Mulk, where Kumud Mishra was brought in as the judge after audience feedback."
+  facts: ["kumud mishra|mulk"]
+- id: n085
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Why did an animated film about a Hindu god become a blockbuster in 2025?"
+  expect: answer
+  accept: [ormax-art-mahavatar-narsimha]
+  page: "ormax-art-mahavatar-narsimha p.1"
+  answer: "Mahavatar Narsimha used mythology, faith and shared identity and reached adults and families, not only children."
+  facts: ["mytholog|faith|cultural"]
+- id: n086
+  split: new
+  language: en
+  user_type: agency
+  question: "How much of the YouTube viewing on TV sets is long videos?"
+  expect: answer
+  accept: [ficci-ey-2026]
+  page: "ficci-ey-2026 p.61"
+  answer: "Content of 21 minutes or longer is over 50% of the watch time."
+  facts: ["50%|half"]
+- id: n087
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Kitne writers ko lagta hai ki unhe sahi paisa nahi milta?"
+  expect: answer
+  accept: [ormax-right-draft-2026]
+  page: "ormax-right-draft-2026 p.1"
+  answer: "74%, up from 63% in 2023."
+  facts: ["74%"]
+- id: n088
+  split: new
+  language: hi
+  user_type: agency
+  question: "2026 की पहली तिमाही में पीवीआर आइनॉक्स ने किराये पर कितना खर्च किया?"
+  expect: answer
+  accept: [pvrinox-investor-q1-fy27]
+  page: "pvrinox-investor-q1-fy27 p.16"
+  answer: "₹3,406 million in Q1 FY27, 7.4% more than a year before."
+  facts: ["3,406|340.6"]
+- id: n089
+  split: new
+  language: en
+  user_type: story_writer
+  question: "How many people in Indian cities regularly watch Hindi films in theatres, going by the 2023 study?"
+  expect: answer
+  accept: [ormax-cine-sense-2023]
+  page: "ormax-cine-sense-2023 p.1"
+  answer: "21.6 million who watched three or more in 2022."
+  facts: ["21.6"]
+- id: n090
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What makes the policeman Hathi Ram in Paatal Lok so likeable?"
+  expect: answer
+  accept: [ormax-art-hathi-ram]
+  page: "ormax-art-hathi-ram p.1"
+  answer: "His honesty and integrity: he does not seek power, revenge or personal gain."
+  facts: ["integrity|honest"]
+- id: n091
+  split: new
+  language: hing
+  user_type: story_writer
+  question: "Aaj ke angry young man aur Amitabh ke zamane wale mein kya common hai?"
+  expect: answer
+  accept: [ormax-art-angry-young-man]
+  page: "ormax-art-angry-young-man p.1"
+  answer: "They break the law with a legitimate emotional reason, such as love for the mother, and the audience accepts it."
+  facts: ["mother|maa|emotion|law|kanoon"]
+- id: n092
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Into how many types are regular Hindi theatregoers divided in 2026, and how many people are they?"
+  expect: answer
+  accept: [ormax-tobar-2026-types, ormax-tobar-2026]
+  page: "ormax-tobar-2026-types p.1"
+  answer: "Five types, 28.5 million people."
+  facts: ["28.5"]
+- id: n093
+  split: new
+  language: hi
+  user_type: story_writer
+  question: "नेटफ्लिक्स पर 2024 की पहली छमाही में मेरी क्रिसमस कितनी बार देखी गई?"
+  expect: answer
+  accept: [netflix-watched-h1-2024]
+  page: "netflix-watched-h1-2024 p.2"
+  answer: "4.0 million views."
+  facts: ["4 million|4.0|40 लाख"]
+- id: n094
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which Indian film won the Grand Prix at Cannes in 2024?"
+  expect: answer
+  accept: [deloitte-mpa-economic-impact]
+  page: "deloitte-mpa-economic-impact p.17"
+  answer: "All We Imagine as Light."
+  facts: ["all we imagine"]
+- id: n095
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Which films gave audiences the biggest adrenaline rush in theatres?"
+  expect: answer
+  accept: [ormax-drivers-theatrical]
+  page: "ormax-drivers-theatrical p.17"
+  answer: "K.G.F: Chapter 2 (96), Pushpa: The Rise (89) and Sooryavanshi (83)."
+  facts: ["k.g.f|kgf", "pushpa"]
+- id: n096
+  split: new
+  language: en
+  user_type: agency
+  question: "How many OTT platforms has the government got on its list?"
+  expect: answer
+  accept: [mib-stat-handbook-2024]
+  page: "mib-stat-handbook-2024 p.144"
+  answer: "69."
+  facts: ["69"]
+- id: n097
+  split: new
+  language: hing
+  user_type: agency
+  question: "Micro drama dekhne walon mein se kitne free wale OTT audience hain?"
+  expect: answer
+  accept: [ormax-ctv-micro-spectrum]
+  page: "ormax-ctv-micro-spectrum p.1"
+  answer: "75%."
+  facts: ["75%"]
+- id: n098
+  split: new
+  language: en
+  user_type: story_writer
+  question: "Do TV viewers still like to try new shows?"
+  expect: answer
+  accept: [ormax-art-inertia-tv]
+  page: "ormax-art-inertia-tv p.1"
+  answer: "No: they flip channels less and stay with long-running shows; the wish to try new content is at an all-time low."
+  facts: ["all-time low|long-running|flipping|less"]
+- id: n099
+  split: new
+  language: en
+  user_type: story_writer
+  question: "What was the most talked-about foreign series in India in early 2022?"
+  expect: answer
+  accept: [ormax-originals-h1-2022-full]
+  page: "ormax-originals-h1-2022-full p.13"
+  answer: "Stranger Things S4."
+  facts: ["stranger things"]
+- id: n100
+  split: new
+  language: hi
+  user_type: agency
+  question: "शहरों में पैसे देकर ओटीटी देखने वाले लोग कितने हैं और कितने तरह के हैं?"
+  expect: answer
+  accept: [ormax-svod-segments]
+  page: "ormax-svod-segments p.1"
+  answer: "66.1 million adults in cities in 2022, in five groups."
+  facts: ["66.1"]
