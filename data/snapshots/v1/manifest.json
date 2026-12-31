@@ -150,14 +150,18 @@
   "pwc-outlook-india-2026"
  ],
  "embeddings": {
-  "model": "priyanshi-ag2012/multilingual-e5-small-hindi-media",
-  "revision": "839ce5b0477a320c92fe9195b56d934991935e69",
-  "file": "model.onnx",
-  "sha256": "b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535",
-  "dimensions": 384,
+  "model": "intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3 + 839ce5b0477a320c92fe9195b56d934991935e69",
+  "file": "onnx/model_qint8_avx512_vnni.onnx + model.onnx",
+  "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88 + b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535",
+  "weights": [
+   0.85,
+   0.15
+  ],
+  "dimensions": 768,
   "pieces": 10388,
-  "embeddings.npy": "ec10ef0db317086e5d900b43090bc15400ffd64d460d2a83d13689a1e554527f",
-  "pieces.npy": "512b0aea37cee2473379cf9874272c3076bc2960d46d8609779b37362a3d6aed",
+  "embeddings.npy": "2995c6dfd2b47880e9f0cdd341655649312bd147aebf6107eca25ac053a54a1a",
+  "pieces.npy": "a5870152eaba4e7ba2cfb4d91da0d734db76a6ef3c556504bc31298201ec3673",
   "piece_rows.npy": "e102d7e0ddd7ffece299d67a64165f8c672ac396840c68bc833f4d39fec80a40"
  },
  "hashes": {

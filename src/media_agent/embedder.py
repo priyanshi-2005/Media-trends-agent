@@ -1,9 +1,10 @@
-"""Meaning search that runs inside the app: an open-source multilingual embedding model.
+"""Meaning search that runs inside the app: two open-source multilingual embedding models.
 
-The model is an ONNX file from Hugging Face. It runs on the CPU with onnxruntime, so it
-needs no API key, costs nothing per question and keeps working when an online service is down.
+The models are ONNX files from Hugging Face: multilingual-e5-small, and the same model after
+fine-tuning on questions about this library. They run on the CPU with onnxruntime, so they
+need no API key, cost nothing per question and keep working when an online service is down.
 
-Everything that identifies the model (repository, exact revision, file hashes) is pinned in
+Everything that identifies the models (repository, exact revision, file hashes) is pinned in
 config/settings.yaml. The files are checked against those hashes after download, so every
 install uses exactly the same model.
 """
@@ -26,41 +27,32 @@ def _file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-class LocalEmbedder:
-    """Turns text into vectors. Load once per process, then call embed()."""
+def _download(repo: str, file: str, revision: str, sha256: str) -> Path:
+    from huggingface_hub import hf_hub_download
 
-    def __init__(self, cfg: dict | None = None):
+    path = Path(hf_hub_download(repo, file, revision=revision))
+    if _file_sha256(path) != sha256:
+        raise RuntimeError(f"{file} from {repo} does not match the pinned hash")
+    return path
+
+
+class _Model:
+    """One embedding model. cfg is the embedding part of the settings, model one entry of its models."""
+
+    def __init__(self, cfg: dict, model: dict, tokenizer):
         import onnxruntime as ort
-        from huggingface_hub import hf_hub_download
-        from tokenizers import Tokenizer
 
-        self.cfg = cfg or settings()["embedding"]
-        c = self.cfg
-        paths = {}
-        for role in ("model_file", "tokenizer_file"):
-            where = "tokenizer_" if role == "tokenizer_file" and "tokenizer_repo" in c else ""
-            repo = c[where + "repo"]
-            p = Path(hf_hub_download(repo, c[role], revision=c[where + "revision"]))
-            want = c[role.replace("_file", "_sha256")]
-            if _file_sha256(p) != want:
-                raise RuntimeError(f"{c[role]} from {repo} does not match the pinned hash")
-            paths[role] = p
-
+        self.cfg = c = cfg
+        self.tokenizer = tokenizer
+        model_file = _download(model["repo"], model["model_file"], model["revision"], model["model_sha256"])
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = c.get("threads", 2)
         opts.inter_op_num_threads = 1
         # int8 models can lose precision on x86 processors without VNNI; this keeps results the same
         opts.add_session_config_entry("session.x64quantprecision", "1")
-        self.session = ort.InferenceSession(str(paths["model_file"]), opts, providers=["CPUExecutionProvider"])
+        self.session = ort.InferenceSession(str(model_file), opts, providers=["CPUExecutionProvider"])
         self.inputs = {i.name for i in self.session.get_inputs()}
-        self.tokenizer = Tokenizer.from_file(str(paths["tokenizer_file"]))
-        self.tokenizer.enable_truncation(c.get("max_tokens", 512))
         self._lock = threading.Lock()
-
-    @property
-    def id(self) -> dict:
-        """What the snapshot manifest and the run fingerprint record about this model."""
-        return model_id(self.cfg)
 
     def embed(self, texts: list[str], input_type: str) -> np.ndarray:
         """input_type is "query" for questions and "passage" for report text. Returns unit vectors."""
@@ -95,10 +87,44 @@ class LocalEmbedder:
         return vec.astype(np.float32)
 
 
+class LocalEmbedder:
+    """Turns text into vectors with all models of the settings. Load once per process, then call embed().
+
+    The vectors of the models stand side by side in one long vector, each multiplied by the square root of
+    its weight. So the dot product of two long vectors is the weighted average of the models' similarities."""
+
+    def __init__(self, cfg: dict | None = None):
+        self.cfg = c = cfg or settings()["embedding"]
+        tokenizer = self._tokenizer(c)       # the models share it, which saves about 250 MB of memory
+        self.models = [_Model(c, m, tokenizer) for m in c["models"]]
+
+    @staticmethod
+    def _tokenizer(c: dict):
+        from tokenizers import Tokenizer
+
+        tokenizer = Tokenizer.from_file(str(_download(
+            c["tokenizer_repo"], c["tokenizer_file"], c["tokenizer_revision"], c["tokenizer_sha256"])))
+        tokenizer.enable_truncation(c.get("max_tokens", 512))
+        return tokenizer
+
+    @property
+    def id(self) -> dict:
+        """What the snapshot manifest and the run fingerprint record about the models."""
+        return model_id(self.cfg)
+
+    def embed(self, texts: list[str], input_type: str) -> np.ndarray:
+        """input_type is "query" for questions and "passage" for report text. Returns unit vectors."""
+        parts = [model.embed(texts, input_type) * np.float32(m["weight"] ** 0.5)
+                 for model, m in zip(self.models, self.cfg["models"])]
+        return np.concatenate(parts, axis=1)
+
+
 def model_id(cfg: dict | None = None) -> dict:
     c = cfg or settings()["embedding"]
-    return {"model": c["repo"], "revision": c["revision"], "file": c["model_file"],
-            "sha256": c["model_sha256"], "dimensions": c["dimensions"]}
+    each = {k: [m[k] for m in c["models"]] for k in ("repo", "revision", "model_file", "model_sha256")}
+    return {"model": " + ".join(each["repo"]), "revision": " + ".join(each["revision"]),
+            "file": " + ".join(each["model_file"]), "sha256": " + ".join(each["model_sha256"]),
+            "weights": [m["weight"] for m in c["models"]], "dimensions": c["dimensions"] * len(c["models"])}
 
 
 _shared: LocalEmbedder | None = None
@@ -106,7 +132,7 @@ _shared_lock = threading.Lock()
 
 
 def shared_embedder() -> LocalEmbedder:
-    """One model per process: loading it takes a few seconds and about 500 MB of memory."""
+    """One set of models per process: loading them takes a few seconds and about 700 MB of memory."""
     global _shared
     with _shared_lock:
         if _shared is None:

@@ -6,15 +6,24 @@ prompt_version: "answer-v9"
 search_prompt_version: "search-en-v1"   # the English version of Hindi and Hinglish questions
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
-# Meaning search: an open-source multilingual model that runs inside the app (no API key).
-# It is multilingual-e5-small, fine-tuned on questions about the passages of this library. The training
-# left the tokenizer as it was, so that file comes from the original model.
+# Meaning search: two open-source multilingual models that run inside the app (no API key). The first is
+# multilingual-e5-small, the second is the same model after fine-tuning on questions about the passages of
+# this library. Each finds passages that the other one misses, so both have a say in how close a passage is.
+# The scores of the fine-tuned model are spread about 4 times wider, so a weight of 0.15 gives it about the
+# same influence as the original. The training left the tokenizer as it was.
 # The exact revisions and file hashes are pinned, and checked after download.
 embedding:
-  repo: "priyanshi-ag2012/multilingual-e5-small-hindi-media"
-  revision: "839ce5b0477a320c92fe9195b56d934991935e69"
-  model_file: "model.onnx"
-  model_sha256: "b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535"
+  models:
+    - repo: "intfloat/multilingual-e5-small"
+      revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+      model_file: "onnx/model_qint8_avx512_vnni.onnx"
+      model_sha256: "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+      weight: 0.85
+    - repo: "priyanshi-ag2012/multilingual-e5-small-hindi-media"
+      revision: "839ce5b0477a320c92fe9195b56d934991935e69"
+      model_file: "model.onnx"
+      model_sha256: "b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535"
+      weight: 0.15
   tokenizer_repo: "intfloat/multilingual-e5-small"
   tokenizer_revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
   tokenizer_file: "tokenizer.json"
@@ -22,7 +31,7 @@ embedding:
   pooling: "mean"
   query_prefix: "query: "
   passage_prefix: "passage: "
-  dimensions: 384
+  dimensions: 384      # numbers per model
   max_tokens: 512
   batch_size: 16
   threads: 2

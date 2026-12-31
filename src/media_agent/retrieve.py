@@ -3,8 +3,8 @@
 1. Keyword search (BM25 via SQLite FTS5) finds pages that share words with the question.
    Word endings do not matter: "film" also finds "films".
 2. Meaning search finds pages that say the same thing in other words, including
-   Hindi and Hinglish questions against English reports. It uses an open-source
-   embedding model that runs inside the app (see embedder.py), so no online
+   Hindi and Hinglish questions against English reports. It uses two open-source
+   embedding models that run inside the app (see embedder.py), so no online
    service is needed. Whole passages and shorter pieces are compared (see pieces.py).
 3. Reciprocal Rank Fusion merges the two lists using only rank positions.
 4. When a long ranking list is split into parts, the top of the list comes first.
@@ -168,10 +168,10 @@ def _meaning_search_problem(snap: Snapshot, embedder) -> str | None:
     """Why meaning search cannot run for this library, or None if it can."""
     if snap.embeddings is None or snap.pieces is None:
         return "meaning search skipped (the report library was built without it)"
-    built_with = (snap.embedding_model or {}).get("model"), (snap.embedding_model or {}).get("revision")
-    if built_with != (embedder.id["model"], embedder.id["revision"]):
-        return (f"meaning search skipped (the report library was built with {built_with[0]}, "
-                f"but the app uses {embedder.id['model']}; build the library again)")
+    built_with = snap.embedding_model or {}
+    if any(built_with.get(k) != v for k, v in embedder.id.items()):
+        return (f"meaning search skipped (the report library was built with {built_with.get('model')}, "
+                f"but the app uses {embedder.id['model']} or other settings; build the library again)")
     return None
 
 

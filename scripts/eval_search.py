@@ -96,7 +96,7 @@ def main() -> None:
     md += [f"| {label} | " + " | ".join(f"{counts[m][k]} of {totals[k]}" for m in modes) + " |"
            for k, label in [*LANGS.items(), ("all", "**All**")]]
     p = result["processor"]
-    md += ["", f"Search model: `{embedder.id['model']}`. Processor: {p['name']} ({p['machine']}, "
+    md += ["", f"Search models: `{embedder.id['model']}`. Processor: {p['name']} ({p['machine']}, "
                f"VNNI {'yes' if p['vnni'] else 'no'}). Median search time: {result['search_ms_median']} ms.", ""]
     (out / "search_results.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))

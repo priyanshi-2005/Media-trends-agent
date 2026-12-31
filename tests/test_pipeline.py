@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from media_agent import embedder
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
@@ -399,3 +400,29 @@ def test_answer_language(question, language):
     assert in_language(question, answer_language(question))
     assert not in_language("Going to the cinema is costly.", "Hindi (Devanagari script)")
     assert not in_language("Going to the cinema is costly.", "Hinglish (Hindi written in English letters)")
+
+
+class Reversed(FakeEmbedder):
+    def embed(self, texts, input_type):
+        return super().embed([t[::-1] + " same" for t in texts], input_type)
+
+
+def test_two_search_models_share_the_say_by_their_weights(monkeypatch):
+    monkeypatch.setattr(embedder.LocalEmbedder, "_tokenizer", staticmethod(lambda cfg: None))
+    monkeypatch.setattr(embedder, "_Model", lambda cfg, model, tokenizer: FakeEmbedder() if model["repo"] == "a" else Reversed())
+    cfg = {"dimensions": 64, "models": [{"repo": r, "revision": "0", "model_file": "m", "model_sha256": "0", "weight": w}
+                                        for r, w in (("a", 0.8), ("b", 0.2))]}
+    both = embedder.LocalEmbedder(cfg)
+    question, passage = both.embed(["young"], "query")[0], both.embed(["young people"], "passage")[0]
+    one, two = (m.embed(["young"], "query")[0] @ m.embed(["young people"], "passage")[0] for m in both.models)
+    assert len(question) == both.id["dimensions"] == 128 and one != two
+    assert question @ passage == pytest.approx(0.8 * one + 0.2 * two)
+    assert both.id["model"] == "a + b" and both.id["weights"] == [0.8, 0.2]
+
+
+def test_library_of_other_weights_is_not_used(snap):
+    class OtherWeights(FakeEmbedder):
+        id = {**FakeEmbedder.id, "weights": [0.5, 0.5]}
+
+    trace = retrieve(snap, Brief(question="Which films do young people like?"), None, OtherWeights())[1]
+    assert "build the library again" in trace["degraded"][0]

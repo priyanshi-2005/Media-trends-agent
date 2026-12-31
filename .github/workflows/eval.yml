@@ -2,8 +2,8 @@
 #   open:   the search test (eval/search_questions.yaml), the 16 questions of eval/questions.yaml asked
 #           twice, and the 70 open questions of eval/test_questions.yaml
 #   unseen: only the 30 unseen questions of eval/test_questions.yaml, for the final score
-#   search model: compares the search model of this branch with the one on main. Both answer the 100 questions
-#           of eval/new_questions.yaml, and the model of this branch also answers the 70 open questions
+#   search model: compares the search models of this branch with those on main. Both versions answer the 100
+#           questions of eval/new_questions.yaml and the 70 open questions of eval/test_questions.yaml
 #   training questions: no test. Writes the questions that the search model is fine-tuned with
 name: evaluate
 on:
@@ -41,7 +41,7 @@ jobs:
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TEST: ${{ inputs.test }}
-      - name: 100 new questions with the search model of main
+      - name: 170 questions with the search models of main
         if: inputs.test == 'search model'
         run: |
           git fetch --depth 1 origin main
@@ -49,11 +49,12 @@ jobs:
           cp eval/new_questions.yaml "$RUNNER_TEMP/main/eval/"
           cp scripts/run_test.py "$RUNNER_TEMP/main/scripts/"
           python "$RUNNER_TEMP/main/scripts/run_test.py" new --name test_new_before
-          cp "$RUNNER_TEMP/main/eval/"test_new_before.* eval/
+          python "$RUNNER_TEMP/main/scripts/run_test.py" open --name test_open_before
+          cp "$RUNNER_TEMP/main/eval/"test_*_before.* eval/
           git worktree remove --force "$RUNNER_TEMP/main"
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      - name: The same questions with the search model of this branch
+      - name: The same questions with the search models of this branch
         if: inputs.test == 'search model'
         run: |
           python scripts/run_test.py new --name test_new_after
