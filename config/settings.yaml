@@ -7,14 +7,16 @@ search_prompt_version: "search-en-v1"   # the English version of Hindi and Hingl
 snapshot: "v1"            # which frozen corpus snapshot to answer from
 
 # Meaning search: an open-source multilingual model that runs inside the app (no API key).
-# Chosen from 4 open models because it found the right report most often for the 36 Hindi,
-# Hinglish and English questions in eval/search_questions.yaml, while staying small and fast.
-# The exact revision and file hashes are pinned, and checked after download.
+# It is multilingual-e5-small, fine-tuned on questions about the passages of this library. The training
+# left the tokenizer as it was, so that file comes from the original model.
+# The exact revisions and file hashes are pinned, and checked after download.
 embedding:
-  repo: "intfloat/multilingual-e5-small"
-  revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
-  model_file: "onnx/model_qint8_avx512_vnni.onnx"
-  model_sha256: "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+  repo: "priyanshi-ag2012/multilingual-e5-small-hindi-media"
+  revision: "839ce5b0477a320c92fe9195b56d934991935e69"
+  model_file: "model.onnx"
+  model_sha256: "b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535"
+  tokenizer_repo: "intfloat/multilingual-e5-small"
+  tokenizer_revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
   tokenizer_file: "tokenizer.json"
   tokenizer_sha256: "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
   pooling: "mean"

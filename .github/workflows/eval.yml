@@ -2,6 +2,8 @@
 #   open:   the search test (eval/search_questions.yaml), the 16 questions of eval/questions.yaml asked
 #           twice, and the 70 open questions of eval/test_questions.yaml
 #   unseen: only the 30 unseen questions of eval/test_questions.yaml, for the final score
+#   search model: compares the search model of this branch with the one on main. Both answer the 100 questions
+#           of eval/new_questions.yaml, and the model of this branch also answers the 70 open questions
 #   training questions: no test. Writes the questions that the search model is fine-tuned with
 name: evaluate
 on:
@@ -10,7 +12,7 @@ on:
       test:
         description: "Which test"
         type: choice
-        options: [open, unseen, training questions]
+        options: [open, unseen, search model, training questions]
         default: open
 permissions:
   contents: write
@@ -35,10 +37,29 @@ jobs:
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       - run: python scripts/run_test.py "$TEST"
-        if: inputs.test != 'training questions'
+        if: inputs.test == 'open' || inputs.test == 'unseen'
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TEST: ${{ inputs.test }}
+      - name: 100 new questions with the search model of main
+        if: inputs.test == 'search model'
+        run: |
+          git fetch --depth 1 origin main
+          git worktree add "$RUNNER_TEMP/main" FETCH_HEAD
+          cp eval/new_questions.yaml "$RUNNER_TEMP/main/eval/"
+          cp scripts/run_test.py "$RUNNER_TEMP/main/scripts/"
+          python "$RUNNER_TEMP/main/scripts/run_test.py" new --name test_new_before
+          cp "$RUNNER_TEMP/main/eval/"test_new_before.* eval/
+          git worktree remove --force "$RUNNER_TEMP/main"
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      - name: The same questions with the search model of this branch
+        if: inputs.test == 'search model'
+        run: |
+          python scripts/run_test.py new --name test_new_after
+          python scripts/run_test.py open --name test_open_after
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       - name: Commit results
         if: always()
         run: |

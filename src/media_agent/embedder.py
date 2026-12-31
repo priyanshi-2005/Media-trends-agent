@@ -38,10 +38,12 @@ class LocalEmbedder:
         c = self.cfg
         paths = {}
         for role in ("model_file", "tokenizer_file"):
-            p = Path(hf_hub_download(c["repo"], c[role], revision=c["revision"]))
+            where = "tokenizer_" if role == "tokenizer_file" and "tokenizer_repo" in c else ""
+            repo = c[where + "repo"]
+            p = Path(hf_hub_download(repo, c[role], revision=c[where + "revision"]))
             want = c[role.replace("_file", "_sha256")]
             if _file_sha256(p) != want:
-                raise RuntimeError(f"{c[role]} from {c['repo']} does not match the pinned hash")
+                raise RuntimeError(f"{c[role]} from {repo} does not match the pinned hash")
             paths[role] = p
 
         opts = ort.SessionOptions()
@@ -104,7 +106,7 @@ _shared_lock = threading.Lock()
 
 
 def shared_embedder() -> LocalEmbedder:
-    """One model per process: loading it takes a few seconds and about 150 MB of memory."""
+    """One model per process: loading it takes a few seconds and about 500 MB of memory."""
     global _shared
     with _shared_lock:
         if _shared is None:

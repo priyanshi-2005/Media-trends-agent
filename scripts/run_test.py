@@ -2,9 +2,10 @@
 
     python scripts/run_test.py open              # 70 questions, used to find and fix what fails
     python scripts/run_test.py unseen            # 30 questions, asked only for the final score
+    python scripts/run_test.py new               # 100 more questions, to compare two search models
     python scripts/run_test.py open --search     # only the search step, works without an API key
 
-Each question in eval/test_questions.yaml has the facts that a right answer must contain and the
+Each question in eval/test_questions.yaml and eval/new_questions.yaml has the facts that a right answer must contain and the
 reports that hold them. The script looks for those facts first in the passages that the search found
 in these reports and then in the answer, so every failure gets a reason:
   no passage       the search did not find a page with the fact
@@ -12,7 +13,7 @@ in these reports and then in the answer, so every failure gets a reason:
   refused          the agent said "Not enough evidence" although the passage was there
   should refuse    the agent answered a question that the reports do not cover
   error            the model could not be reached
-Writes eval/test_<split>.md and .json, or eval/test_<split>_search.* with --search.
+Writes eval/test_<split>.md and .json, or eval/test_<split>_search.* with --search. --name gives another file name.
 """
 import argparse
 import json
@@ -30,7 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from media_agent.config import ROOT, settings, snapshot_dir  # noqa: E402
 from media_agent.schemas import Brief, study_of  # noqa: E402
 
-QUESTIONS = ROOT / "eval" / "test_questions.yaml"
+QUESTIONS = [ROOT / "eval" / "test_questions.yaml", ROOT / "eval" / "new_questions.yaml"]
 LANGUAGES = {"en": "English", "hing": "Hinglish", "hi": "Hindi script"}
 USERS = {"story_writer": "Story writer", "agency": "Agency"}
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -55,7 +56,7 @@ def contains(fact: str, text: str) -> bool:
 
 
 def load(split: str) -> list[dict]:
-    return [q for q in yaml.safe_load(QUESTIONS.read_text(encoding="utf-8")) if q["split"] == split]
+    return [q for f in QUESTIONS for q in yaml.safe_load(f.read_text(encoding="utf-8")) if q["split"] == split]
 
 
 def mark(q: dict, passages: list[str], answer=None) -> dict:
@@ -93,7 +94,7 @@ def ask_all(questions: list[dict], search_only: bool) -> list[dict]:
     rows = []
     for q in questions:
         brief, answer, started = Brief(question=q["question"], user_type=q["user_type"]), None, time.time()
-        row = {k: q[k] for k in ("id", "language", "user_type", "level", "topic", "question", "expect", "page", "answer")}
+        row = {k: q.get(k) for k in ("id", "language", "user_type", "level", "topic", "question", "expect", "page", "answer")}
         try:
             if search_only:
                 found = [e.chunk_id for e in retrieve(snap, brief, None, embedder, english_version(llm, brief.question) if llm else None)[0]]
@@ -151,12 +152,13 @@ def report(rows: list[dict], split: str, search_only: bool) -> tuple[dict, str]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("split", choices=["open", "unseen"])
+    p.add_argument("split", choices=["open", "unseen", "new"])
     p.add_argument("--search", action="store_true", help="run only the search step")
+    p.add_argument("--name", help="name of the result files, without the ending")
     args = p.parse_args()
     rows = ask_all(load(args.split), args.search)
     summary, md = report(rows, args.split, args.search)
-    name = f"test_{args.split}" + ("_search" if args.search else "")
+    name = args.name or f"test_{args.split}" + ("_search" if args.search else "")
     (ROOT / "eval" / f"{name}.json").write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1) + "\n",
                                                 encoding="utf-8")
     (ROOT / "eval" / f"{name}.md").write_text(md, encoding="utf-8")

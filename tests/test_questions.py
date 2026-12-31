@@ -6,18 +6,18 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-import yaml
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 
 import run_test  # noqa: E402
 import write_training_questions as training  # noqa: E402
 from media_agent.config import snapshot_dir  # noqa: E402
+from media_agent.embedder import model_id  # noqa: E402
 from media_agent.index import Snapshot  # noqa: E402
 from media_agent.schemas import Brief, Evidence, FinalAnswer, Claim  # noqa: E402
 
 OPEN, UNSEEN = run_test.load("open"), run_test.load("unseen")
-NEW = yaml.safe_load(open(run_test.ROOT / "eval" / "new_questions.yaml", encoding="utf-8"))
+NEW = run_test.load("new")
 
 
 def test_100_different_questions():
@@ -74,6 +74,11 @@ def test_100_new_questions_are_about_other_pages():
     assert len(NEW) == len({q["id"] for q in NEW}) == len({q["question"].lower() for q in NEW}) == 100
     assert not {q["page"] for q in NEW} & {q["page"] for q in OPEN + UNSEEN}
     assert not {q["question"].lower() for q in NEW} & {q["question"].lower() for q in OPEN + UNSEEN}
+
+
+def test_the_library_was_built_with_the_search_model_of_the_settings():
+    built = Snapshot(snapshot_dir()).embedding_model
+    assert {k: built[k] for k in model_id()} == model_id()
 
 
 def test_no_training_question_is_about_a_page_of_the_tests():
