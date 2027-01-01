@@ -9,4 +9,4 @@ How often the right report is among the 20 passages the agent keeps, for 36 ques
 | English | 7 of 12 | 11 of 12 | 11 of 12 |
 | **All** | 16 of 36 | 31 of 36 | 33 of 36 |
 
-Search models: `intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media`. Processor: AMD EPYC 7763 64-Core Processor (x86_64, VNNI no). Median search time: 60 ms.
+Search models: `intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media`. Processor: INTEL(R) XEON(R) PLATINUM 8573C (x86_64, VNNI yes). Median search time: 69 ms.

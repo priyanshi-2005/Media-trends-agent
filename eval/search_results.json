@@ -1,8 +1,8 @@
 {
  "processor": {
-  "name": "AMD EPYC 7763 64-Core Processor",
+  "name": "INTEL(R) XEON(R) PLATINUM 8573C",
   "machine": "x86_64",
-  "vnni": false
+  "vnni": true
  },
  "model": {
   "model": "intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media",
@@ -16,8 +16,8 @@
   "dimensions": 768
  },
  "snapshot": "v1@093bfff818dd",
- "model_load_s": 4.9,
- "search_ms_median": 60,
+ "model_load_s": 6.6,
+ "search_ms_median": 69,
  "found": {
   "word": {
    "hi": "2/12",
@@ -59,7 +59,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "What do writers who write films and series think about their profession?",
+   "english_version": "What do writers of films and series think about their profession?",
    "top_reports": [
     "ormax-right-draft-2026-full",
     "ormax-right-draft-2026",
@@ -106,7 +106,7 @@
     "ormax-kdramas",
     "ormax-micro-dramas-full",
     "amazon-kantar-streamers-2026",
-    "mpa-microdrama-market-2026"
+    "ormax-ott-2026"
    ]
   },
   {
@@ -115,7 +115,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "Why do audiences consider Bollywood stories weaker than South Indian films?",
+   "english_version": "Why do viewers consider Bollywood stories weaker than South Indian films?",
    "top_reports": [
     "ficci-ey-2026",
     "deloitte-mpa-economic-impact",
@@ -129,7 +129,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people in India go to a cinema hall at least once a year?",
+   "english_version": "How many people in India go to cinemas at least once a year?",
    "top_reports": [
     "ficci-ey-2026",
     "ey-film-exhibition-2025",
@@ -176,7 +176,7 @@
     "ormax-bo-2025",
     "ficci-ey-2026",
     "pvrinox-investor-q3-fy26",
-    "ormax-bo-h1-2026"
+    "ormax-bo-jan-nov-2026"
    ]
   },
   {
@@ -241,7 +241,7 @@
    "word": true,
    "full": false,
    "english": false,
-   "english_version": "How many types of people pay to watch OTT content?",
+   "english_version": "How many types of people pay to watch OTT?",
    "top_reports": [
     "ormax-micro-dramas-full",
     "ormax-watchlist-h1-2026",
@@ -339,7 +339,7 @@
    "word": true,
    "full": true,
    "english": true,
-   "english_version": "Which series has been watched the most on OTT platforms this year?",
+   "english_version": "Which series was watched the most on OTT platforms this year?",
    "top_reports": [
     "ormax-watchlist-h1-2026-full",
     "ormax-micro-dramas-full",
@@ -367,7 +367,7 @@
    "word": false,
    "full": false,
    "english": true,
-   "english_version": "Do English speakers prefer to watch content in Hindi?",
+   "english_version": "Do people prefer to watch English shows in Hindi?",
    "top_reports": [
     "ormax-micro-dramas-full",
     "netflix-watched-h2-2025",
