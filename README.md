@@ -63,7 +63,7 @@ flowchart LR
    - *Reports that are only pictures* have no text to read. Their tables and key pages are written out in `data/transcripts/`.
    - *News and company articles* are not copied. `data/transcripts/` lists their facts in our own words, with a link to the article.
 4. **Split.** Each page is cut into passages of up to 1,800 characters. Every passage keeps its report name and page number, which is what makes exact sources possible. Some reports show a ranking with one title on each page. Those pages are joined into one passage, so the agent can read the list as a list.
-5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, the `multilingual-e5-small` model turns text into a list of 384 numbers that represents what it says. Texts with a similar meaning get similar numbers, even in different languages. This is done for each whole passage, and again for shorter pieces of about 600 characters that start with the report title, year and page heading. The whole passage shows the topic, and the short pieces make one number in the middle of a page easy to find.
+5. **Index.** The passages are stored in a SQLite index for word search. For meaning search, two versions of the small open-source model `multilingual-e5-small` turn a text into numbers that represent what it says: the original model, and one that was [fine-tuned on this library](#the-search-model). Texts with a similar meaning get similar numbers, even in different languages. This is done for each whole passage, and again for shorter pieces of about 600 characters that start with the report title, year and page heading. The whole passage shows the topic, and the short pieces make one number in the middle of a page easy to find.
 
 The library then stays fixed until it is built again. The agent never searches the open web, so every answer can be traced to a known set of reports.
 
@@ -98,13 +98,23 @@ LangGraph runs these steps in a fixed order. Python code decides every branch, s
 5. **Write the answer.** The model writes one sentence for each chosen one, then a summary, story ideas and gaps. It must fill a fixed form, so it cannot add extra facts. The code attaches the sources, not the model. A fact that only repeats another one is left out. If the answer comes back in a different language from the question, it is written once more.
 6. **Check every fact.** The code holds back any fact that has no source or contains a number that is not in the cited passage. The only exception is the year of the report itself. The numbers in the summary are checked in the same way. Held-back facts are listed separately with the reason. If every fact fails, the answer is rewritten once. If that fails too, the agent says "Not enough evidence".
 
+### The search model
+
+Meaning search has a hard job here. People ask in everyday Hindi, Hinglish or English, but most reports use the English words of the industry. So the search model was fine-tuned on questions about these reports.
+
+1. **Training questions.** The language model read passages of the library and wrote [questions](data/training/questions.jsonl) for them in English, Hinglish and Hindi.
+2. **Clean-up.** Repeated questions, and questions too close to the test questions, were removed. That left 5,622 pairs of a question and the passage that answers it for the training, and 734 questions for checking.
+3. **Training.** For every question, the model learned to score the right passage higher than wrong ones, including one that looks very similar.
+
+The [fine-tuned model](https://huggingface.co/priyanshi-ag2012/multilingual-e5-small-hindi-media) is public. The agent uses it together with the original model. Both score every passage for the question, and the agent uses a fixed mix of the two scores. Together they found the right passage more often than either model alone. For the checking questions, the original model found it for 80%, and both together for 91%.
+
 ### Why the answers can be trusted
 
 - **Every fact has a source.** Readers can open the report and check it.
 - **Numbers are checked by code,** not by the language model.
 - **Facts and ideas are kept apart.** Story ideas are always labelled as ideas to test.
 - **It can say no.** When the evidence is missing, the agent says so.
-- **The search does not depend on an online service.** The search model runs inside the app. If it cannot be loaded, the app uses word search and says so in the answer.
+- **The search does not depend on an online service.** The search models run inside the app. If they cannot be loaded, the app uses word search and says so in the answer.
 
 ## Report library
 
@@ -143,33 +153,45 @@ This test has [36 questions](eval/search_questions.yaml) that use different word
 | Language | Word search alone | With meaning search | With the English version too |
 |---|---:|---:|---:|
 | Hindi script | 2 of 12 | 12 of 12 | 12 of 12 |
-| Hinglish | 7 of 12 | 8 of 12 | 11 of 12 |
+| Hinglish | 7 of 12 | 8 of 12 | 10 of 12 |
 | English in other words | 7 of 12 | 11 of 12 | 11 of 12 |
-| **Total** | **16 of 36** | **31 of 36** | **34 of 36** |
+| **Total** | **16 of 36** | **31 of 36** | **33 of 36** |
 
 All three columns also use the word list.
 
 ### Answer test
 
-This test asks [100 questions](eval/test_questions.yaml) that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
+This test asks 170 questions that a story writer or an agency could ask. Each question has a marking key, which lists the facts that a right answer must contain and the report page they are on. The key was written from the reports, and a script marks the answers with it.
 
-70 of the questions were also used to improve the agent, and were last asked just before the final small corrections. The other 30 were kept apart and asked only once, to the version that is live. Their score is the fairer one.
+- [100 new questions](eval/new_questions.yaml) were written from report pages picked at random. They were not used for training or to improve the agent, so their score is the fairer one.
+- [70 other questions](eval/test_questions.yaml) were also used to improve the agent. The file holds 30 more questions, which are kept apart and are not part of these results.
 
-| Questions | 30 new questions | 70 questions used to improve the agent |
+| Questions | 100 new questions | 70 questions used to improve the agent |
 |---|---:|---:|
-| English | 13 of 15 | 35 of 36 |
-| Hinglish | 8 of 8 | 18 of 20 |
-| Hindi script | 6 of 7 | 14 of 14 |
-| **Total** | **27 of 30** | **67 of 70** |
+| English | 42 of 54 | 35 of 36 |
+| Hinglish | 19 of 26 | 17 of 20 |
+| Hindi script | 13 of 20 | 13 of 14 |
+| **Total** | **74 of 100** | **65 of 70** |
 
-Ten of the 100 questions have no answer in the reports. The agent said "Not enough evidence" for nine of them. A typical answer took 12 to 14 seconds.
+Seven of the 170 questions have no answer in the reports. The agent said "Not enough evidence" for all seven. A typical answer took 9 seconds.
 
-The wrong answers show where the agent can fail:
+The same questions also show what the fine-tuned search model adds. Everything else in the agent was the same in both runs.
 
-- **Too broad:** asked how many Hindi films crossed ₹100 crore, it gave the number for films in all languages. For who goes to romantic comedies, it gave the figures for other films.
-- **Too careful:** twice it said "Not enough evidence", although a report has the answer.
-- **Too old:** for this week's TV rating of a show, it gave a figure from 2024 instead of saying that the reports do not have it.
-- **Marked too strictly:** one answer said 74% where the key asks for "nearly 75%". The answer is right, but the script counted it as wrong.
+| | Original search model alone | Both search models |
+|---|---:|---:|
+| 100 new questions, right answers | 69 | **74** |
+| 70 other questions, right answers | **66** | 65 |
+| Right page not found, in the 100 new questions | 17 | **9** |
+
+The search finds the right page clearly more often. The final answers improve less: 15 got better and 11 got worse.
+
+The 31 answers that were not fully right show where the agent can fail:
+
+- **The fact was left out (17).** The search found the right page, but the answer used something else. In about half of these, the agent answered a slightly different question. Asked for the number of regular filmgoers in the 2023 study, it gave the number from the 2026 report.
+- **The right page was not found (11).**
+- **Too careful (3).** It said "Not enough evidence", although a report has the answer.
+
+One of them is marked too strictly: the report gives 5% on one page and 6% on another. The agent said 5%, and the key asks for 6%.
 
 ### Repeat test
 
@@ -178,15 +200,15 @@ This test asks [16 questions](eval/questions.yaml) twice, with no saved answers,
 | What was checked | Result |
 |---|---:|
 | Found the same passages both times | 16 of 16 |
-| Gave the same facts both times | 14 of 16 |
+| Gave the same facts both times | 10 of 16 |
 | Answered when the reports cover the question, and said "Not enough evidence" when they do not | 16 of 16 |
-| Used the expected report | 13 of 15 |
+| Used the expected report | 14 of 15 |
 
-In the two pairs that differed, the main figures stayed the same. The two answers that did not use the expected report used another report from the library.
+In the six pairs that differed, both answers had the same main finding, but they did not list exactly the same facts. The language model runs online and can choose a little differently each time. In the app, a repeated question gets its saved answer, word for word. The one answer that did not use the expected report used another report from the library.
 
-The results are from 29 December 2026. All answers are saved in the repository: answer test with the [30 new questions](eval/test_unseen.md) and the [70 other questions](eval/test_open.md), [repeat test](eval/results.md) and [search test](eval/search_results.md).
+The results are from 31 December 2026 and 1 January 2027. All answers are saved in the repository: the [100 new questions](eval/test_new_after.md) and the [70 other questions](eval/test_open.md), both again with the original search model alone ([100](eval/test_new_before.md), [70](eval/test_open_before.md)), the [repeat test](eval/results.md) and the [search test](eval/search_results.md).
 
-The code also has 90 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
+The code also has 97 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 
@@ -195,7 +217,9 @@ The code also has 90 automated tests for reading reports, searching, marking tes
 | LangGraph | Runs the steps in order | Every step and branch is clear and easy to test |
 | NVIDIA Nemotron 3.5 Super | Picks the evidence, writes the answer, and puts Hindi and Hinglish questions into English for the search | Follows the fixed answer form reliably |
 | multilingual-e5-small | Meaning search | Open source, understands Hindi and English, and small enough to run inside the app |
-| ONNX Runtime | Runs the search model on a normal processor | Fast, and needs no graphics card |
+| The fine-tuned version of it | Meaning search, together with the original | Trained on questions about these reports, so it finds the right page more often |
+| Hugging Face | Stores both search models | Free, and the exact version can be fixed |
+| ONNX Runtime | Runs the search models on a normal processor | Fast, and needs no graphics card |
 | SQLite FTS5 | Word search and saved answers | Same search, same result, and no extra server |
 | PyMuPDF | Reads PDF reports | Gives the position of the text and the page number |
 | Pydantic | Checks the shape of the data | Catches a badly formed answer before it is shown |
@@ -219,7 +243,7 @@ export NVIDIA_API_KEY="your-key"
 streamlit run streamlit_app.py       # opens the web page on your computer
 ```
 
-The first question downloads the search model once, about 135 MB. The exact version is fixed, and the code checks the file before using it.
+The first question downloads the two search models once, about 320 MB. The exact versions are fixed, and the code checks each file before using it.
 
 To ask a question from the terminal:
 
@@ -236,7 +260,7 @@ All settings that can change an answer, such as the model names and the number o
 | `tests` | On every push | Runs the automated tests |
 | `keep app awake` | Every 30 minutes | Opens the live app, and wakes it if it is asleep |
 | `build snapshot` | By hand | Downloads the reports and builds the library again |
-| `evaluate` | By hand | Runs the search test, the answer test and the repeat test, and saves the results |
+| `evaluate` | By hand | Runs the chosen test, compares two search models, or writes the training questions, and saves the results |
 | `nvidia smoke test` | By hand | Checks that the NVIDIA key and the writing model work |
 
 The live app runs on Streamlit Community Cloud and updates after every push to `main`. The NVIDIA key is stored as a private secret in Streamlit and GitHub. It is never in the code.
@@ -250,15 +274,16 @@ config/word_list.yaml     Everyday phrases and the words reports use for them
 config/corrections.yaml   Text that a report file gives wrongly, put right by hand
 data/catalogue.csv        The approved report list
 data/transcripts/         Written-out picture pages and facts noted from articles
+data/training/            Questions that the search model was fine-tuned with
 data/snapshots/v1/        The report library
 eval/                     Test questions and results
-scripts/                  Report download, tests of search and answers, key check
+scripts/                  Report download, training questions, tests of search and answers, key check
 tests/                    Automated tests
 src/media_agent/
   graph.py                Runs the steps and formats the answer
   pieces.py               Cuts passages into shorter pieces for meaning search
   retrieve.py             Finds the passages
-  embedder.py             Runs the open-source search model
+  embedder.py             Runs the two search models
   snippets.py             Cuts passages into sentences and counts the votes
   prompts.py              Instructions and answer forms for the model
   validate.py             Checks sources and numbers
@@ -271,7 +296,8 @@ src/media_agent/
 
 ## Current limits
 
-- **Search can miss a report when the question uses very different words.** In the search test it missed 2 of 36 reports. If an answer misses the point, try simpler words or the words a report would use.
+- **Search can miss a report when the question uses very different words.** In the answer test, the right page was not found for 9 of the 100 new questions. If an answer misses the point, try simpler words or the words a report would use.
+- **An answer can fit a slightly different question.** It can be about another year, another group of people or a total instead of a change. Compare the fact with your question.
 - **Older reports can say "now".** A fact from a 2022 report may describe 2022 as today. Check the year shown with the source.
 - **The number check has a limit.** It confirms that a number is in the cited passage, not that the sentence explains it correctly. Open the source before using a figure.
 - **Many Ormax Media sources are free highlights** of longer paid reports.

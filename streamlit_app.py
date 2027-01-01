@@ -251,7 +251,8 @@ do not cover, and at most 6 of the 20 passages behind an answer can come from ar
 **2. Finding passages.** For each question the agent runs two searches and combines them:
 *word search* finds passages that share words with the question, and *meaning search* finds passages
 that say the same thing in other words, also when the question is in Hindi or Hinglish and the report
-is in English. Meaning search uses a free, open-source model that runs inside this app.
+is in English. Meaning search uses two free, open-source models that run inside this app. One of them
+was trained on questions about these reports.
 A fixed word list adds the words that reports use for everyday phrases, such as "accompaniment" for
 "who they go with". For a question in Hindi or Hinglish the agent also writes a short English version.
 Both are only for searching.
