@@ -1,14 +1,14 @@
 {
  "summary": {
   "questions": 16,
-  "errors": 0,
-  "status_ok": 16,
-  "retrieval_hit": "13/15",
-  "same_facts": 14,
-  "average_fact_overlap": 0.94,
-  "repeatable": 14,
-  "same_wording": 1,
-  "same_retrieval": 16,
+  "errors": 14,
+  "status_ok": 2,
+  "retrieval_hit": "2/2",
+  "same_facts": 1,
+  "average_fact_overlap": 0.75,
+  "repeatable": 2,
+  "same_wording": 0,
+  "same_retrieval": 2,
   "degraded_runs": 0
  },
  "rows": [
@@ -27,7 +27,7 @@
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 28.5,
+   "seconds": 10.6,
    "runs": [
     {
      "status": "answered",
@@ -54,8 +54,8 @@
    "status": "answered",
    "status_ok": true,
    "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
+   "same_facts": false,
+   "fact_overlap": 0.5,
    "repeatable": true,
    "same_wording": false,
    "same_retrieval": true,
@@ -64,7 +64,7 @@
     "ormax-tobar-2026"
    ],
    "withheld": 0,
-   "seconds": 48.6,
+   "seconds": 27.8,
    "runs": [
     {
      "status": "answered",
@@ -80,604 +80,69 @@
     {
      "status": "answered",
      "selected": [
-      "E1.8",
-      "E1.9"
+      "E1.8"
      ],
      "facts": [
-      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising.",
-      "Among ticketing apps, BookMyShow has the highest recall, followed by District."
+      "Film marketing sources are dominated by digital, with YouTube, Instagram and online ticketing apps being the top 3 sources, followed by in-theatre advertising."
      ]
     }
    ]
   },
   {
    "id": "q03",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-tobar-2026",
-    "yougov-cinema-frequency-2022"
-   ],
-   "withheld": 0,
-   "seconds": 28.8,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E2.11",
-      "E19.3"
-     ],
-     "facts": [
-      "Overpriced F&B at movie theatres is the biggest barrier that prevents higher incidence of movie-going, even more than high ticket prices.",
-      "The reasons were that they can stream films (44%), prefer to stay at home (42%), find it too expensive (32%) and see no films worth the visit (32%)."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E2.11",
-      "E19.3"
-     ],
-     "facts": [
-      "Overpriced F&B at movie theatres is the biggest barrier that prevents higher incidence of movie-going, even more than high ticket prices.",
-      "The reasons were that they can stream films (44%), prefer to stay at home (42%), find it too expensive (32%) and see no films worth the visit (32%)."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q04",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-ott-2026"
-   ],
-   "withheld": 0,
-   "seconds": 36.8,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E1.5",
-      "E2.5"
-     ],
-     "facts": [
-      "India's OTT universe has grown by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026.",
-      "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 664.9 million in 2026, i.e., a growth of 11% vis-a-vis 2025."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E1.5",
-      "E2.5"
-     ],
-     "facts": [
-      "India's OTT universe grew by 11% this year, from 601.2 million audiences in 2025 to 664.9 million audiences in 2026.",
-      "India’s OTT audience universe (defined as number of people who have watched online videos at least once in the last month) is estimated at 664.9 million in 2026, i.e., a growth of 11% vis-a-vis 2025."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q05",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-cine-sense-2023",
-    "ormax-tobar-2026-types"
-   ],
-   "withheld": 0,
-   "seconds": 40.6,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E1.2",
-      "E13.2"
-     ],
-     "facts": [
-      "The Ormax Bollywood Audience Report (TOBAR) 2026 classifies 28.5 Million regular Hindi theatregoers in India into five segments, based on their movie-going behaviour and content taste.",
-      "The Hindi edition of Ormax Cine Sense: 2023 classifies 21.6 Million (2.2 Cr) Hindi film-goers in India into five segments, based on their movie-going behaviour and content taste."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E1.2",
-      "E13.2"
-     ],
-     "facts": [
-      "The Ormax Bollywood Audience Report (TOBAR) 2026 classifies 28.5 Million regular Hindi theatregoers in India into five segments, based on their movie-going behaviour and content taste.",
-      "The Hindi edition of Ormax Cine Sense: 2023 classifies 21.6 Million (2.2 Cr) Hindi film-goers in India into five segments, based on their movie-going behaviour and content taste."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q06",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": false,
-   "fact_overlap": 0.33,
-   "repeatable": false,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-bo-2024",
-    "ormax-bo-2025"
-   ],
-   "withheld": 0,
-   "seconds": 21.2,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E1.5",
-      "E8.3"
-     ],
-     "facts": [
-      "Dependence on dubbed South films dropped from 31% in 2024 to just 7% in 2025.",
-      "31% of Hindi cinema’s collections came from dubbed versions of South Indian films."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E1.5",
-      "E8.3"
-     ],
-     "facts": [
-      "93% of Hindi box office collections came from only original Hindi language films, with dependence on dubbed South films dropping from 31% in 2024 to just 7% in 2025.",
-      "31% of Hindi cinema’s collections came from dubbed versions of South Indian films."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q07",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": false,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-art-male-lead-bias"
-   ],
-   "withheld": 0,
-   "seconds": 24.7,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E10.6"
-     ],
-     "facts": [
-      "About 43% of Hindi fiction originals on OTT fall within the ACT (Action Crime Thriller) genre cluster, with Human Drama (26%), Feel Good (20%), and Gen Z (11%) making up the remainder."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E10.6"
-     ],
-     "facts": [
-      "About 43% of Hindi fiction originals on OTT fall within the ACT (Action Crime Thriller) genre cluster, with Human Drama (26%), Feel Good (20%), and Gen Z (11%) making up the remainder."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q08",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ficci-ey-2025",
-    "ormax-ctv-micro-spectrum"
-   ],
-   "withheld": 0,
-   "seconds": 39.1,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E17.4",
-      "E20.2"
-     ],
-     "facts": [
-      "Micro Dramas amassed 73.2 million viewers in less than a year of existence in the Indian market.",
-      "Micro dramas are professionally generated content and may have 60 to 100 episodes, with a per-episode run-time of 30 to 120 seconds; they do not compete with streamers or TV channels, but provide a crisper, vertical-format oriented storytelling and watching experience."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E17.4",
-      "E20.2"
-     ],
-     "facts": [
-      "Micro Dramas amassed 73.2 million viewers in less than a year of existence in the Indian market.",
-      "Micro dramas are professionally generated content and may have 60 to 100 episodes, with a per-episode run-time of 30 to 120 seconds; they do not compete with streamers or TV channels, but provide a crisper, vertical-format oriented storytelling and watching experience."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q09",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ipsos-ott-content-selection-2025",
-    "primus-press-play"
-   ],
-   "withheld": 0,
-   "seconds": 42.5,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E5.1",
-      "E6.5",
-      "E10.11",
-      "E10.12"
-     ],
-     "facts": [
-      "18% of viewers make selections based on the actors involved.",
-      "AI-driven recommendation engines are responsible for up to 80% of viewing decisions on major OTT platforms.",
-      "Reviews from friends/family/influencers 39; Promo (Video trailers, Ads) 33; Storyline 29; Overall popularity of the show 19; Actors 18; Number of episodes 18; Country of origin 17; Genre (Action/Thriller/Family/Historical, etc.) 17; Content advisory for Adults only / wider age group 15.",
-      "Personalized recommendations from OTT platform 15; Continuation with previous season 15; Director / Production house 14; IMDB ratings 12; Show location Setting 12; Any other 2."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E5.1",
-      "E6.5",
-      "E10.11",
-      "E10.12"
-     ],
-     "facts": [
-      "18% of viewers make selections based on the actors involved.",
-      "AI-driven recommendation engines are responsible for up to 80% of viewing decisions on major OTT platforms.",
-      "Reviews from friends/family/influencers 39; Promo (Video trailers, Ads) 33; Storyline 29; Overall popularity of the show 19; Actors 18; Number of episodes 18; Country of origin 17; Genre (Action/Thriller/Family/Historical, etc.) 17; Content advisory for Adults only / wider age group 15.",
-      "Personalized recommendations from OTT platform 15; Continuation with previous season 15; Director / Production house 14; IMDB ratings 12; Show location Setting 12; Any other 2."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q10",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-accompaniment-2024"
-   ],
-   "withheld": 0,
-   "seconds": 46.3,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E8.1",
-      "E8.3"
-     ],
-     "facts": [
-      "According to the 2024 report, Spouse/Partner 24%; Friends/Siblings 49%; Entire Family 18%; Alone 9%.",
-      "According to the 2024 report, 73% of the audience preferring to watch films with either friends, siblings or spouse/partners."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E8.1",
-      "E8.3"
-     ],
-     "facts": [
-      "According to the 2024 report, Spouse/Partner 24%; Friends/Siblings 49%; Entire Family 18%; Alone 9%.",
-      "According to the 2024 report, 73% of the audience preferring to watch films with either friends, siblings or spouse/partners."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q11",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": false,
-   "fact_overlap": 0.71,
-   "repeatable": false,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ficci-ey-2025",
-    "jiostar-ctv-playbook-2025",
-    "ormax-isolation-inclusion"
-   ],
-   "withheld": 0,
-   "seconds": 36.0,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E5.3",
-      "E5.4",
-      "E5.5",
-      "E6.9",
-      "E7.8",
-      "E9.2"
-     ],
-     "facts": [
-      "On connected TV, 66% of viewers watch together with others, and 70% live with their family.",
-      "On average 3.1 people watch one screen together.",
-      "People watch JioHotstar on a connected TV for more than 100 minutes a day, 1.5 times as long as on a mobile phone.",
-      "36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members.",
-      "The 43-57 solo vs. collective division changes to 34-66 for the audiences who use Connected TVs.",
-      "Television is dominantly watched collectively, forming a family ritual."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E5.3",
-      "E5.4",
-      "E5.5",
-      "E6.9",
-      "E7.8",
-      "E9.10"
-     ],
-     "facts": [
-      "On connected TV, 66% of viewers watch together with others, and 70% live with their family.",
-      "On average 3.1 people watch one screen together.",
-      "People watch JioHotstar on a connected TV for more than 100 minutes a day, 1.5 times as long as on a mobile phone.",
-      "36% of SVOD audiences in urban India regularly use connected TV devices to watch streaming video, and 66% of connected TV viewers watch streaming content with other family members.",
-      "The 43-57 solo vs. collective division changes to 34-66 for the audiences who use Connected TVs.",
-      "The swing of 8 percentage points (47 vs. 53 to 43 vs. 57) within just two years shows a shift from solo to collective viewing."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q12",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-tobar-2026"
-   ],
-   "withheld": 0,
-   "seconds": 26.0,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E1.6"
-     ],
-     "facts": [
-      "57% हिंदी बॉक्स ऑफिस 30 वर्ष से कम आयु के दर्शकों से आता है।"
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E1.6"
-     ],
-     "facts": [
-      "57% हिंदी बॉक्स ऑफिस 30 वर्ष से कम उम्र के दर्शकों से आता है।"
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q13",
-   "status": "partial",
-   "status_ok": true,
-   "retrieval_hit": false,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ficci-ey-2026"
-   ],
-   "withheld": 1,
-   "seconds": 74.2,
-   "runs": [
-    {
-     "status": "partial",
-     "selected": [
-      "E1.4",
-      "E1.5",
-      "E1.6",
-      "E1.10",
-      "E1.11",
-      "E1.13"
-     ],
-     "facts": [
-      "Bharat ke lagbhag 19,000 pin codes mein se 16,350 ke paas koi cinema screen nahi hai.",
-      "Bharat mein janasankhya ke prati screen ki sankhya 2018 mein 7.6 thi, jo gir kar 2024 mein 6.8 ho gayi hai.",
-      "75% cinema jaane walon ne kaha ki cinema jane ki mukhya chinta film ki content ki quality hai, jabki 55% ne isse sambandhit chinta jatai.",
-      "81% cinema jaane walon ka maanna tha ki streaming release theatrical release ke aath hafton ke bhitar hoti hai, 34% chhote streaming window ki sthiti mein intezar karne ko taiyar hain, aur 53% ne pichle teen mahine mein ek ya adhik filmon ke streaming par release hone ka intezar kiya hai.",
-      "75% media consumers ne kaha ki ve pirated sources se content access karte hain, jabki 51% media consumers pirated sources se content access karte hain."
-     ]
-    },
-    {
-     "status": "partial",
-     "selected": [
-      "E1.4",
-      "E1.5",
-      "E1.6",
-      "E1.10",
-      "E1.11",
-      "E1.13"
-     ],
-     "facts": [
-      "Bharat ke lagbhag 19,000 pin codes mein se 16,350 mein koi cinema screen nahi hai.",
-      "Bharat mein janasankhya ke prati screen 2018 mein 7.6 se gir kar 2024 mein 6.8 ho gayi hai.",
-      "Cinemagoers ke 75% ne kaha ki cinema jane ki mukhya chinta content ki quality hai, jabki 55% ne isse sambandhit chinta zahir ki.",
-      "81% cinemagoers ka maanna tha ki streaming release theatrical release ke aath hafton ke andar aa jati hain, 34% chhote streaming window ki sthiti mein intezar karne ko taiyar hain, aur 53% ne pichle teen mahine mein ek ya adhik filmon ke streaming par release hone ka intezar kiya hai.",
-      "Media consumers ke 75% ne kaha ki 51% log pirated sources se content access karte hain."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q14",
-   "status": "insufficient_evidence",
-   "status_ok": true,
-   "retrieval_hit": null,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": true,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [],
-   "withheld": 0,
-   "seconds": 5.3,
-   "runs": [
-    {
-     "status": "insufficient_evidence",
-     "selected": [],
-     "facts": []
-    },
-    {
-     "status": "insufficient_evidence",
-     "selected": [],
-     "facts": []
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q15",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ficci-ey-2026"
-   ],
-   "withheld": 0,
-   "seconds": 14.3,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E1.1"
-     ],
-     "facts": [
-      "The Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion."
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E1.1"
-     ],
-     "facts": [
-      "The Indian M&E sector grew 9% in 2025 to reach INR2.78 trillion."
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   },
   {
    "id": "q16",
-   "status": "answered",
-   "status_ok": true,
-   "retrieval_hit": true,
-   "same_facts": true,
-   "fact_overlap": 1.0,
-   "repeatable": true,
-   "same_wording": false,
-   "same_retrieval": true,
-   "degraded": false,
-   "cited": [
-    "ormax-ott-2026"
-   ],
-   "withheld": 0,
-   "seconds": 41.7,
-   "runs": [
-    {
-     "status": "answered",
-     "selected": [
-      "E2.2"
-     ],
-     "facts": [
-      "2026 में भारत का डिजिटल वीडियो यूनिवर्स 664.9 मिलियन उपयोगकर्ताओं का है।"
-     ]
-    },
-    {
-     "status": "answered",
-     "selected": [
-      "E2.2"
-     ],
-     "facts": [
-      "2026 में भारत का डिजिटल वीडियो यूनिवर्स 664.9 मिलियन उपयोगकर्ताओं का है।"
-     ]
-    }
-   ]
+   "error": "RateLimitError: Error code: 429"
   }
  ]
 }

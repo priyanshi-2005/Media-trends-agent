@@ -5,8 +5,8 @@ How often the right report is among the 20 passages the agent keeps, for 36 ques
 | Language | Word search only | Word + meaning search | + English version of the question |
 |---|---:|---:|---:|
 | Hindi script | 2 of 12 | 12 of 12 | 12 of 12 |
-| Hinglish | 7 of 12 | 8 of 12 | 11 of 12 |
+| Hinglish | 7 of 12 | 8 of 12 | 10 of 12 |
 | English | 7 of 12 | 11 of 12 | 11 of 12 |
-| **All** | 16 of 36 | 31 of 36 | 34 of 36 |
+| **All** | 16 of 36 | 31 of 36 | 33 of 36 |
 
-Search model: `intfloat/multilingual-e5-small`. Processor: AMD EPYC 7763 64-Core Processor (x86_64, VNNI no). Median search time: 31 ms.
+Search models: `intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media`. Processor: AMD EPYC 7763 64-Core Processor (x86_64, VNNI no). Median search time: 60 ms.

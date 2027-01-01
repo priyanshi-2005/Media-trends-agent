@@ -5,15 +5,19 @@
   "vnni": false
  },
  "model": {
-  "model": "intfloat/multilingual-e5-small",
-  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
-  "file": "onnx/model_qint8_avx512_vnni.onnx",
-  "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
-  "dimensions": 384
+  "model": "intfloat/multilingual-e5-small + priyanshi-ag2012/multilingual-e5-small-hindi-media",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3 + 839ce5b0477a320c92fe9195b56d934991935e69",
+  "file": "onnx/model_qint8_avx512_vnni.onnx + model.onnx",
+  "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88 + b26e5d282bdbbef2dd9b5f5402fc236499f9a288aacab864dc284abab16dd535",
+  "weights": [
+   0.85,
+   0.15
+  ],
+  "dimensions": 768
  },
- "snapshot": "v1@58669cd2a00f",
- "model_load_s": 2.0,
- "search_ms_median": 31,
+ "snapshot": "v1@093bfff818dd",
+ "model_load_s": 4.9,
+ "search_ms_median": 60,
  "found": {
   "word": {
    "hi": "2/12",
@@ -29,9 +33,9 @@
   },
   "english": {
    "hi": "12/12",
-   "hing": "11/12",
+   "hing": "10/12",
    "en": "11/12",
-   "all": "34/36"
+   "all": "33/36"
   }
  },
  "questions": [
@@ -44,9 +48,9 @@
    "english_version": "How many people watch online videos in India?",
    "top_reports": [
     "ficci-ey-2026",
-    "iamai-internet-2024",
+    "ormax-ott-2026",
     "mpa-piracy-2024",
-    "ey-cable-tv-2025"
+    "iamai-internet-2024"
    ]
   },
   {
@@ -55,12 +59,12 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "What do writers of films and series think about their profession?",
+   "english_version": "What do writers who write films and series think about their profession?",
    "top_reports": [
-    "ficci-ey-2026",
     "ormax-right-draft-2026-full",
-    "ficci-ey-2025",
-    "content-driven-cinema-bollywood"
+    "ormax-right-draft-2026",
+    "ficci-ey-2026",
+    "ormax-owomaniya-2025-full"
    ]
   },
   {
@@ -72,9 +76,9 @@
    "english_version": "How low is women's participation behind the scenes and on screen?",
    "top_reports": [
     "ormax-owomaniya-2025",
+    "ormax-owomaniya-2025-full",
     "ormax-owomaniya-2024-full",
-    "ormax-owomaniya-2023",
-    "ormax-art-female-led-roi"
+    "ormax-owomaniya-2023"
    ]
   },
   {
@@ -85,10 +89,10 @@
    "english": true,
    "english_version": "Are sequel and franchise films still a guarantee of success?",
    "top_reports": [
-    "mib-stat-handbook-2025",
     "ormax-franchise-reality",
-    "ficci-ey-2026",
-    "mib-stat-handbook-2024"
+    "ormax-art-devotional-cinema",
+    "mib-stat-handbook-2025",
+    "ficci-ey-2026"
    ]
   },
   {
@@ -100,9 +104,9 @@
    "english_version": "How much did the number of Indian viewers watching Korean dramas increase?",
    "top_reports": [
     "ormax-kdramas",
-    "mpa-microdrama-market-2026",
     "ormax-micro-dramas-full",
-    "amazon-kantar-streamers-2026"
+    "amazon-kantar-streamers-2026",
+    "mpa-microdrama-market-2026"
    ]
   },
   {
@@ -114,8 +118,8 @@
    "english_version": "Why do audiences consider Bollywood stories weaker than South Indian films?",
    "top_reports": [
     "ficci-ey-2026",
-    "content-driven-cinema-bollywood",
     "deloitte-mpa-economic-impact",
+    "content-driven-cinema-bollywood",
     "ormax-south-threat"
    ]
   },
@@ -125,7 +129,7 @@
    "word": false,
    "full": true,
    "english": true,
-   "english_version": "How many people in India go to cinemas at least once a year?",
+   "english_version": "How many people in India go to a cinema hall at least once a year?",
    "top_reports": [
     "ficci-ey-2026",
     "ey-film-exhibition-2025",
@@ -142,9 +146,9 @@
    "english_version": "How much loss does the film industry suffer due to piracy?",
    "top_reports": [
     "ficci-ey-2026",
-    "pwc-outlook-india-2026",
     "deloitte-mpa-economic-impact",
-    "mpa-piracy-2024"
+    "mpa-piracy-2024",
+    "mib-ey-studio-india"
    ]
   },
   {
@@ -155,8 +159,8 @@
    "english": true,
    "english_version": "Why are people now watching OTT with family instead of alone?",
    "top_reports": [
-    "ficci-ey-2026",
     "ormax-micro-dramas-full",
+    "ormax-art-chiraiya",
     "primus-press-play",
     "ipsos-ott-content-selection-2025"
    ]
@@ -171,8 +175,8 @@
    "top_reports": [
     "ormax-bo-2025",
     "ficci-ey-2026",
-    "mib-stat-handbook-2025",
-    "ormax-bo-jan-nov-2026"
+    "pvrinox-investor-q3-fy26",
+    "ormax-bo-h1-2026"
    ]
   },
   {
@@ -198,9 +202,9 @@
    "english_version": "Why are small-budget story-driven films falling behind big films?",
    "top_reports": [
     "ficci-ey-2026",
-    "ormax-bo-divide",
-    "content-driven-cinema-bollywood",
-    "ficci-ey-2025"
+    "ormax-bo-long-tail",
+    "deloitte-mpa-economic-impact",
+    "content-driven-cinema-bollywood"
    ]
   },
   {
@@ -212,9 +216,9 @@
    "english_version": "Do people still go to watch movies with family or with friends?",
    "top_reports": [
     "ormax-micro-dramas-full",
+    "ormax-art-pritam-pedro",
     "ficci-ey-2026",
-    "content-driven-cinema-bollywood",
-    "ficci-ey-2025"
+    "ey-iamai-rob-report"
    ]
   },
   {
@@ -227,8 +231,8 @@
    "top_reports": [
     "ormax-micro-dramas-full",
     "netflix-watched-h2-2025",
-    "ficci-ey-2026",
-    "ormax-watchlist-h1-2026-full"
+    "ormax-art-reality-the-50",
+    "ormax-art-pritam-pedro"
    ]
   },
   {
@@ -236,13 +240,13 @@
    "language": "hing",
    "word": true,
    "full": false,
-   "english": true,
+   "english": false,
    "english_version": "How many types of people pay to watch OTT content?",
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ficci-ey-2026",
-    "ormax-watchlist-h1-2026-full",
-    "mib-ey-studio-india"
+    "ormax-watchlist-h1-2026",
+    "ormax-ott-2026",
+    "primus-press-play"
    ]
   },
   {
@@ -254,9 +258,9 @@
    "english_version": "What are the types of people who watch free OTT without paying money?",
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ficci-ey-2026",
     "ormax-ott-2026",
-    "pwc-outlook-india-2026"
+    "ficci-ey-2026",
+    "primus-press-play"
    ]
   },
   {
@@ -265,12 +269,12 @@
    "word": true,
    "full": true,
    "english": true,
-   "english_version": "How much money did Hindi box office earn from South Indian dubbed films?",
+   "english_version": "How much money did South Indian dubbed films earn at the Hindi box office?",
    "top_reports": [
+    "ormax-bo-2025",
     "ficci-ey-2026",
     "ormax-bo-h1-2026",
-    "pvrinox-call-q2-fy27",
-    "ormax-bo-2025"
+    "ficci-ey-2025"
    ]
   },
   {
@@ -282,9 +286,9 @@
    "english_version": "Do people who watch TV also watch OTT?",
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ormax-watchlist-h1-2026-full",
     "ficci-ey-2026",
-    "ormax-ott-linear-venn"
+    "ormax-ott-linear-venn",
+    "ficci-ey-2025"
    ]
   },
   {
@@ -296,9 +300,9 @@
    "english_version": "What problems do writers face regarding credit and payment?",
    "top_reports": [
     "ormax-right-draft-2026-full",
-    "ormax-micro-dramas-full",
+    "ormax-right-draft-2026",
     "ficci-ey-2026",
-    "iamai-internet-2024"
+    "ormax-micro-dramas-full"
    ]
   },
   {
@@ -309,10 +313,10 @@
    "english": true,
    "english_version": "Is there a shortage of cinema halls in small towns?",
    "top_reports": [
-    "ormax-micro-dramas-full",
-    "pvrinox-investor-q3-fy26",
     "ficci-ey-2026",
-    "ficci-ey-2025"
+    "pvrinox-investor-q1-fy27",
+    "pvrinox-investor-q3-fy26",
+    "ormax-micro-dramas-full"
    ]
   },
   {
@@ -323,9 +327,9 @@
    "english": true,
    "english_version": "Did people who watched Dhurandhar in theaters also watch it on Netflix?",
    "top_reports": [
-    "ormax-micro-dramas-full",
     "ormax-watchlist-h1-2026-full",
     "ormax-dhurandhar-venn",
+    "ormax-micro-dramas-full",
     "netflix-watched-h1-2026"
    ]
   },
@@ -335,12 +339,12 @@
    "word": true,
    "full": true,
    "english": true,
-   "english_version": "Which series has been watched the most on OTT platforms so far this year?",
+   "english_version": "Which series has been watched the most on OTT platforms this year?",
    "top_reports": [
     "ormax-watchlist-h1-2026-full",
     "ormax-micro-dramas-full",
-    "ormax-top50-2025-full",
-    "ormax-art-buzz-female-led"
+    "ficci-ey-2026",
+    "ormax-art-metro-myopia"
    ]
   },
   {
@@ -351,10 +355,10 @@
    "english": true,
    "english_version": "Has going to the cinema become an expensive hobby for the common man?",
    "top_reports": [
+    "ormax-art-devotional-cinema",
     "ficci-ey-2026",
-    "ormax-micro-dramas-full",
-    "content-driven-cinema-bollywood",
-    "ficci-ey-2025"
+    "ey-film-exhibition-2025",
+    "kpmg-film-city-2025"
    ]
   },
   {
@@ -363,12 +367,12 @@
    "word": false,
    "full": false,
    "english": true,
-   "english_version": "Do people prefer to watch English shows in Hindi?",
+   "english_version": "Do English speakers prefer to watch content in Hindi?",
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ficci-ey-2026",
     "netflix-watched-h2-2025",
-    "mib-ey-studio-india"
+    "ficci-ey-2026",
+    "ormax-watchlist-h1-2026-full"
    ]
   },
   {
@@ -380,9 +384,9 @@
    "english_version": null,
    "top_reports": [
     "ormax-micro-dramas-full",
-    "ormax-top50-2025-full",
+    "ormax-art-chiraiya",
     "ormax-art-pritam-pedro",
-    "ormax-art-chiraiya"
+    "ormax-top50-2025-full"
    ]
   },
   {
@@ -408,9 +412,9 @@
    "english_version": null,
    "top_reports": [
     "ficci-ey-2026",
-    "ormax-ott-2026",
-    "deloitte-mpa-economic-impact",
-    "ey-film-exhibition-2025"
+    "pwc-outlook-india-2026",
+    "pvrinox-call-q2-fy27",
+    "deloitte-mpa-economic-impact"
    ]
   },
   {
@@ -438,7 +442,7 @@
     "ormax-art-series-marketing",
     "ficci-ey-2026",
     "ipsos-ott-content-selection-2025",
-    "ficci-ey-2025"
+    "ormax-art-male-lead-bias"
    ]
   },
   {
@@ -450,9 +454,9 @@
    "english_version": null,
    "top_reports": [
     "ormax-art-beyond-franchises",
-    "ficci-ey-2026",
+    "ormax-art-buzz-female-led",
     "ormax-art-series-marketing",
-    "ormax-tobar-2026-types"
+    "ficci-ey-2026"
    ]
   },
   {
@@ -465,7 +469,7 @@
    "top_reports": [
     "ormax-right-draft-2026-full",
     "ormax-tobar-2026-types",
-    "ormax-right-draft-2026",
+    "ficci-ey-2026",
     "ormax-art-urban-romcoms"
    ]
   },
@@ -480,7 +484,7 @@
     "ormax-right-draft-2026-full",
     "ormax-art-saiyaara",
     "ormax-owomaniya-2025-full",
-    "ormax-owomaniya-2024-full"
+    "primus-press-play"
    ]
   },
   {
@@ -491,10 +495,10 @@
    "english": true,
    "english_version": null,
    "top_reports": [
-    "ficci-ey-2026",
     "ormax-micro-dramas-full",
     "pvrinox-investor-q3-fy26",
-    "ey-film-exhibition-2025"
+    "pvrinox-investor-q1-fy27",
+    "ficci-ey-2026"
    ]
   },
   {
@@ -507,8 +511,8 @@
    "top_reports": [
     "ormax-micro-dramas-full",
     "ormax-art-pritam-pedro",
-    "deloitte-tmt-2026",
-    "ficci-ey-2026"
+    "ficci-ey-2026",
+    "deloitte-tmt-2026"
    ]
   },
   {
@@ -521,8 +525,8 @@
    "top_reports": [
     "ormax-bo-long-tail",
     "ormax-art-devotional-cinema",
-    "ormax-franchise-reality",
-    "ormax-micro-dramas-full"
+    "ormax-micro-dramas-full",
+    "pvrinox-call-q2-fy27"
    ]
   },
   {
@@ -535,8 +539,8 @@
    "top_reports": [
     "ficci-ey-2026",
     "ormax-bo-long-tail",
-    "ormax-sizing-cinema-2023",
-    "ormax-art-cultural-crossover"
+    "ficci-ey-2025",
+    "ormax-sizing-cinema-2023"
    ]
   }
  ]
