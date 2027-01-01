@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from media_agent import embedder
+from media_agent import embedder, nvidia
 from media_agent.graph import Agent, render_markdown
 from media_agent.index import Snapshot, build_snapshot
 from media_agent.nvidia import _DiskCache
@@ -426,3 +426,32 @@ def test_library_of_other_weights_is_not_used(snap):
 
     trace = retrieve(snap, Brief(question="Which films do young people like?"), None, OtherWeights())[1]
     assert "build the library again" in trace["degraded"][0]
+
+
+def test_waits_for_the_free_limit_only_when_asked(monkeypatch, tmp_path):
+    import httpx
+    from openai import RateLimitError
+
+    busy = RateLimitError("429", response=httpx.Response(429, request=httpx.Request("POST", "http://x")), body=None)
+    reply = type("R", (), {"choices": [type("C", (), {"message": type("M", (), {"content": '{"a": 1}'}), "finish_reason": "stop"})]})
+    answers, slept = [], []
+
+    def create(**kwargs):
+        out = answers.pop(0)
+        if isinstance(out, Exception):
+            raise out
+        return out
+
+    monkeypatch.setattr(nvidia.time, "sleep", slept.append)
+    llm = nvidia.NvidiaClient(api_key="x", cache_path=tmp_path / "c.sqlite")
+    monkeypatch.setattr(llm.client.chat.completions, "create", create)
+
+    answers[:] = [busy, reply]
+    with pytest.raises(RateLimitError):         # the app: tell the user at once
+        llm.chat_json("s", "u", {})
+    llm.busy_wait_s = 120
+    answers[:] = [busy, busy, reply]
+    assert llm.chat_json("s", "u", {}) == {"a": 1} and slept.count(60) == 2
+    answers[:] = [busy, busy, busy, reply]
+    with pytest.raises(RateLimitError):         # the limit lasts longer than the wait
+        llm.chat_json("s", "u", {})

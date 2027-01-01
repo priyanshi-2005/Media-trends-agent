@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import sys
 import threading
 import time
 from typing import Protocol
@@ -58,6 +59,7 @@ class NvidiaClient:
         self.client = OpenAI(api_key=self.api_key, base_url=self.cfg["base_url"],
                              timeout=self.cfg["timeout_s"], max_retries=self.cfg["max_retries"])
         self._last_chat = 0.0
+        self.busy_wait_s = 0      # how long a call may wait when the free limit is reached. The tests set it, the app does not
         self.cache = _DiskCache(cache_path or CACHE_DIR / "nvidia_cache.sqlite")
 
     # ---------- reranking ----------
@@ -95,6 +97,24 @@ class NvidiaClient:
             return {}
         return {"chat_template_kwargs": {"enable_thinking": False}}
 
+    def _create(self, **kwargs):
+        """One request. When the free limit is reached, ask again every minute for up to busy_wait_s seconds."""
+        from openai import RateLimitError
+
+        waited = 0
+        while True:
+            wait = self._last_chat + self.cfg.get("min_seconds_between_calls", 1.6) - time.monotonic()
+            time.sleep(max(0.0, wait))      # free tier: ~40 requests/min
+            self._last_chat = time.monotonic()
+            try:
+                return self.client.chat.completions.create(**kwargs)
+            except RateLimitError:
+                if waited >= self.busy_wait_s:
+                    raise
+                waited += 60
+                print(f"NVIDIA limit reached, waiting ({waited // 60} min)", file=sys.stderr, flush=True)
+                time.sleep(60)
+
     def chat_json(self, system: str, user: str, schema: dict, model: str | None = None,
                   mode: str | None = None) -> dict:
         """Temperature 0 + fixed seed + a JSON schema the reply must follow."""
@@ -108,10 +128,7 @@ class NvidiaClient:
             extra = {**kwargs.pop("extra_body", {}), **self._thinking_body()}
             if extra:
                 kwargs["extra_body"] = extra
-            wait = self._last_chat + self.cfg.get("min_seconds_between_calls", 1.6) - time.monotonic()
-            time.sleep(max(0.0, wait))      # free tier: ~40 requests/min
-            self._last_chat = time.monotonic()
-            resp = self.client.chat.completions.create(
+            resp = self._create(
                 model=model,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 temperature=self.cfg["temperature"], top_p=self.cfg["top_p"],

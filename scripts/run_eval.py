@@ -30,7 +30,9 @@ questions = yaml.safe_load(open(os.path.join(ROOT, "eval", "questions.yaml"), en
 
 def fresh_agent():   # empty caches, so each run really searches and really calls the model
     tmp = Path(tempfile.mkdtemp())
-    return Agent(llm=NvidiaClient(cache_path=tmp / "nvidia.sqlite"), answer_cache=_DiskCache(tmp / "answers.sqlite"))
+    llm = NvidiaClient(cache_path=tmp / "nvidia.sqlite")
+    llm.busy_wait_s = 1800      # when the free NVIDIA limit is reached, wait instead of losing the question
+    return Agent(llm=llm, answer_cache=_DiskCache(tmp / "answers.sqlite"))
 
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")

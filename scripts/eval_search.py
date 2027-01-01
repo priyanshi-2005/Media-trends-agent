@@ -54,6 +54,7 @@ def main() -> None:
     if os.environ.get("NVIDIA_API_KEY"):
         from media_agent.nvidia import NvidiaClient
         llm = NvidiaClient()
+        llm.busy_wait_s = 1800      # when the free NVIDIA limit is reached, wait instead of losing the English version
     modes = ("word", "full", "english") if llm else ("word", "full")
     counts = {mode: {k: 0 for k in [*LANGS, "all"]} for mode in modes}
     totals = {k: 0 for k in [*LANGS, "all"]}

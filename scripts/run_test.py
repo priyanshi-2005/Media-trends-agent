@@ -34,6 +34,7 @@ from media_agent.schemas import Brief, study_of  # noqa: E402
 QUESTIONS = [ROOT / "eval" / "test_questions.yaml", ROOT / "eval" / "new_questions.yaml"]
 LANGUAGES = {"en": "English", "hing": "Hinglish", "hi": "Hindi script"}
 USERS = {"story_writer": "Story writer", "agency": "Agency"}
+BUSY_WAIT_S = 1800      # when the free NVIDIA limit is reached, wait up to 30 minutes instead of losing the question
 DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
@@ -88,9 +89,13 @@ def ask_all(questions: list[dict], search_only: bool) -> list[dict]:
     if search_only:
         from media_agent.embedder import LocalEmbedder
         embedder, llm = LocalEmbedder(), NvidiaClient() if os.environ.get("NVIDIA_API_KEY") else None
+        if llm:
+            llm.busy_wait_s = BUSY_WAIT_S
     else:   # empty caches, so that every question really goes to the model
         tmp = Path(tempfile.mkdtemp())
-        agent = Agent(llm=NvidiaClient(cache_path=tmp / "nvidia.sqlite"), answer_cache=_DiskCache(tmp / "answers.sqlite"))
+        llm = NvidiaClient(cache_path=tmp / "nvidia.sqlite")
+        llm.busy_wait_s = BUSY_WAIT_S
+        agent = Agent(llm=llm, answer_cache=_DiskCache(tmp / "answers.sqlite"))
     rows = []
     for q in questions:
         brief, answer, started = Brief(question=q["question"], user_type=q["user_type"]), None, time.time()
