@@ -208,7 +208,7 @@ In the six pairs that differed, both answers had the same main finding, but they
 
 The results are from 31 December 2026 and 1 January 2027. All answers are saved in the repository: the [100 new questions](eval/test_new_after.md) and the [70 other questions](eval/test_open.md), both again with the original search model alone ([100](eval/test_new_before.md), [70](eval/test_open_before.md)), the [repeat test](eval/results.md) and the [search test](eval/search_results.md).
 
-The code also has 97 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
+The code also has 98 automated tests for reading reports, searching, marking test answers, picking evidence, checking facts, handling failures and the web page.
 
 ## Tools used
 

@@ -80,6 +80,23 @@ def test_new_answer_replaces_the_old_one(app):
     assert any("Answered" in s.value for s in app.success)
 
 
+def test_agent_is_built_again_when_the_code_was_updated(app, monkeypatch):
+    """Streamlit loads the code again after an update. An agent made by the old code would reject new questions."""
+    app.button(key="ex_For agencies").click().run()
+    app.button(key="ask").click().run()
+    used = []
+
+    class UpdatedAgent(StubAgent):
+        def stream(self, brief):
+            used.append(brief.question)
+            yield from super().stream(brief)
+
+    monkeypatch.setattr(graph, "Agent", UpdatedAgent)
+    app.button(key="ask").click().run()
+    app.button(key="ask").click().run()
+    assert len(used) == 2
+
+
 def test_errors_are_shown_in_plain_language(app):
     StubAgent.fail = TimeoutError("Request timed out")
     app.text_area(key="question").input("How big is India's OTT audience?")

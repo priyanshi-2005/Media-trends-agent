@@ -68,7 +68,11 @@ def library_rows() -> list[dict]:
 
 
 @st.cache_resource(max_entries=1, show_spinner=False)
-def get_agent(library_version: str):   # a rebuilt library has a new version, so the agent loads again
+def get_agent(library_version: str, code_version: int):
+    """Kept in memory until the library is rebuilt or the code is updated.
+
+    After an update, Streamlit loads the code again and the classes are new. An agent made by the old code
+    would fail on every new question, because it does not accept the new classes."""
     return graph.Agent(llm=nvidia.NvidiaClient())
 
 
@@ -196,7 +200,7 @@ with ask_tab:
                 try:
                     with st.status("Getting ready... (the first question after a restart takes about a minute)",
                                    expanded=False) as status:
-                        agent = get_agent(json.dumps(manifest(), sort_keys=True))
+                        agent = get_agent(json.dumps(manifest(), sort_keys=True), id(graph.Agent))
                         status.update(label="Checking the question...")
                         brief = Brief(question=question.strip(), user_type=ROLES[role], format=FORMATS[fmt],
                                       audience=audience, year_from=y0, year_to=y1)
